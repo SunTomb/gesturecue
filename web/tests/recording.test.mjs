@@ -93,3 +93,22 @@ test('synthetic directory fixture writes the WebM chunk without a browser downlo
   assert.equal(closed, true);
   assert.equal(recorder.phase, 'complete');
 });
+
+test('canceling Chrome sharing leaves the target folder untouched and allows retry', async () => {
+  let handles = 0;
+  let lastState;
+  const recorder = new ScreenDemoRecorder({
+    mediaDevices: { getDisplayMedia: async (options) => {
+      assert.equal(options.selfBrowserSurface, 'include');
+      throw new DOMException('canceled', 'NotAllowedError');
+    } },
+    MediaRecorderCtor: FakeRecorder,
+    now: () => 0, setIntervalFn: () => 1, clearIntervalFn: () => {},
+    setTimeoutFn: () => 2, clearTimeoutFn: () => {}, onState: (state) => { lastState = state; },
+  });
+  recorder.directory = { getFileHandle: async () => { handles += 1; } };
+  assert.equal(await recorder.start(), false);
+  assert.equal(handles, 0);
+  assert.equal(lastState.phase, 'error');
+  assert.equal(recorder.isRecording, false);
+});

@@ -1,0 +1,41 @@
+{
+  "purpose": "one-shot sealed test evaluation; no test-driven model selection",
+  "split": "test",
+  "weights": "weights/deployed-best.pt",
+  "weights_sha256": "a59fa2a7ef47e26bb78aea5ba28f64d989f6f490091936250fd33f8b6356424c",
+  "selection_record": "results/baseline-checkpoint-selection.json",
+  "selection_record_sha256": "25c5a2abee2ba7f93f6f12f386695b5a212a642c7c4e7ce4446283a748808f62",
+  "selection": {
+    "checkpoint": "best_map5095.pt",
+    "checkpoint_sha256": "a59fa2a7ef47e26bb78aea5ba28f64d989f6f490091936250fd33f8b6356424c",
+    "selection_criterion": "training validation metrics/mAP50-95(B) only",
+    "selected_training_epoch": 59,
+    "csv_epoch": 59,
+    "training_mAP50_95": 0.83738
+  },
+  "data": "data/hagrid/data.yaml",
+  "data_test": "images/test",
+  "data_val": "images/val",
+  "class_map": {"0": "like", "1": "dislike", "2": "one", "3": "other"},
+  "imgsz": 416,
+  "rect": false,
+  "overall": {
+    "metrics/precision(B)": 0.9747081654507895,
+    "metrics/recall(B)": 0.9629128360456353,
+    "metrics/mAP50(B)": 0.9857204808995491,
+    "metrics/mAP50-95(B)": 0.8282983758141833,
+    "fitness": 0.8440405863227199
+  },
+  "per_class": [
+    {"classId": 0, "className": "like", "AP50": 0.9929342905864795, "AP50-95": 0.8345750203504652},
+    {"classId": 1, "className": "dislike", "AP50": 0.9949159663865547, "AP50-95": 0.8455352230912672},
+    {"classId": 2, "className": "one", "AP50": 0.9930536652289038, "AP50-95": 0.8629514705865008},
+    {"classId": 3, "className": "other", "AP50": 0.9619780013962583, "AP50-95": 0.7701317892284998}
+  ],
+  "confusion_matrix": {
+    "labels": ["like", "dislike", "one", "other", "background"],
+    "matrix": [[259, 1, 0, 2, 6], [1, 235, 0, 0, 2], [1, 0, 254, 4, 6], [2, 0, 5, 437, 64], [2, 1, 1, 20, 0]],
+    "orientation": "rows=predicted classes plus background; columns=true classes plus background"
+  },
+  "artifacts": "results/final-model/deployed_yolov8n_sealed_test_artifacts"
+}

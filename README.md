@@ -35,6 +35,14 @@ python ml/eval_augmentation_pair.py --data data/hagrid/data.yaml --device 0 --mo
 
 The four-class training set contains 4,882 images; validation and test contain 1,115 and 996. Subjects and image hashes are disjoint. On paired validation, extra brightness and blur changed mAP50–95 by −0.63 percentage points on clean images, +0.13 on dark images, +1.84 on motion blur and +2.22 on dark + blur. The deployed checkpoint was established separately and achieved 0.83356 mAP50–95 on clean validation. [Paired results](results/photometric/comparison.md) · [Checkpoint selection](results/baseline-checkpoint-selection.json)
 
+The validation-selected deployed checkpoint was evaluated once on the held-out 996-image test split at 416 × 416: precision 0.97471, recall 0.96291, mAP50 0.98572, and mAP50–95 **0.82830**. This sealed-test result did not participate in model selection. The published record uses repository-relative paths and contains no frames, recordings, local directories, or credentials. [Sealed-test record](results/final-model/deployed_yolov8n_sealed_test.json) · [Evaluator](ml/evaluate_sealed_test.py)
+
+To repeat the test only after checkpoint selection is fixed, provide a locally prepared HaGRID test split and an appropriate CUDA device:
+
+```powershell
+python ml/evaluate_sealed_test.py --weights weights/deployed-best.pt --data data/hagrid/data.yaml --selection results/baseline-checkpoint-selection.json --output results/final-model/repeat-sealed-test.json --device 0
+```
+
 For the control ablation, regenerate the data as above, install QA dependencies and run:
 
 ```powershell
