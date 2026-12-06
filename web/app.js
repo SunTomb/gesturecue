@@ -651,7 +651,11 @@ elements.recordingFolder.addEventListener('click', async (event) => {
 });
 elements.recordingStart.addEventListener('click', async (event) => {
   if (!event.isTrusted || !runtime.running || runtime.recorder?.isRecording) return;
-  await runtime.recorder.start();
+  try {
+    await runtime.recorder.start();
+  } catch (error) {
+    syncRecordingControls({ phase: 'error', message: error.message });
+  }
 });
 elements.recordingStop.addEventListener('click', (event) => {
   if (!event.isTrusted) return;
