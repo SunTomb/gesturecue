@@ -145,7 +145,6 @@ export class ScreenDemoRecorder {
     } catch (error) {
       await this.abortWriter();
       this.stream?.getTracks().forEach((track) => track.stop());
-      displayPromise?.then((stream) => stream.getTracks().forEach((track) => track.stop())).catch(() => {});
       this.stream = null;
       this.phase = 'error';
       this.emit({ message: error?.name === 'NotAllowedError' ? '未开始录制：请在 Chrome 共享对话框中选择并确认。' : `无法开始录制：${error.message}` });
