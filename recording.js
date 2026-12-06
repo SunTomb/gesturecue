@@ -82,19 +82,19 @@ export class ScreenDemoRecorder {
 
   async chooseDirectory(selectDirectory = window.showDirectoryPicker?.bind(window)) {
     if (!selectDirectory) {
-      this.emit({ message: '当前浏览器不支持项目目录直存；停止后会下载 WebM 文件。' });
+      this.emit({ message: '当前浏览器不支持直接写入项目目录，停止录制后将自动下载 WebM 视频。' });
       return null;
     }
     this.phase = 'choosing-directory';
-    this.emit({ message: '请选择项目中的 demo-recordings 文件夹。' });
+    this.emit({ message: '请选择项目下的 demo-recordings 文件夹。' });
     try {
       this.directory = await selectDirectory({ mode: 'readwrite' });
       this.phase = 'idle';
-      this.emit({ message: `将直接保存到：${this.directory.name}` });
+      this.emit({ message: `将直接保存至：${this.directory.name}` });
       return this.directory;
     } catch (error) {
       this.phase = 'idle';
-      this.emit({ message: error?.name === 'AbortError' ? '未选择目录；仍可录制并下载文件。' : `目录选择失败：${error.message}` });
+      this.emit({ message: error?.name === 'AbortError' ? '未选择保存目录，录制完成后将通过浏览器下载保存。' : `目录选择失败：${error.message}` });
       return null;
     }
   }
@@ -102,9 +102,9 @@ export class ScreenDemoRecorder {
   async start() {
     if (this.isRecording || this.phase === 'preparing') return false;
     if (!this.mediaDevices?.getDisplayMedia || !this.MediaRecorderCtor)
-      throw new Error('此浏览器不支持屏幕录制（需要 Chrome 的 MediaRecorder）。');
+      throw new Error('当前浏览器不支持录制功能（需使用支持 MediaRecorder 的 Chrome 浏览器）。');
     this.phase = 'preparing';
-    this.emit({ message: '请选择“Chrome 标签页”中的手势控制台，然后点分享。' });
+    this.emit({ message: '请在弹窗的「Chrome 标签页」中选择手势演示控制台，并点击分享。' });
     this.name = recordingFileName();
     // getDisplayMedia must be invoked while the button's transient user
     // activation is still live.  Do it before awaiting any filesystem work.
@@ -140,14 +140,14 @@ export class ScreenDemoRecorder {
       this.recorder.start(1000);
       this.tick = this.setIntervalFn(() => this.emit({ message: '录制中' }), 250);
       this.limitTimer = this.setTimeoutFn(() => this.stop('已达到 120 秒上限'), MAX_RECORDING_SECONDS * 1000);
-      this.emit({ message: '录制中：至少录满 10 秒；停止共享也会保存。' });
+      this.emit({ message: '录制中：请至少录满 10 秒，提前停止共享也会自动保存。' });
       return true;
     } catch (error) {
       await this.abortWriter();
       this.stream?.getTracks().forEach((track) => track.stop());
       this.stream = null;
       this.phase = 'error';
-      this.emit({ message: error?.name === 'NotAllowedError' ? '未开始录制：请在 Chrome 共享对话框中选择并确认。' : `无法开始录制：${error.message}` });
+      this.emit({ message: error?.name === 'NotAllowedError' ? '未开始录制：请在 Chrome 共享弹窗中选择当前标签页并确认。' : `无法开始录制：${error.message}` });
       return false;
     }
   }
@@ -156,7 +156,7 @@ export class ScreenDemoRecorder {
     if (this.phase !== 'recording') return false;
     const seconds = (this.now() - this.startedAt) / 1000;
     if (seconds < MIN_RECORDING_SECONDS && reason === '用户停止') {
-      this.emit({ message: `请至少再录 ${(MIN_RECORDING_SECONDS - seconds).toFixed(1)} 秒，以满足 10 秒下限。` });
+      this.emit({ message: `请继续录制至少 ${(MIN_RECORDING_SECONDS - seconds).toFixed(1)} 秒，以满足 10 秒最小时长要求。` });
       return false;
     }
     this.phase = 'stopping';
@@ -191,9 +191,9 @@ export class ScreenDemoRecorder {
       if (this.writer) await this.writer.close();
       else this.download(new Blob(this.chunks, { type: this.recorder?.mimeType || 'video/webm' }), this.name);
       this.phase = 'complete';
-      const destination = this.directory ? `已保存到 ${this.directory.name}/${this.name}` : `已下载 ${this.name}`;
+      const destination = this.directory ? `已保存至 ${this.directory.name}/${this.name}` : `已下载 ${this.name}`;
       this.emit({
-        message: `${destination}（${seconds.toFixed(1)} 秒；${seconds >= MIN_RECORDING_SECONDS ? '时长合格' : '少于 10 秒，请重录'}）。`,
+        message: `${destination}（${seconds.toFixed(1)} 秒；${seconds >= MIN_RECORDING_SECONDS ? '符合时长要求' : '不足 10 秒，请重新录制'}）。`,
         result: { name: this.name, seconds, destination: this.directory ? 'directory' : 'download', validDuration: seconds >= MIN_RECORDING_SECONDS && seconds <= MAX_RECORDING_SECONDS },
       });
     } catch (finishError) {

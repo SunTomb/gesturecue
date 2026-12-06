@@ -106,12 +106,12 @@ function setupRecorder() {
 function phaseLabel(phase) {
   return (
     {
-      neutral: '中性',
-      arming: '稳定计时',
-      locked: '已锁定，等待松手',
-      'release-pending': '确认松手',
+      neutral: '待机',
+      arming: '稳定确认中',
+      locked: '已锁定 · 请放下手',
+      'release-pending': '等待松手复位',
       pointer: '指针模式',
-      conflict: '冲突抑制',
+      conflict: '手势冲突 · 已抑制',
     }[phase] ?? phase
   );
 }
@@ -259,12 +259,12 @@ function setMode(mode) {
   elements.mouseMode.setAttribute('aria-pressed', String(mouse));
   elements.presentMode.classList.toggle('is-active', !mouse);
   elements.mouseMode.classList.toggle('is-active', mouse);
-  elements.control.textContent = mouse ? '等待食指定位' : '中性';
+  elements.control.textContent = mouse ? '等待竖食指定位' : '待机';
   elements.recent.textContent = '—';
   syncDesktopButton();
 }
 
-const mousePhases = {idle: '等待手势', pointer: '指针移动', wheel: '滚轮模式 · 上下移手', conflict: '多手冲突，已暂停'};
+const mousePhases = {idle: '等待手势', pointer: '指针移动中', wheel: '滚轮模式 · 上下移手', conflict: '多手冲突 · 已暂停'};
 
 function mouseFrame(selected, conflict, width, height, now) {
   const gesture = selected?.label ?? null;
@@ -284,7 +284,7 @@ function mouseFrame(selected, conflict, width, height, now) {
   runtime.hoverClick = next.state;
   if (key && next.state && !next.state.paused) {
     progress = next.state.progress;
-    elements.control.textContent = next.state.fired ? '已单击，移向下一处' : '食指悬停中 · ' + Math.round(progress * 100) + '%';
+    elements.control.textContent = next.state.fired ? '已触发单击 · 可移向下一处' : '悬停计时中 · ' + Math.round(progress * 100) + '%';
   }
   if (next.click) events.push({type: 'click', ...state.pointer});
   drawPointer(showPoint && !runtime.nativeArmed ? state.pointer : null, progress);
@@ -355,7 +355,7 @@ function processDetections(
     ? '多手冲突，已抑制'
     : selected
       ? `${selected.label} ${(selected.score * 100).toFixed(0)}%`
-      : detections.some(d => d.label === 'other') ? '检测到手，手势未确认' : '未检测到手势';
+      : detections.some(d => d.label === 'other') ? '检测到手部，手势待确认' : '未检测到手势';
   if (runtime.mode === 'mouse') return mouseFrame(selected, conflict, sourceWidth, sourceHeight, now);
   const transition = stepControl(
     runtime.controlState,
@@ -365,9 +365,9 @@ function processDetections(
   );
   runtime.controlState = transition.state;
   transition.events.forEach((event) => {
-    if (event.command === 'next') setPage(runtime.activePage + 1, 'like 手势');
+    if (event.command === 'next') setPage(runtime.activePage + 1, '竖拇指');
     if (event.command === 'previous')
-      setPage(runtime.activePage - 1, 'dislike 手势');
+      setPage(runtime.activePage - 1, '倒拇指');
     if (event.command !== 'pointer')
       elements.recent.textContent = event.gesture;
   });
@@ -470,7 +470,7 @@ async function startCamera() {
     elements.fps.textContent = '测量中';
     runtime.running = true;
     syncDesktopButton();
-    setStatus('摄像头与本地推理已运行', 'running');
+    setStatus('摄像头与本地推理运行中', 'running');
     setControls(true);
     scheduleFrame();
   } catch (error) {
@@ -478,11 +478,11 @@ async function startCamera() {
     runtime.running = false;
     await stopCamera({ silent: true });
     const cameraMessages = {
-      NotAllowedError: '请在 Chrome 地址栏的网站设置中允许摄像头，然后重试',
-      NotFoundError: '未找到摄像头，请连接设备后重试',
-      NotReadableError: '摄像头暂时无法读取，请关闭占用它的程序后重试',
+      NotAllowedError: '请在 Chrome 地址栏左侧的网站设置中允许摄像头权限，然后重试',
+      NotFoundError: '未检测到可用摄像头，请连接设备后重试',
+      NotReadableError: '摄像头无法读取，请关闭其他占用摄像头的程序后重试',
     };
-    setStatus(cameraMessages[error.name] || `无法开始：${error.message}`, 'error');
+    setStatus(cameraMessages[error.name] || `启动失败：${error.message}`, 'error');
     elements.backend.textContent = '后端：未就绪';
     elements.detection.textContent = '模型未运行';
     setControls(false, true);
@@ -507,7 +507,7 @@ async function stopCamera({ silent = false } = {}) {
   elements.cursor.classList.remove('visible');
   runtime.controlState = createControlState();
   runtime.trackedBox = null;
-  elements.control.textContent = '中性';
+  elements.control.textContent = '待机';
   elements.detection.textContent = '—';
   elements.backend.textContent = '后端：未初始化';
   elements.fps.textContent = '—';
@@ -566,7 +566,7 @@ function renderBaseline(epochs) {
     <text x="${width-pad}" y="${height-8}" text-anchor="end">${maxEpoch}</text>`;
   chart.append(svg);
   const best = valid.reduce((prev, row) => row.map5095 > prev.map5095 ? row : prev);
-  note.textContent = `第 ${best.epoch} 轮的验证集 mAP50–95 最高，为 ${best.map5095.toFixed(3)}。同轮 mAP50 为 ${best.map50.toFixed(3)}。`;
+  note.textContent = `第 ${best.epoch} 轮取得最高验证集 mAP50–95（${best.map5095.toFixed(3)}），同轮 mAP50 达 ${best.map50.toFixed(3)}。`;
 }
 async function loadBaseline() {
   try {
@@ -596,7 +596,7 @@ $('#vertical-reach').addEventListener('change', () => {
   applyZone();
 });
 function updateAimHelp() {
-  $('#aim-help').textContent = runtime.nativeArmed ? '停在一处 0.8 秒即单击' : '指向同一按钮 0.8 秒即单击';
+  $('#aim-help').textContent = runtime.nativeArmed ? '静止停留 0.8 秒触发单击' : '悬停同一按钮 0.8 秒单击';
 }
 for (const button of document.querySelectorAll('[data-mouse-topic]')) {
   button.addEventListener('click', () => {
