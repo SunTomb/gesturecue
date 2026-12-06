@@ -18,6 +18,10 @@ Open [the local presenter](http://127.0.0.1:8765/), enable the webcam, and keep 
 
 ## Reproduce detection and control experiments
 
+Both matched model sizes completed 60 epochs. Revalidation of the best checkpoints on the same 1,115 original validation images yielded mAP50–95 of **0.8358 for YOLOv8n** (2.69M parameters, epoch 60) and **0.8533 for YOLOv8s** (9.84M parameters, epoch 55). Both used 416 px, batch 16 and FP32 for this evaluation. The browser demo uses the separately trained, tested YOLOv8n deployment checkpoint. [Paired validation results](results/final-model/model-size-validation.json) · [YOLOv8s training curve](results/final-model/yolov8s-matched-training.csv)
+
+To reproduce the size comparison, train one baseline per architecture with the corresponding COCO initialization and the same training arguments. Run the paired evaluator with both best checkpoints and `--conditions clean --model YOLOv8n=... --model YOLOv8s=...`. Pass its JSON and the two training CSVs to `ml/summarize_model_size.py` to regenerate the compact comparison.
+
 Download the original ZIP from the [HaGRID 30k/384p dataset](https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p). The experiment used Python 3.10, Ultralytics 8.3.0, PyTorch 2.5.1 + CUDA 12.1 and a single A100 for the matched training arms. Install PyTorch/torchvision for your CUDA version, plus `ultralytics==8.3.0`, `numpy==1.26.4`, `opencv-python==4.11.0.86`, `pandas`, `pyarrow`, `pillow`, `pyyaml`, `onnx` and `matplotlib` in an isolated Python environment.
 
 ```powershell

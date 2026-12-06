@@ -1,0 +1,123 @@
+{
+  "description": "Independent evaluation of both selected checkpoints on the original validation images.",
+  "split": "val",
+  "images": 1115,
+  "instances": 1379,
+  "imgsz": 416,
+  "batch": 16,
+  "protocol": {
+    "imgsz": 416,
+    "batch": 16,
+    "split": "val",
+    "half": false,
+    "workers": 0,
+    "rect": false,
+    "dataset_rect": false,
+    "dataset_length": 1115
+  },
+  "sealed_test_used": false,
+  "validation_manifest_sha256": "eccd12d734a3c8d1987e8225dc71263a9bbf82b2f0d80624b65dbefdf0e0faf8",
+  "software": {
+    "torch": "2.5.1+cu121",
+    "ultralytics": "8.3.0",
+    "opencv": "4.11.0"
+  },
+  "models": {
+    "YOLOv8n": {
+      "parameters": 2690988,
+      "epochs_completed": 60,
+      "selection_epoch": 60,
+      "training_csv_sha256": "1210acb6d49d310724f942384a41cf90331881c5bc3b8c49377e83f7cff92a43",
+      "weights_sha256": "e202185b93a8c47a8dc24576ca1ef1c8052c51e3dc0bd4af56f644e4cf13e1c4",
+      "overall": {
+        "metrics/precision(B)": 0.9747233848163945,
+        "metrics/recall(B)": 0.9620347775647428,
+        "metrics/mAP50(B)": 0.9853909267360836,
+        "metrics/mAP50-95(B)": 0.8358455574653739,
+        "fitness": 0.850800094392445
+      },
+      "per_class": [
+        {
+          "classId": 0,
+          "className": "like",
+          "precision": 0.9867223471068892,
+          "recall": 0.9642857142857143,
+          "AP50": 0.9906799103030695,
+          "AP50-95": 0.8438774953183668
+        },
+        {
+          "classId": 1,
+          "className": "dislike",
+          "precision": 0.9927292542086902,
+          "recall": 0.9787641477411944,
+          "AP50": 0.9946105910936885,
+          "AP50-95": 0.8584382657276706
+        },
+        {
+          "classId": 2,
+          "className": "one",
+          "precision": 0.9809217375683555,
+          "recall": 0.966461089387297,
+          "AP50": 0.9906306805195122,
+          "AP50-95": 0.8629541261132994
+        },
+        {
+          "classId": 3,
+          "className": "other",
+          "precision": 0.9385202003816434,
+          "recall": 0.9386281588447654,
+          "AP50": 0.9656425250280644,
+          "AP50-95": 0.7781123427021595
+        }
+      ]
+    },
+    "YOLOv8s": {
+      "parameters": 9840508,
+      "epochs_completed": 60,
+      "selection_epoch": 55,
+      "training_csv_sha256": "afdced521c88c17038aa38b5ba4e3bb58ecd1a30be882ab3380421ed2522b2ce",
+      "weights_sha256": "6c488901da3e57e20658b8b60b3f496f88f4efe2bc1646503fd14e7713e76382",
+      "overall": {
+        "metrics/precision(B)": 0.9846939254327721,
+        "metrics/recall(B)": 0.9709993814561164,
+        "metrics/mAP50(B)": 0.9885506735444994,
+        "metrics/mAP50-95(B)": 0.8532633786222139,
+        "fitness": 0.8667921081144425
+      },
+      "per_class": [
+        {
+          "classId": 0,
+          "className": "like",
+          "precision": 0.9943153818346865,
+          "recall": 0.9857142857142858,
+          "AP50": 0.9934521025067369,
+          "AP50-95": 0.8565775448060705
+        },
+        {
+          "classId": 1,
+          "className": "dislike",
+          "precision": 0.999069632922493,
+          "recall": 0.989247311827957,
+          "AP50": 0.9949640287769784,
+          "AP50-95": 0.8702206898668774
+        },
+        {
+          "classId": 2,
+          "className": "one",
+          "precision": 0.9812374670877114,
+          "recall": 0.9830431484988297,
+          "AP50": 0.9909311683662695,
+          "AP50-95": 0.8797374752288094
+        },
+        {
+          "classId": 3,
+          "className": "other",
+          "precision": 0.9641532198861978,
+          "recall": 0.9259927797833934,
+          "AP50": 0.9748553945280127,
+          "AP50-95": 0.8065178045870974
+        }
+      ]
+    }
+  }
+}
