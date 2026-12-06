@@ -1,0 +1,199 @@
+{
+  "purpose": "Illustrative synthetic observations at 10 Hz; no webcam or ONNX inference",
+  "screenWidth": 1440,
+  "targetX": 0.5,
+  "zone": {
+    "left": 0.18,
+    "top": 0.16,
+    "width": 0.64,
+    "height": 0.68
+  },
+  "steady": [
+    {
+      "timeMs": 0,
+      "gesture": "one",
+      "cameraX": 0.5,
+      "pointerX": 0.5,
+      "errorPx": 0,
+      "click": null
+    },
+    {
+      "timeMs": 100,
+      "gesture": "one",
+      "cameraX": 0.5,
+      "pointerX": 0.5,
+      "errorPx": 0,
+      "click": null
+    },
+    {
+      "timeMs": 200,
+      "gesture": "one",
+      "cameraX": 0.5,
+      "pointerX": 0.5,
+      "errorPx": 0,
+      "click": null
+    },
+    {
+      "timeMs": 300,
+      "gesture": "one",
+      "cameraX": 0.5,
+      "pointerX": 0.5,
+      "errorPx": 0,
+      "click": null
+    },
+    {
+      "timeMs": 400,
+      "gesture": "one",
+      "cameraX": 0.5,
+      "pointerX": 0.5,
+      "errorPx": 0,
+      "click": null
+    },
+    {
+      "timeMs": 500,
+      "gesture": "one",
+      "cameraX": 0.5,
+      "pointerX": 0.5,
+      "errorPx": 0,
+      "click": null
+    },
+    {
+      "timeMs": 600,
+      "gesture": "like",
+      "cameraX": 0.535,
+      "pointerX": 0.5,
+      "errorPx": 0,
+      "click": null
+    },
+    {
+      "timeMs": 700,
+      "gesture": "like",
+      "cameraX": 0.535,
+      "pointerX": 0.5,
+      "errorPx": 0,
+      "click": null
+    },
+    {
+      "timeMs": 800,
+      "gesture": "like",
+      "cameraX": 0.535,
+      "pointerX": 0.5,
+      "errorPx": 0,
+      "click": null
+    },
+    {
+      "timeMs": 900,
+      "gesture": "like",
+      "cameraX": 0.535,
+      "pointerX": 0.5,
+      "errorPx": 0,
+      "click": null
+    },
+    {
+      "timeMs": 1000,
+      "gesture": "like",
+      "cameraX": 0.535,
+      "pointerX": 0.5,
+      "errorPx": 0,
+      "click": {
+        "type": "click",
+        "x": 0.5,
+        "y": 0.49999999999999994
+      }
+    }
+  ],
+  "transition": [
+    {
+      "timeMs": 0,
+      "gesture": "one",
+      "cameraX": 0.5,
+      "pointerX": 0.5,
+      "errorPx": 0,
+      "click": null
+    },
+    {
+      "timeMs": 100,
+      "gesture": "one",
+      "cameraX": 0.5,
+      "pointerX": 0.5,
+      "errorPx": 0,
+      "click": null
+    },
+    {
+      "timeMs": 200,
+      "gesture": "one",
+      "cameraX": 0.5,
+      "pointerX": 0.5,
+      "errorPx": 0,
+      "click": null
+    },
+    {
+      "timeMs": 300,
+      "gesture": "one",
+      "cameraX": 0.5,
+      "pointerX": 0.5,
+      "errorPx": 0,
+      "click": null
+    },
+    {
+      "timeMs": 400,
+      "gesture": "one",
+      "cameraX": 0.516,
+      "pointerX": 0.5172908708025855,
+      "errorPx": 24.898853955723137,
+      "click": null
+    },
+    {
+      "timeMs": 500,
+      "gesture": "one",
+      "cameraX": 0.528,
+      "pointerX": 0.535590926182642,
+      "errorPx": 51.250933703004534,
+      "click": null
+    },
+    {
+      "timeMs": 600,
+      "gesture": "like",
+      "cameraX": 0.535,
+      "pointerX": 0.535590926182642,
+      "errorPx": 51.250933703004534,
+      "click": null
+    },
+    {
+      "timeMs": 700,
+      "gesture": "like",
+      "cameraX": 0.535,
+      "pointerX": 0.535590926182642,
+      "errorPx": 51.250933703004534,
+      "click": null
+    },
+    {
+      "timeMs": 800,
+      "gesture": "like",
+      "cameraX": 0.535,
+      "pointerX": 0.535590926182642,
+      "errorPx": 51.250933703004534,
+      "click": null
+    },
+    {
+      "timeMs": 900,
+      "gesture": "like",
+      "cameraX": 0.535,
+      "pointerX": 0.535590926182642,
+      "errorPx": 51.250933703004534,
+      "click": null
+    },
+    {
+      "timeMs": 1000,
+      "gesture": "like",
+      "cameraX": 0.535,
+      "pointerX": 0.535590926182642,
+      "errorPx": 51.250933703004534,
+      "click": {
+        "type": "click",
+        "x": 0.535590926182642,
+        "y": 0.49999999999999994
+      }
+    }
+  ]
+}
