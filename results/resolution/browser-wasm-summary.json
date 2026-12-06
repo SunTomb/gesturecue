@@ -1,0 +1,13 @@
+{
+  "experiment": "frozen-checkpoint-resolution-browser",
+  "sample": "data/hagrid/manifests/val_fixed_30.txt",
+  "sample_count": 30,
+  "ground_truth_instances": 42,
+  "backend": "ONNX Runtime Web WASM, single thread",
+  "timing_scope": "letterbox + RGB/NCHW + ONNX run + decode/NMS; one warm-up per image excluded",
+  "exports_not_published": true,
+  "results": [
+    {"input_size": 320, "onnx_sha256": "d5c3d33d339bc112d90a04fe36189362bbf9cb2b5a8cdc55e445e051faaa77ba", "mAP50": 0.9702970297029703, "mAP50_95": 0.7905729903347478, "median_ms": 168.89999999850988, "p95_ms": 179.39999999850988},
+    {"input_size": 416, "onnx_sha256": "2971815e33141240c44f520444b93ee3d587b19bd2692b08f9e769d978fddb06", "mAP50": 0.9702970297029703, "mAP50_95": 0.8348772689768977, "median_ms": 296.3999999985099, "p95_ms": 317.5}
+  ]
+}

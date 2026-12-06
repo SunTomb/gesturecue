@@ -1,0 +1,12 @@
+{
+  "experiment": "frozen-checkpoint-resolution",
+  "checkpoint": "weights/deployed-best.pt",
+  "checkpoint_sha256": "a59fa2a7ef47e26bb78aea5ba28f64d989f6f490091936250fd33f8b6356424c",
+  "split": "val",
+  "images": 1115,
+  "exports_not_published": true,
+  "results": [
+    {"input_size": 320, "onnx_sha256": "d5c3d33d339bc112d90a04fe36189362bbf9cb2b5a8cdc55e445e051faaa77ba", "mAP50": 0.9673732734977494, "mAP50_95": 0.776248849227047, "precision": 0.9582834580754092, "recall": 0.9383212230195631},
+    {"input_size": 416, "onnx_sha256": "2971815e33141240c44f520444b93ee3d587b19bd2692b08f9e769d978fddb06", "mAP50": 0.9870439520213784, "mAP50_95": 0.8133620116585017, "precision": 0.9802271133242936, "recall": 0.967065287996224}
+  ]
+}

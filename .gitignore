@@ -12,3 +12,8 @@ demo-recordings/*
 *.y4m
 *.webm
 *.mp4
+results/resolution/*.onnx
+results/resolution/frozen-best_map5095.pt
+results/resolution/val-*/
+results/resolution/export-validation-*.json
+results/resolution/fixed-30-browser-wasm-*.json

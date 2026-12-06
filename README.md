@@ -43,6 +43,17 @@ To repeat the test only after checkpoint selection is fixed, provide a locally p
 python ml/evaluate_sealed_test.py --weights weights/deployed-best.pt --data data/hagrid/data.yaml --selection results/baseline-checkpoint-selection.json --output results/final-model/repeat-sealed-test.json --device 0
 ```
 
+### Frozen-checkpoint input-size verification
+
+The same SHA-256-verified deployed checkpoint was exported at fixed 320 and 416 square inputs, then evaluated on the full 1,115-image validation split. The ONNX exports were also run directly through single-thread ONNX Runtime Web WASM in an isolated headless Chrome on the same fixed 30-image validation subset. These are offline validation measurements; they do not modify the deployed `web/model/gesture.onnx` or request a camera.
+
+| Input | Full-val mAP50 | Full-val mAP50–95 | Fixed-30 browser mAP50–95 | WASM median | WASM p95 |
+|---|---:|---:|---:|---:|---:|
+| 320 | 0.9674 | 0.7762 | 0.7906 | 168.9 ms | 179.4 ms |
+| 416 | 0.9870 | 0.8134 | 0.8349 | 296.4 ms | 317.5 ms |
+
+416 gained 0.0371 full-validation mAP50–95, while its median browser processing time was 75.5% higher. The record, validation summaries, and portable reproduction scripts are in [the resolution report](results/resolution/REPORT.md) and [resolution QA folder](qa/resolution/README.md). No alternative ONNX exports, dataset images, camera recordings, or personal videos are published.
+
 For the control ablation, regenerate the data as above, install QA dependencies and run:
 
 ```powershell

@@ -1,0 +1,9 @@
+path: ../../data/hagrid
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: like
+  1: dislike
+  2: one
+  3: other
