@@ -45,7 +45,7 @@ async function main() {
     assert.equal(steady.clicks.length, 1);
     assert.ok(Math.abs(steady.clicks[0]) < .01);
     await page.selectOption('#click-mode', 'classic');
-    assert.equal(new URL(page.url()).searchParams.has('aim'), false);
+    assert.equal(new URL(page.url()).searchParams.get('aim'), 'classic');
     const classic = await replay(page);
     assert.equal(classic.ring, false);
     assert.equal(classic.clicks.length, 1);

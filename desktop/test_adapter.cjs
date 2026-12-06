@@ -5,7 +5,8 @@ const path = require('node:path');
 const fs = require('node:fs/promises');
 const { launch, validCommand } = require('./desktop_launcher.cjs');
 
-async function replayDesktop(page) {
+async function replayDesktop(page, clickMode) {
+  await page.selectOption('#click-mode', clickMode);
   // Observe acknowledgements of the real binding. The Python adapter is in diagnostic mode.
   await page.evaluate(() => {
     const send = window.gestureDesktopInput;
@@ -24,6 +25,11 @@ async function replayDesktop(page) {
     backend: document.querySelector('#backend-status').textContent,
     moves: window.accepted.filter(e => e.type === 'move').length,
     clicks: window.accepted.filter(e => e.type === 'click').length,
+    clickMatchesLastMove: window.accepted.every((event, i, events) => {
+      if (event.type !== 'click') return true;
+      const move = events.slice(0, i).findLast(item => item.type === 'move');
+      return move && event.x === move.x && event.y === move.y;
+    }),
     wheelSteps: window.accepted.filter(e => e.type === 'wheel').map(e => e.steps),
     webpageTopic: document.querySelector('[data-mouse-topic][aria-pressed="true"]').dataset.mouseTopic,
   }));
@@ -31,11 +37,13 @@ async function replayDesktop(page) {
   report.afterStop = await page.evaluate(() => window.gestureDesktopInput({type: 'move', x: 0.5, y: 0.5}));
   assert.ok(report.moves > 0);
   assert.equal(report.clicks, 1);
+  assert.equal(report.clickMatchesLastMove, true);
   assert.ok(report.wheelSteps.includes(1) && report.wheelSteps.includes(-1));
   assert.equal(report.webpageTopic, 'results', 'native mouse and web click must not fire together');
   assert.equal(report.afterStop.armed, false);
-  const output = path.resolve(__dirname, '../results/mouse-desktop-diagnostic.json');
-  await fs.writeFile(output, JSON.stringify({passed: true, sendInputEnabled: false, ...report}, null, 2));
+  const name = 'mouse-desktop-diagnostic' + (clickMode === 'classic' ? '' : '-' + clickMode) + '.json';
+  const output = path.resolve(__dirname, '../results', name);
+  await fs.writeFile(output, JSON.stringify({passed: true, sendInputEnabled: false, clickMode, ...report}, null, 2));
 }
 
 (async () => {
@@ -43,6 +51,8 @@ async function replayDesktop(page) {
   assert.equal(validCommand({ type: 'click', x: 1.1, y: 0 }), false);
   assert.equal(validCommand({ type: 'wheel', steps: 1.5 }), false);
   const cameraFixture = process.argv[2];
+  const clickMode = process.argv[3] || 'classic';
+  assert.ok(['classic', 'steady', 'hover'].includes(clickMode));
   if (cameraFixture) await fs.access(cameraFixture);
   const app = await launch({ diagnostic: true, headless: true, cameraFixture });
   try {
@@ -59,7 +69,7 @@ async function replayDesktop(page) {
     for (const key of ['armed', 'move', 'click', 'wheel']) assert.equal(result[key].armed, true, key);
     assert.equal(result.move.diagnostic, true);
     assert.deepEqual(result.disarmed, { armed: false, reason: 'disarmed' });
-    if (cameraFixture) await replayDesktop(app.page);
+    if (cameraFixture) await replayDesktop(app.page, clickMode);
     console.log('desktop binding safe diagnostic: PASS', JSON.stringify(result));
   } finally { await app.stop(); }
 })().catch(error => { console.error(error.stack || error); process.exitCode = 1; });

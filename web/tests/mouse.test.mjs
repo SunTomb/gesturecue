@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {createMouseState, POINTER_ZONES, screenPoint, stepMouse} from '../mouse.js';
+import {createMouseState, pointerZone, POINTER_ZONES, screenPoint, stepHover, stepMouse} from '../mouse.js';
 
 function hand() {
   let state = createMouseState();
@@ -95,6 +95,59 @@ function trial() {
     return result;
   };
 }
+
+test('short travel reaches each exact vertical edge immediately and retains horizontal calibration', () => {
+  for (const h of ['center','left','right']) {
+    const zone = pointerZone(h, 'short');
+    assert.equal(zone.width, POINTER_ZONES[h].width);
+    assert.equal(zone.left, POINTER_ZONES[h].left);
+    assert.ok(zone.height < pointerZone(h, 'standard').height);
+    assert.ok(pointerZone(h, 'wide').height > pointerZone(h, 'standard').height);
+    let state = createMouseState();
+    for (const [t, y, expected] of [[0,zone.top+zone.height/2,.5], [100,zone.top-.001,0], [200,zone.top+zone.height+.001,1]]) {
+      const result = stepMouse(state, {gesture:'one',center:{x:.5,y}}, t, zone, 'hover');
+      state = result.state;
+      assert.ok(Math.abs(result.events[0].y - expected) < 1e-12);
+    }
+  }
+});
+
+test('browser hover follows the button despite movement and fires once, never on a quick pass', () => {
+  let state = null;
+  function visit(t, key, x, missing = false) {
+    const next = stepHover(state, {key, point: key ? {x,y:.5} : null, missing}, t);
+    state = next.state;
+    return next.click;
+  }
+  for (const [t,key,x] of [[0,'a',.2],[200,'a',.25],[300,'b',.35],[500,'b',.39],[700,'b',.36],[900,'b',.37]])
+    assert.equal(visit(t,key,x), false);
+  assert.equal(visit(1100,'b',.33), true);
+  assert.equal(visit(1200,null,0), false);
+  assert.equal(visit(1300,'b',.35), false);
+  assert.equal(visit(1500,'b',.37), false);
+  visit(1600,'c',.5); visit(1800,'c',.52); visit(2100,'c',.54); visit(2400,'c',.55);
+  assert.equal(visit(2600,'c',.56), true);
+  visit(2700,null,0,true); visit(3000,null,0,true);
+  assert.equal(visit(3100,'c',.5), false);
+  assert.equal(state.progress, 0);
+});
+
+test('hover pauses across a brief dropout and native movement starts a new dwell, without thumb clicks', () => {
+  let state = null;
+  for (const [now, x, expected] of [[0,.3,0],[200,.31,.25],[300,null,.25],[400,.3,.25],[500,.5,0],[800,.51,.375],[1100,.49,.75],[1300,.5,1]]) {
+    const result = stepHover(state, {key:x === null ? null : 'desktop', point:x === null ? null : {x,y:.5},
+      native:true, missing:x === null}, now);
+    state = result.state;
+    assert.equal(result.click, now === 1300);
+    assert.equal(state.progress, expected);
+  }
+  let mouse = createMouseState();
+  for (const [t, gesture] of [[0,'one'],[200,'one'],[300,'like'],[700,'like']]) {
+    const r = stepMouse(mouse, {gesture,center:{x:.5,y:.5}}, t, POINTER_ZONES.center, 'hover');
+    mouse = r.state;
+    assert.ok(!r.events.some(e => e.type === 'click'));
+  }
+});
 
 test('steady aim takes time and evidence, keeps the rendered and clicked point through curling, and fires once', () => {
   const frame = trial();

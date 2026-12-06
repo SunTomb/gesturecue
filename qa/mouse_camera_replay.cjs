@@ -6,16 +6,18 @@ const { spawnSync } = require('node:child_process');
 const { chromium } = require('playwright-core');
 
 const root = path.resolve(__dirname, '..');
-const fixture = path.join(root, '.cache', 'mouse-camera.y4m');
 const predictionFile = path.join(root, 'results', 'baseline-browser-webgpu.json');
 const images = path.join(root, 'data', 'hagrid', 'images', 'val');
 const url = process.argv[2] || 'http://127.0.0.1:8765/';
-const clickMode = new URL(url).searchParams.get('aim') === 'steady' ? 'steady' : 'classic';
-const output = path.join(root, 'results', clickMode === 'steady' ? 'mouse-camera-replay-steady.json' : 'mouse-camera-replay.json');
+const requested = new URL(url).searchParams.get('aim');
+const clickMode = ['classic','steady'].includes(requested) ? requested : 'hover';
+const suffix = clickMode === 'classic' ? '' : '-' + clickMode;
+const output = path.join(root, 'results', 'mouse-camera-replay' + suffix + '.json');
+const fixture = path.join(root, '.cache', 'mouse-camera' + suffix + '.y4m');
 const chromeArgs = ['--disable-background-timer-throttling', '--disable-renderer-backgrounding',
   '--autoplay-policy=no-user-gesture-required'];
 
-const toHand = point => [0.18 + point.x * 0.64, 0.16 + point.y * 0.68];
+const toHand = (point, zone) => [zone.left + point.x * zone.width, zone.top + point.y * zone.height];
 
 async function chooseTarget() {
   const browser = await chromium.launch({ channel: 'chrome', headless: true, args: chromeArgs });
@@ -29,16 +31,16 @@ async function chooseTarget() {
       if (!button) throw new Error('No [data-mouse-topic] button');
       const rect = button.getBoundingClientRect();
       if (!rect.width || !rect.height) throw new Error('Selected mouse topic is invisible');
-      return { index: buttons.indexOf(button), topic: button.dataset.mouseTopic,
+      return { index: buttons.indexOf(button), topic: button.dataset.mouseTopic, zone: window.GestureDemo.getState().zone,
         viewport: { x: (rect.left + rect.width / 2) / innerWidth, y: (rect.top + rect.height / 2) / innerHeight } };
     });
   } finally { await browser.close(); }
 }
 
 function buildFixture(target) {
-  const hand = toHand(target.viewport);
+  const hand = toHand(target.viewport, target.zone);
   const run = spawnSync('python', [path.join(root, 'qa', 'build_mouse_camera_fixture.py'),
-    predictionFile, images, fixture, '--pointer', String(hand[0]), String(hand[1])],
+    predictionFile, images, fixture, '--pointer', String(hand[0]), String(hand[1]), ...(clickMode === 'hover' ? ['--hover'] : [])],
   { cwd: root, encoding: 'utf8' });
   if (run.status !== 0) throw new Error(`Fixture creation failed:\n${run.stdout}\n${run.stderr}`);
   return hand;

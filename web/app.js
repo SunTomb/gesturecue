@@ -1,5 +1,5 @@
 import { GestureInference, inferSource, iou } from './inference.js';
-import { createMouseState, POINTER_ZONES, screenPoint, stepMouse } from './mouse.js';
+import { createMouseState, pointerZone, screenPoint, stepHover, stepMouse } from './mouse.js';
 import {
   createControlState,
   selectTrackedDetection,
@@ -8,6 +8,10 @@ import {
 import { MIN_RECORDING_SECONDS, ScreenDemoRecorder } from './recording.js';
 
 const $ = (selector) => document.querySelector(selector);
+const query = new URLSearchParams(location.search);
+const initialAim = ['classic', 'steady'].includes(query.get('aim')) ? query.get('aim') : 'hover';
+const defaultReach = mode => mode === 'hover' ? 'short' : 'standard';
+const initialReach = ['short','standard','wide'].includes(query.get('reach')) ? query.get('reach') : defaultReach(initialAim);
 const elements = {
   video: $('#camera-video'),
   overlay: $('#overlay'),
@@ -52,8 +56,9 @@ const runtime = {
   pointer: null,
   mode: 'present',
   mouse: createMouseState(),
-  clickMode: new URLSearchParams(location.search).get('aim') === 'steady' ? 'steady' : 'classic',
-  zone: POINTER_ZONES.center,
+  clickMode: initialAim,
+  zone: pointerZone('center', initialReach),
+  hoverClick: null,
   hover: null,
   nativeArmed: false,
   nativeVersion: 0,
@@ -130,7 +135,7 @@ function resizeCanvases(width, height) {
     if (canvas.height !== height) canvas.height = height;
   });
 }
-function drawDetections(detections, sourceWidth, sourceHeight) {
+function drawDetections(detections, sourceWidth, sourceHeight, tracked) {
   const context = elements.overlay.getContext('2d');
   context.clearRect(0, 0, sourceWidth, sourceHeight);
   if (runtime.mode === 'mouse') {
@@ -162,10 +167,22 @@ function drawDetections(detections, sourceWidth, sourceHeight) {
     context.fillStyle = '#172033';
     context.fillText(label, mirroredX + 5, Math.max(16, y - 7));
   });
+  if (runtime.mode === 'mouse' && tracked?.label === 'one') {
+    const point = handCenter(tracked.box, sourceWidth, sourceHeight);
+    context.beginPath();
+    context.arc(point.x * sourceWidth, point.y * sourceHeight, 5, 0, 2 * Math.PI);
+    context.fillStyle = '#3af0bc';
+    context.strokeStyle = '#172033';
+    context.lineWidth = 2;
+    context.fill();
+    context.stroke();
+  }
 }
-function drawPointer(point, locked = false) {
+function drawPointer(point, locked = false, progress = null) {
   elements.cursor.classList.toggle('visible', Boolean(point));
   elements.cursor.classList.toggle('aim-locked', Boolean(point) && locked);
+  elements.cursor.classList.toggle('timing', Boolean(point) && progress !== null);
+  if (progress !== null) elements.cursor.style.setProperty('--dwell-angle', (progress * 360) + 'deg');
   if (!point) return;
   elements.cursor.style.left = `${point.x * (innerWidth - 1)}px`;
   elements.cursor.style.top = `${point.y * (innerHeight - 1)}px`;
@@ -176,13 +193,14 @@ function updatePointer(detection, sourceWidth, sourceHeight) {
     runtime.pointer = null;
     return;
   }
-  const target = screenPoint(handCenter(detection.box, sourceWidth, sourceHeight));
+  const target = screenPoint(handCenter(detection.box, sourceWidth, sourceHeight), runtime.zone);
   runtime.pointer = runtime.pointer
     ? {
         x: runtime.pointer.x * 0.72 + target.x * 0.28,
         y: runtime.pointer.y * 0.72 + target.y * 0.28,
       }
     : target;
+  if (target.y === 0 || target.y === 1) runtime.pointer.y = target.y;
   drawPointer(runtime.pointer);
 }
 
@@ -207,6 +225,7 @@ function syncDesktopButton() {
   elements.desktop.disabled = !runtime.running;
   elements.desktop.setAttribute('aria-pressed', String(runtime.nativeArmed));
   elements.desktop.textContent = runtime.nativeArmed ? '暂停系统鼠标（Esc）' : '启用系统鼠标';
+  updateAimHelp();
 }
 
 function disarmDesktop() {
@@ -219,6 +238,7 @@ function disarmDesktop() {
 
 function clearMouse() {
   runtime.mouse = createMouseState();
+  runtime.hoverClick = null;
   runtime.pointer = null;
   setHover(null);
   drawPointer(null);
@@ -234,6 +254,8 @@ function setMode(mode) {
   for (const id of ['#slide-viewport', '#deck-nav', '#slide-index', '#present-help']) $(id).hidden = mouse;
   for (const id of ['#mouse-workspace', '#mouse-help']) $(id).hidden = !mouse;
   $('#pointer-zone-control').hidden = !mouse;
+  $('#vertical-control').hidden = !mouse;
+  $('#reach-hint').hidden = !mouse;
   $('#click-mode-control').hidden = !mouse;
   elements.presentMode.setAttribute('aria-pressed', String(!mouse));
   elements.mouseMode.setAttribute('aria-pressed', String(mouse));
@@ -256,10 +278,23 @@ function mouseFrame(selected, conflict, width, height, now) {
   elements.control.textContent = mousePhases[state.phase];
   const showPoint = ['pointer','anchored','clickPending','clicked','wheel'].includes(state.phase);
   const locked = runtime.clickMode === 'steady' && ['anchored','clickPending'].includes(state.phase);
-  drawPointer(showPoint && !runtime.nativeArmed ? state.pointer : null, locked);
   const hit = hitAt(state.pointer);
   const control = hit?.closest('button:not(:disabled), a[href], summary, input:not(:disabled), select:not(:disabled)');
   const target = elements.mouseWorkspace.contains(control) ? control : null;
+  let progress = null;
+  if (runtime.clickMode === 'hover') {
+    const key = gesture === 'one' && !conflict ? (runtime.nativeArmed ? 'desktop' : target) : null;
+    if (conflict || gesture === 'like' || gesture === 'dislike') runtime.hoverClick = null;
+    const next = stepHover(runtime.hoverClick, {key, point: state.pointer, native: runtime.nativeArmed,
+      missing: !gesture && !conflict}, now);
+    runtime.hoverClick = next.state;
+    if (key && next.state && !next.state.paused) {
+      progress = next.state.progress;
+      elements.control.textContent = next.state.fired ? '已单击，移向下一处' : '食指悬停中 · ' + Math.round(progress * 100) + '%';
+    }
+    if (next.click) events.push({type: 'click', ...state.pointer});
+  }
+  drawPointer(showPoint && !runtime.nativeArmed ? state.pointer : null, locked, progress);
   setHover(showPoint && !runtime.nativeArmed ? target : null);
   for (const event of events) {
     if (event.type === 'click') elements.recent.textContent = '左键单击';
@@ -368,8 +403,8 @@ async function processFrame(operation, frameTime) {
   const data = context.getImageData(0, 0, width, height);
   const detections = await inferSource(runtime.detector, data, width, height);
   if (operation !== runtime.operation) return;
-  drawDetections(detections, width, height);
-  processDetections(detections, width, height, frameTime);
+  const result = processDetections(detections, width, height, frameTime);
+  drawDetections(detections, width, height, result?.selected);
   if (runtime.nativeTask) {
     await runtime.nativeTask;
     runtime.nativeTask = null;
@@ -552,24 +587,35 @@ async function loadBaseline() {
 elements.start.addEventListener('click', startCamera);
 elements.presentMode.addEventListener('click', () => setMode('present'));
 elements.mouseMode.addEventListener('click', () => setMode('mouse'));
-$('#pointer-zone').addEventListener('change', (event) => {
-  runtime.zone = POINTER_ZONES[event.target.value] ?? POINTER_ZONES.center;
+function applyZone() {
+  runtime.zone = pointerZone($('#pointer-zone').value, $('#vertical-reach').value);
   clearMouse();
   if (runtime.nativeArmed) onDesktopPaused();
+}
+$('#pointer-zone').addEventListener('change', applyZone);
+$('#vertical-reach').addEventListener('change', () => {
+  const url = new URL(location.href);
+  url.searchParams.set('reach', $('#vertical-reach').value);
+  history.replaceState(null, '', url);
+  applyZone();
 });
 function updateAimHelp() {
   $('#click-mode').value = runtime.clickMode;
-  $('#aim-help').textContent = runtime.clickMode === 'steady' ? '停稳至双环，再换拇指' : '定位';
+  $('#aim-help').textContent = {hover: runtime.nativeArmed ? '停在一处 0.8 秒即单击' : '指向按钮 0.8 秒即单击',
+    steady: '停稳至双环，再换拇指', classic: '定位'}[runtime.clickMode];
+  $('#thumb-help').hidden = runtime.clickMode === 'hover';
+  $('#reach-hint').textContent = runtime.clickMode === 'hover'
+    ? '绿点是手框中心。绿点到虚线上沿或下沿时，光标到达页面顶端或底端。'
+    : '绿点是手框中心，虚线框标出指针活动区。';
 }
 $('#click-mode').addEventListener('change', (event) => {
   runtime.clickMode = event.target.value;
-  clearMouse();
   elements.control.textContent = '等待食指定位';
-  if (runtime.nativeArmed) onDesktopPaused();
   const url = new URL(location.href);
   url.searchParams.set('mode', 'mouse');
-  if (runtime.clickMode === 'steady') url.searchParams.set('aim', 'steady');
-  else url.searchParams.delete('aim');
+  url.searchParams.set('aim', runtime.clickMode);
+  if (!url.searchParams.has('reach')) $('#vertical-reach').value = defaultReach(runtime.clickMode);
+  applyZone();
   history.replaceState(null, '', url);
   updateAimHelp();
 });
@@ -645,6 +691,7 @@ window.addEventListener('beforeunload', () =>
 );
 loadBaseline();
 setupRecorder();
+$('#vertical-reach').value = initialReach;
 updateAimHelp();
 setMode(new URLSearchParams(location.search).get('mode') === 'mouse' ? 'mouse' : 'present');
 window.GestureDemo = Object.freeze({

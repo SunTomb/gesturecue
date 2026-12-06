@@ -52,7 +52,7 @@ def positioned_photo(images, gesture, centre, normalized):
     return frame.tobytes()
 
 
-def write_clip(images, centres, pointer, output):
+def write_clip(images, centres, pointer, output, hover=False):
     blank = Image.new("RGB", SIZE, (114, 114, 114)).tobytes()
     # Position is in *unmirrored camera* coordinates.  Pointer x must therefore
     # be reflected because the UI maps a mirrored hand box to the viewport.
@@ -74,7 +74,7 @@ def write_clip(images, centres, pointer, output):
     timeline = [
         ("blank", None, 5.0),
         ("one", pointer_camera, 1.1),
-        ("like", pointer_camera, 1.0),
+        ("one" if hover else "like", pointer_camera, 1.0),
         ("blank", None, 0.9),
         ("dislike", centre, 0.8),
         ("dislike", down, 1.1),
@@ -120,6 +120,7 @@ def main():
     parser.add_argument("predictions", type=Path, help="browser ONNX prediction manifest")
     parser.add_argument("images", type=Path, help="validation image directory")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--hover", action="store_true", help="Use only the pointing finger for the click segment")
     parser.add_argument("--pointer", nargs=2, type=float, required=True, metavar=("X", "Y"),
                         help="mirrored hand centre normalized to camera; the page maps it to its viewport")
     args = parser.parse_args()
@@ -127,7 +128,7 @@ def main():
         parser.error("pointer must be inside the mouse controller's normalized viewport range")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     centres = detection_centres(args.predictions)
-    timeline = write_clip(args.images, centres, tuple(args.pointer), args.output)
+    timeline = write_clip(args.images, centres, tuple(args.pointer), args.output, args.hover)
     print(json.dumps({
         "source_images": SAMPLES,
         "hand_centres_from_onnx_manifest": centres,

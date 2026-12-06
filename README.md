@@ -1,10 +1,10 @@
 # GestureCue
 
-GestureCue turns a webcam into presentation and mouse controls. A four-class YOLOv8n runs locally in Chrome through ONNX Runtime Web. Thumbs up/down advance or rewind slides. In mouse mode, point with an index finger, switch to thumbs up to click, or hold thumbs down and move the hand vertically to scroll.
+GestureCue turns a webcam into presentation and mouse controls. A four-class YOLOv8n runs locally in Chrome through ONNX Runtime Web. Thumbs up/down advance or rewind slides. In mouse mode, point with an index finger, dwell on a button to click, or hold thumbs down and move the hand vertically to scroll.
 
 ## Run on Windows
 
-To try steadier clicks, open the [dwell-lock demo](https://suntomb.github.io/gesturecue/?mode=mouse&aim=steady). Hold your index finger still until the cursor shows a double ring (at least 250 ms), then switch to a thumbs-up for 400 ms. Keep pointing and move away to aim elsewhere. Both versions are available in the mouse panel's click-mode selector.
+Open the [one-finger mouse demo](https://suntomb.github.io/gesturecue/?mode=mouse&aim=hover&reach=short). The pointer follows your hand throughout. Dwell anywhere on the same button for 0.8 seconds to click once. Move to another button to start a new dwell. In the camera preview the green dot marks the tracked box centre; reaching the dashed top or bottom line moves the pointer to the corresponding viewport edge. Vertical travel and the older thumbs-up click modes are selectable in the mouse panel.
 
 Install Python, Node.js/npm and Google Chrome. From the repository root:
 

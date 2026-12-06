@@ -1,0 +1,165 @@
+{
+  "passed": true,
+  "source": "Chrome fake webcam + deployed browser ONNX inference",
+  "clickMode": "hover",
+  "target": {
+    "index": 1,
+    "topic": "workflow",
+    "zone": {
+      "left": 0.18,
+      "top": 0.31000000000000005,
+      "width": 0.64,
+      "height": 0.38
+    },
+    "viewport": {
+      "x": 0.4112413194444444,
+      "y": 0.3015451388888889
+    },
+    "handCameraNormalized": [
+      0.44319444444444445,
+      0.4245871527777778
+    ]
+  },
+  "checks": {
+    "actualTopicClicks": 1,
+    "noRepeatedClick": true,
+    "matchingPanelVisible": true,
+    "targetPressed": true,
+    "scrollDownObserved": true,
+    "scrollUpObservedAfterDown": true,
+    "noUnintendedSlideChange": true
+  },
+  "scroll": {
+    "initial": 96,
+    "maximum": 229,
+    "minimumAfterDown": 0,
+    "samples": [
+      {
+        "top": 96,
+        "at": 555.3999999985099
+      },
+      {
+        "top": 0,
+        "at": 7548.800000000745
+      },
+      {
+        "top": 88,
+        "at": 10202.699999999255
+      },
+      {
+        "top": 176,
+        "at": 10527.699999999255
+      },
+      {
+        "top": 229,
+        "at": 10859.800000000745
+      },
+      {
+        "top": 141,
+        "at": 13529.300000000745
+      },
+      {
+        "top": 53,
+        "at": 13858.800000000745
+      },
+      {
+        "top": 0,
+        "at": 14192.599999997765
+      }
+    ],
+    "postClick": [
+      {
+        "top": 0,
+        "at": 7548.800000000745
+      },
+      {
+        "top": 88,
+        "at": 10202.699999999255
+      },
+      {
+        "top": 176,
+        "at": 10527.699999999255
+      },
+      {
+        "top": 229,
+        "at": 10859.800000000745
+      },
+      {
+        "top": 141,
+        "at": 13529.300000000745
+      },
+      {
+        "top": 53,
+        "at": 13858.800000000745
+      },
+      {
+        "top": 0,
+        "at": 14192.599999997765
+      }
+    ]
+  },
+  "backend": "后端：WebGPU",
+  "wheels": [
+    88,
+    88,
+    88,
+    88,
+    88,
+    -88,
+    -88,
+    -88,
+    -88,
+    -88
+  ],
+  "slideHistory": [
+    "01 / 04"
+  ],
+  "status": "摄像头与本地推理已运行",
+  "clicks": [
+    {
+      "topic": "workflow",
+      "at": 7525.599999997765,
+      "trusted": false
+    }
+  ],
+  "scrolls": [
+    {
+      "top": 96,
+      "at": 555.3999999985099
+    },
+    {
+      "top": 0,
+      "at": 7548.800000000745
+    },
+    {
+      "top": 88,
+      "at": 10202.699999999255
+    },
+    {
+      "top": 176,
+      "at": 10527.699999999255
+    },
+    {
+      "top": 229,
+      "at": 10859.800000000745
+    },
+    {
+      "top": 141,
+      "at": 13529.300000000745
+    },
+    {
+      "top": 53,
+      "at": 13858.800000000745
+    },
+    {
+      "top": 0,
+      "at": 14192.599999997765
+    }
+  ],
+  "finalScroll": 0,
+  "pressed": "true",
+  "panelVisible": true,
+  "feedback": "已打开操作流程",
+  "slide": "01 / 04",
+  "tracks": 1
+}
