@@ -132,7 +132,7 @@ export function decodeYoloOutput(
   const channels = dims.at(-2);
   const anchors = dims.at(-1);
   if (channels !== 8 || !anchors)
-    throw new Error(`期望模型输出 [1,8,N]，收到 [${dims.join(',')}]`);
+    throw new Error(`模型输出维度异常：期望 [1,8,N]，实际为 [${dims.join(',')}]`);
   const detections = [];
   for (let index = 0; index < anchors; index += 1) {
     let classId = 0;

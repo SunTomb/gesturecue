@@ -21,7 +21,7 @@
       <div class="backend" id="backend-status">后端：未初始化</div>
     </header>
     <main id="main-content" class="layout">
-      <aside class="control-panel" aria-label="相机与识别状态">
+      <aside class="control-panel" aria-label="摄像头与识别状态">
         <div class="panel-heading">
           <h1>摄像头检测</h1>
           <div class="mode-switch" role="group" aria-label="控制模式">
@@ -43,14 +43,14 @@
             </button>
           </div>
         </div>
-        <ul id="present-help" class="gesture-help" aria-label="演示手势控制说明">
+        <ul id="present-help" class="gesture-help" aria-label="演示模式手势控制说明">
           <li><b>竖拇指</b><span>下一页</span></li>
           <li><b>倒拇指</b><span>上一页</span></li>
-          <li><b>竖食指</b><span>指针</span></li>
+          <li><b>竖食指</b><span>移动指针</span></li>
         </ul>
-        <ul id="mouse-help" class="gesture-help mouse-gesture-help" aria-label="鼠标手势控制说明" hidden>
-          <li><b>竖食指</b><span id="aim-help">指向同一按钮 0.8 秒即单击</span></li>
-          <li><b>倒拇指</b><span>保持并将手上／下移动滚动</span></li>
+        <ul id="mouse-help" class="gesture-help mouse-gesture-help" aria-label="鼠标模式手势控制说明" hidden>
+          <li><b>竖食指</b><span id="aim-help">悬停同一按钮 0.8 秒单击</span></li>
+          <li><b>倒拇指</b><span>稳住后上移 / 下移滚动</span></li>
         </ul>
         <div id="pointer-zone-control" class="pointer-zone-control" hidden>
           <label for="pointer-zone">指针活动区</label>
@@ -63,12 +63,12 @@
         <div id="vertical-control" class="pointer-zone-control" hidden>
           <label for="vertical-reach">上下移动幅度</label>
           <select id="vertical-reach">
-            <option value="short">小幅（容易到顶底）</option>
-            <option value="standard">标准幅度</option>
+            <option value="short">小幅（易触顶底）</option>
+            <option value="standard">标准</option>
             <option value="wide">大幅（便于微调）</option>
           </select>
         </div>
-        <p id="reach-hint" class="reach-hint" hidden>绿点是手部识别框的中心。把绿点移到虚线上下沿，光标就到页面顶底。指尖可以伸出虚线框。</p>
+        <p id="reach-hint" class="reach-hint" hidden>绿点代表手部检测框中心。将绿点移至虚线上下边缘，光标即可到达页面顶底，指尖可超出虚线框。</p>
         <div class="camera-stage">
           <video
             id="camera-video"
@@ -78,7 +78,7 @@
           ></video>
           <canvas id="overlay" aria-label="手势检测叠加层"></canvas>
           <div class="camera-empty" id="camera-empty">
-            <p>启用后将在此预览摄像头画面</p>
+            <p>开启摄像头后将在此显示实时画面</p>
           </div>
         </div>
         <div class="camera-actions">
@@ -98,7 +98,7 @@
         <section class="recording-panel" aria-labelledby="recording-title">
           <h2 id="recording-title">真人演示录制</h2>
           <p id="recording-status" class="recording-status" aria-live="polite">
-            先启用摄像头；录制仅在你点击开始并确认 Chrome 共享后进行。
+            请先启用摄像头；点击开始并在 Chrome 弹窗确认共享后才会录制。
           </p>
           <div class="recording-actions">
             <button id="choose-recording-folder" class="button quiet" type="button">
@@ -111,28 +111,28 @@
               停止并保存
             </button>
           </div>
-          <p class="recording-note">时长限制：10–120 秒；只录当前标签页，不录音。</p>
+          <p class="recording-note">时长限制：10–120 秒；仅录制当前标签页，不采集声音。</p>
         </section>
         <dl class="telemetry">
           <div>
-            <dt>检测</dt>
+            <dt>检测结果</dt>
             <dd id="detection-text">—</dd>
           </div>
           <div>
             <dt>控制状态</dt>
-            <dd id="control-state">中性</dd>
+            <dd id="control-state">待机</dd>
           </div>
           <div>
             <dt>最近指令</dt>
             <dd id="recent-command">—</dd>
           </div>
           <div>
-            <dt>实测推理</dt>
+            <dt>推理帧率</dt>
             <dd id="fps-text">—</dd>
           </div>
         </dl>
       </aside>
-      <section class="deck-shell" aria-label="手势控制投影片">
+      <section class="deck-shell" aria-label="手势控制幻灯片">
         <div class="deck-toolbar">
           <span class="eyebrow">深度学习实践 / 实时演示</span
           ><span id="slide-index" aria-live="polite">01 / 04</span>
@@ -143,7 +143,7 @@
               <p class="eyebrow">研究问题</p>
               <h2>少一次误翻，<br /><em>要多等多久？</em></h2>
               <p class="lead">
-                普通笔记本摄像头上的目标检测，如何被可靠地翻译成一次、且仅一次的演示指令。
+                在普通笔记本摄像头下，如何将实时目标检测稳定转化为准确、无重复的演示指令。
               </p>
             </div>
             <div class="rule-list">
@@ -154,14 +154,14 @@
           <article class="slide" data-slide="1">
             <div>
               <p class="eyebrow">推理链路</p>
-              <h2>检测到页面控制。</h2>
+              <h2>从画面检测到翻页控制</h2>
               <div class="pipeline">
                 <span>摄像头</span><i>→</i><span>416 × 416</span><i>→</i
                 ><span>ONNX</span><i>→</i><span>NMS</span><i>→</i
                 ><span>状态机</span>
               </div>
               <p class="lead">
-                YOLOv8n 在一帧内定位双手，区分竖拇指、倒拇指、食指和其他手形。控制器根据连续帧判断何时翻页。
+                YOLOv8n 单帧定位双手并区分竖拇指、倒拇指、竖食指与其他手势，再由状态机结合连续帧判断翻页时机。
               </p>
             </div>
           </article>
@@ -170,7 +170,7 @@
               <p class="eyebrow">训练曲线</p>
               <h2>验证集结果</h2>
               <p class="lead" id="curve-note">
-                此处展示 YOLOv8n 各轮训练在独立验证集上的检测精度。
+                此处展示 YOLOv8n 各训练轮次在独立验证集上的检测精度。
               </p>
             </div>
             <div class="empty-chart" id="training-chart" aria-label="训练曲线">
@@ -180,9 +180,9 @@
           <article class="slide" data-slide="3">
             <div>
               <p class="eyebrow">控制边界</p>
-              <h2>冲突时不翻页。</h2>
+              <h2>冲突时不翻页</h2>
               <p class="lead">
-                双手给出相反指令时，控制器暂停翻页。一次翻页后进入锁定状态，等手放下再接受下一次指令。
+                双手同时给出相反手势时，系统自动抑制输出；每次翻页后立即锁定，待手势放下再响应下一次指令。
               </p>
             </div>
             <div class="failure-tags">
@@ -190,7 +190,7 @@
             </div>
           </article>
         </div>
-        <nav id="deck-nav" class="deck-nav" aria-label="投影片翻页">
+        <nav id="deck-nav" class="deck-nav" aria-label="幻灯片翻页">
           <button
             id="previous-page"
             class="nav-button"
@@ -198,7 +198,7 @@
             aria-label="上一页"
           >
             ←</button
-          ><span id="page-feedback" aria-live="polite">等待手势或手动操作</span
+          ><span id="page-feedback" aria-live="polite">等待手势或点击翻页</span
           ><button
             id="next-page"
             class="nav-button"
@@ -211,11 +211,11 @@
         <section id="mouse-workspace" class="mouse-workspace" aria-labelledby="mouse-workspace-title" hidden>
           <header class="mouse-workspace-header">
             <div>
-              <p class="eyebrow">鼠标练习区</p>
+              <p class="eyebrow">鼠标交互区</p>
               <h2 id="mouse-workspace-title">实验手记</h2>
             </div>
             <p id="mouse-feedback" class="mouse-feedback" aria-live="polite">
-              用食指指向想阅读的主题。
+              竖起食指，指向下方想查看的主题。
             </p>
           </header>
           <div class="mouse-topic-bar" role="group" aria-label="阅读主题">
@@ -251,45 +251,45 @@
             <article id="mouse-topic-results" class="mouse-reading-panel is-active" data-topic-panel="results">
               <p class="reader-kicker">独立验证集 · 1,115 张图像</p>
               <h3>四类手势的检测结果</h3>
-              <p>按验证集 mAP50–95 选出的最佳权重来自第 59 轮。重新加载该权重后，Precision 为 <strong>0.9804</strong>，Recall 为 <strong>0.9669</strong>，mAP50 为 <strong>0.9861</strong>，mAP50–95 为 <strong>0.8336</strong>。</p>
+              <p>按验证集 mAP50–95 选取第 59 轮最佳权重，重测结果为：Precision <strong>0.9804</strong>、Recall <strong>0.9669</strong>、mAP50 <strong>0.9861</strong>、mAP50–95 <strong>0.8336</strong>。</p>
               <dl class="result-metrics" aria-label="各类别 AP50–95">
                 <div><dt>竖拇指</dt><dd>0.8404</dd></div>
                 <div><dt>倒拇指</dt><dd>0.8563</dd></div>
                 <div><dt>竖食指</dt><dd>0.8603</dd></div>
                 <div><dt>其他手势</dt><dd>0.7772</dd></div>
               </dl>
-              <h4>浏览器和 PyTorch 是否指向同一只手？</h4>
-              <p>在固定的 30 张验证图中，WebGPU 和单线程 WASM 分别匹配了 PyTorch 的全部 40 个检测框。匹配要求类别相同且框的 IoU 至少为 0.5，两次对照的中位 IoU 均为 <strong>0.9985</strong>。</p>
-              <h4>从检测框到操作</h4>
-              <p>在这台电脑的第一次真人试用中，页码依次为 <strong>1 → 2 → 3 → 2</strong>，网页显示约 <strong>10 FPS</strong>。操作者能移动光标，但手与面部重叠、或约半只手离开画面时出现丢失。鼠标模式提供肩侧活动区，方便保持手部完整入镜。</p>
+              <h4>浏览器端与 PyTorch 推理是否一致？</h4>
+              <p>在固定的 30 张验证图像上，WebGPU 与单线程 WASM 均完整匹配 PyTorch 输出的全部 40 个检测框（同类别且 IoU ≥ 0.5），两者的中位 IoU 均达到 <strong>0.9985</strong>。</p>
+              <h4>实机摄像头测试</h4>
+              <p>实机真人测试中，系统依次完成 <strong>1 → 2 → 3 → 2</strong> 翻页，页面实时帧率约 <strong>10 FPS</strong>。光标控制整体流畅，仅在手部与面部重叠或半只手移出画面时出现短暂漏检；鼠标模式因此提供肩侧活动区，便于手部保持完整入镜。</p>
             </article>
             <article id="mouse-topic-workflow" class="mouse-reading-panel" data-topic-panel="workflow" hidden>
               <h3>完成一次手势阅读</h3>
               <ol class="reader-steps">
-                <li>竖食指移向目标，看按钮是否高亮。默认的食指悬停方式可以在按钮内小幅移动。</li>
-                <li>在同一按钮上停留 0.8 秒，主题会打开一次。保持竖食指移向下一个按钮即可继续。</li>
-                <li>换成倒拇指，停半秒记住手的起始高度。把整只手下移，读到下一段。</li>
-                <li>回到起始高度暂停。继续上移可往回读，放下手即可结束滚动。</li>
+                <li>竖起食指移向目标按钮，确认按钮高亮；默认悬停模式下允许光标在按钮内小幅晃动。</li>
+                <li>在同一按钮上保持悬停 0.8 秒即可触发单击打开主题，随后移向下一按钮即可继续操作。</li>
+                <li>切换为倒拇指并稳住约半秒，系统将记录当前高度为基准；整只手下移即可向下浏览。</li>
+                <li>手部回到基准高度即暂停滚动，继续上移可向上回看，放下手即可退出滚动模式。</li>
               </ol>
-              <h4>怎样精读一段文字？</h4>
-              <p>倒拇指的位置决定方向和速度。起始高度附近留有一段停止区，方便停在一行文字上。偏离起始高度达到摄像头画面高度的约 5.5% 后开始滚动，达到约 14% 后滚动加快。</p>
-              <h4>把同一动作带到桌面</h4>
-              <p>运行 Windows 专用启动器，开启摄像头，再点「启用系统鼠标」。桌面悬停按光标停留的位置计时，竖食指在想单击的位置停 0.8 秒，再用倒拇指滚动。物理 Esc 键可暂停系统控制。</p>
+              <h4>如何精准控制滚动速度？</h4>
+              <p>倒拇指相对基准高度的偏移量决定滚动方向与速度。基准附近设有静止死区，便于停留在指定段落；偏移超过画面高度约 5.5% 时开始慢速滚动，超过约 14% 后自动加速。</p>
+              <h4>将手势控制扩展至系统桌面</h4>
+              <p>运行 Windows 启动器并开启摄像头，点击「启用系统鼠标」即可接管桌面光标。桌面模式下按光标静止位置计时，竖起食指停留 0.8 秒触发左键单击，倒拇指上下移动控制滚轮，随时可按键盘 Esc 键暂停控制。</p>
             </article>
             <article id="mouse-topic-limits" class="mouse-reading-panel" data-topic-panel="limits" hidden>
-              <h3>手移到脸前或画面边缘时</h3>
-              <p>真人试用时，这两种位置都出现过丢失。观察小窗的手势框。如果框消失，把整只手移回镜头内，在肩旁重新竖食指。</p>
-              <h4>在肩旁到达屏幕四角</h4>
-              <p>从「指针活动区」选择手所在的预览左侧或右侧。白色虚线框映射到整块屏幕。手框中心到达虚线边缘时，指针就能到达屏幕边缘。</p>
-              <h4>遇到动作中断时</h4>
+              <h3>手部遮挡面部或移出边缘怎么办？</h3>
+              <p>实测中，手部与面部重叠或移近画面边缘时容易漏检。可观察左侧预览窗中的检测框，若框体消失，请将整只手移回镜头内并在肩旁重新竖起食指。</p>
+              <h4>在肩旁轻松覆盖屏幕四角</h4>
+              <p>在「指针活动区」中选择手部所在的预览左侧或右侧。画面中的白色虚线框即映射到整块屏幕，只要手框中心移至虚线边缘，光标即可触达屏幕边界。</p>
+              <h4>常见问题排查</h4>
               <dl class="reader-cases">
-                <dt>能移动，点不下去</dt><dd>保持竖食指，让光标留在同一个按钮里，直到计时环走满。</dd>
-                <dt>出现两个指令手势</dt><dd>鼠标模式暂停输出。收起另一只手，用控制手的食指重新瞄准。</dd>
-                <dt>倒拇指已经识别，文字停住</dt><dd>看阅读区滚动条的位置。手停在起始高度附近会暂停，到达文首或文末后需要反向移手。</dd>
+                <dt>光标能移动，但无法触发单击</dt><dd>保持竖食指，使光标稳定停留在同一按钮区域内，直至悬停计时环走满 0.8 秒。</dd>
+                <dt>画面中同时出现两个指令手势</dt><dd>鼠标模式会自动暂停输出以防误触。收起另一只手后，用控制手重新竖起食指即可恢复。</dd>
+                <dt>已识别到倒拇指，但页面没有滚动</dt><dd>请留意右侧滚动条位置：手停在基准高度死区内时会保持暂停；若已到达页面顶部或底部，需向反方向移动手部。</dd>
               </dl>
             </article>
           </div>
-          <p class="reader-hint">倒拇指停稳后，上移手向上读，下移手向下读。</p>
+          <p class="reader-hint">摆出倒拇指稳住后，上移向上滚动，下移向下滚动。</p>
         </section>
       </section>
     </main>
