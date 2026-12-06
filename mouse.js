@@ -48,123 +48,35 @@ export function screenPoint(center, zone = POINTER_ZONES.center) {
 
 export function createMouseState() {
   return {
-    gesture: null, since: 0, lastFrame: null, lastEvidence: null, pointer: null,
-    aimedAt: null, aimCenter: null, clickTarget: null,
-    dwell: null, anchor: null, driftSince: null, missing: false,
+    gesture: null, lastFrame: null, pointer: null,
     wheelOrigin: null, nextStepAt: 0, phase: 'idle',
   };
 }
 
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-const median = values => {
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  return (sorted[middle] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2;
-};
-
-function updateAnchor(state, center, now, zone) {
-  if (state.anchor) {
-    const offset = distance(center, state.anchor.center);
-    // Small adjustments must persist longer than an ordinary shape transition.
-    if (offset <= 0.012) state.driftSince = null;
-    else state.driftSince ??= now;
-    const releaseMs = offset >= 0.035 ? 120 : 330;
-    if (state.driftSince === null || now - state.driftSince < releaseMs) return;
-    state.anchor = null;
-    state.driftSince = null;
-  }
-  if (!state.dwell || distance(center, state.dwell.origin) > 0.012) {
-    state.dwell = {origin: center, since: now, samples: [center]};
-    return;
-  }
-  const samples = [...state.dwell.samples, center];
-  state.dwell = {...state.dwell, samples};
-  if (now - state.dwell.since < 250 || samples.length < 3) return;
-  const stable = {x: median(samples.map(p => p.x)), y: median(samples.map(p => p.y))};
-  state.anchor = {center: stable, point: screenPoint(stable, zone)};
-  state.dwell = null;
-}
-
 export function stepMouse(previous, { gesture, center, ambiguous = false }, now,
-  zone = POINTER_ZONES.center, clickMode = 'classic') {
-  // Do not carry a pending click or wheel motion across a long frame gap.
+  zone = POINTER_ZONES.center) {
   const gap = previous.lastFrame === null ? Infinity : now - previous.lastFrame;
-  const stableAim = clickMode === 'steady';
-  const lostAim = stableAim && previous.missing && now - previous.lastEvidence > 180;
-  const state = gap > 450 || gap < 0 || ambiguous || lostAim ? createMouseState() : { ...previous };
+  const state = gap > 450 || gap < 0 || ambiguous ? createMouseState() : {...previous};
   state.lastFrame = now;
   const events = [];
-  if (stableAim && !center && !ambiguous) {
-    state.dwell = null;
-    state.driftSince = null;
-    state.missing = true;
-    if ((state.anchor || state.clickTarget) && now - state.lastEvidence <= 180) {
-      state.phase = state.clickTarget ? 'clickPending' : 'anchored';
-      return {state, events};
-    }
-    state.anchor = null;
-    state.clickTarget = null;
-  } else state.missing = false;
-  if (!center && !ambiguous && state.clickTarget && now - state.lastEvidence <= 180) {
-    // A brief missed detection neither clicks nor discards a thumb being confirmed.
-    state.phase = 'clickPending';
-    return { state, events };
-  }
   const changed = state.gesture !== gesture;
-  if (changed) {
-    state.gesture = gesture;
-    state.since = now;
-    state.clickTarget = null;
-    state.wheelOrigin = null;
-    state.dwell = null;
-    state.driftSince = null;
-    if (gesture !== 'like') state.anchor = null;
-  }
+  state.gesture = gesture;
+  if (changed) state.wheelOrigin = null;
   if (!center || ambiguous) {
     state.phase = ambiguous ? 'conflict' : 'idle';
     return { state, events };
   }
-  state.lastEvidence = now;
 
   if (gesture === 'one') {
     const target = screenPoint(center, zone);
     const alpha = changed ? 1 : 1 - Math.exp(-Math.max(0, gap) / 85);
     const old = state.pointer || target;
     state.pointer = { x: old.x + alpha * (target.x - old.x), y: old.y + alpha * (target.y - old.y) };
-    if (clickMode === 'hover' && (target.y === 0 || target.y === 1)) state.pointer.y = target.y;
-    if (stableAim) {
-      updateAnchor(state, center, now, zone);
-      if (state.anchor) state.pointer = state.anchor.point;
-    } else if (clickMode === 'classic' && now - state.since >= 120) {
-      state.aimedAt = now;
-      state.aimCenter = center;
-    }
-    state.phase = state.anchor ? 'anchored' : 'pointer';
+    if (target.y === 0 || target.y === 1) state.pointer.y = target.y;
+    state.phase = 'pointer';
     events.push({ type: 'move', ...state.pointer });
-  } else if (gesture === 'like' && clickMode === 'hover') {
-    state.phase = 'idle';
-  } else if (gesture === 'like') {
-    if (stableAim && changed) {
-      state.aimCenter = state.anchor?.center ?? null;
-      state.aimedAt = state.anchor ? now : null;
-      state.anchor = null;
-    }
-    const nearAim = state.aimCenter &&
-      Math.hypot(center.x - state.aimCenter.x, center.y - state.aimCenter.y) <= 0.22;
-    if (changed && state.aimedAt !== null && now - state.aimedAt <= 900 && nearAim) {
-      // In steady mode the displayed pointer already corresponds to the anchor.
-      state.clickTarget = state.pointer;
-      state.aimedAt = null;
-    }
-    if (!nearAim) state.clickTarget = null;
-    if (state.clickTarget && now - state.since >= 400) {
-      events.push({ type: 'click', ...state.clickTarget });
-      state.clickTarget = null;
-      state.phase = 'clicked';
-    } else if (state.clickTarget) state.phase = 'clickPending';
-    else if (changed || state.phase !== 'clicked') state.phase = 'needAim';
   } else if (gesture === 'dislike') {
-    state.aimedAt = null;
     if (changed) {
       state.wheelOrigin = center.y;
       state.nextStepAt = now + 350;
@@ -176,6 +88,6 @@ export function stepMouse(previous, { gesture, center, ambiguous = false }, now,
       events.push({ type: 'wheel', steps });
       state.nextStepAt = now + (Math.abs(offset) >= 0.14 ? 160 : 260);
     }
-  }
+  } else state.phase = 'idle';
   return { state, events };
 }
