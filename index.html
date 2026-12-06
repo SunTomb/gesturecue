@@ -49,7 +49,7 @@
           <li><b>竖食指</b><span>指针</span></li>
         </ul>
         <ul id="mouse-help" class="gesture-help mouse-gesture-help" aria-label="鼠标手势控制说明" hidden>
-          <li><b>竖食指</b><span>定位</span></li>
+          <li><b>竖食指</b><span id="aim-help">定位</span></li>
           <li><b>竖拇指</b><span>左键单击</span></li>
           <li><b>倒拇指</b><span>保持并将手上／下移动滚动</span></li>
         </ul>
@@ -59,6 +59,13 @@
             <option value="center" selected>中央（默认）</option>
             <option value="left">预览左侧</option>
             <option value="right">预览右侧</option>
+          </select>
+        </div>
+        <div id="click-mode-control" class="pointer-zone-control" hidden>
+          <label for="click-mode">单击方式</label>
+          <select id="click-mode">
+            <option value="classic">换拇指时锁点（原版）</option>
+            <option value="steady">食指停稳锁点（试用）</option>
           </select>
         </div>
         <div class="camera-stage">
