@@ -1,6 +1,11 @@
-// Controlled diagnostic for the report. Both traces use the deployed state machine.
-import { writeFileSync } from 'node:fs';
-import { createMouseState, POINTER_ZONES, stepMouse } from '../web/mouse.js';
+// The report compares two retired controllers. Read the measured revision from Git.
+import { existsSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+const root = new URL('../', import.meta.url);
+const repo = existsSync(new URL('.git', root)) ? root : new URL('output/gesturecue-source/', root);
+const historical = execFileSync('git', ['show','46b122f:web/mouse.js'], {cwd:fileURLToPath(repo)});
+const {createMouseState, POINTER_ZONES, stepMouse} = await import('data:text/javascript;base64,' + historical.toString('base64'));
 
 const screenWidth = 1440;
 const timesMs = Array.from({length: 11}, (_, index) => index * 100);

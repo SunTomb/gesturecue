@@ -4,7 +4,7 @@ GestureCue turns a webcam into presentation and mouse controls. A four-class YOL
 
 ## Run on Windows
 
-Open the [one-finger mouse demo](https://suntomb.github.io/gesturecue/?mode=mouse&aim=hover&reach=short). The pointer follows your hand throughout. Dwell anywhere on the same button for 0.8 seconds to click once. Move to another button to start a new dwell. In the camera preview the green dot marks the tracked box centre; reaching the dashed top or bottom line moves the pointer to the corresponding viewport edge. Vertical travel and the older thumbs-up click modes are selectable in the mouse panel.
+Open the [one-finger mouse demo](https://suntomb.github.io/gesturecue/?mode=mouse&aim=hover&reach=short). The pointer follows your hand throughout. Dwell anywhere on the same button for 0.8 seconds to click once. Move to another button to start a new dwell. In the camera preview the green dot marks the tracked box centre; reaching the dashed top or bottom line moves the pointer to the corresponding viewport edge. Vertical travel is adjustable. Mouse mode uses index-finger dwell for all clicks. For large hands initially classified as other, the live mouse demo checks a smaller view with the same YOLOv8n and maps the box back to camera coordinates.
 
 Install Python, Node.js/npm and Google Chrome. From the repository root:
 

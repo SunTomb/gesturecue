@@ -49,8 +49,7 @@
           <li><b>竖食指</b><span>指针</span></li>
         </ul>
         <ul id="mouse-help" class="gesture-help mouse-gesture-help" aria-label="鼠标手势控制说明" hidden>
-          <li><b>竖食指</b><span id="aim-help">定位</span></li>
-          <li id="thumb-help"><b>竖拇指</b><span>左键单击</span></li>
+          <li><b>竖食指</b><span id="aim-help">指向同一按钮 0.8 秒即单击</span></li>
           <li><b>倒拇指</b><span>保持并将手上／下移动滚动</span></li>
         </ul>
         <div id="pointer-zone-control" class="pointer-zone-control" hidden>
@@ -62,22 +61,14 @@
           </select>
         </div>
         <div id="vertical-control" class="pointer-zone-control" hidden>
-          <label for="vertical-reach">上下行程</label>
+          <label for="vertical-reach">上下移动幅度</label>
           <select id="vertical-reach">
-            <option value="short">短行程（容易到顶底）</option>
-            <option value="standard">原行程</option>
-            <option value="wide">长行程（精细定位）</option>
+            <option value="short">小幅（容易到顶底）</option>
+            <option value="standard">标准幅度</option>
+            <option value="wide">大幅（便于微调）</option>
           </select>
         </div>
-        <div id="click-mode-control" class="pointer-zone-control" hidden>
-          <label for="click-mode">单击方式</label>
-          <select id="click-mode">
-            <option value="hover">食指悬停点击</option>
-            <option value="classic">换拇指时锁点（原版）</option>
-            <option value="steady">食指停稳锁点（试用）</option>
-          </select>
-        </div>
-        <p id="reach-hint" class="reach-hint" hidden>预览中的绿点是手框中心。绿点到达虚线框上沿或下沿，光标就到顶或到底。</p>
+        <p id="reach-hint" class="reach-hint" hidden>绿点是手部识别框的中心。把绿点移到虚线上下沿，光标就到页面顶底。指尖可以伸出虚线框。</p>
         <div class="camera-stage">
           <video
             id="camera-video"
@@ -280,8 +271,6 @@
                 <li>换成倒拇指，停半秒记住手的起始高度。把整只手下移，读到下一段。</li>
                 <li>回到起始高度暂停。继续上移可往回读，放下手即可结束滚动。</li>
               </ol>
-              <h4>想自己决定何时确认点击？</h4>
-              <p>在「单击方式」中选拇指确认。原版在手形变为竖拇指时记录位置；停稳锁点版会先显示双环。两种方式都在竖拇指保持 400 毫秒后确认。</p>
               <h4>怎样精读一段文字？</h4>
               <p>倒拇指的位置决定方向和速度。起始高度附近留有一段停止区，方便停在一行文字上。偏离起始高度达到摄像头画面高度的约 5.5% 后开始滚动，达到约 14% 后滚动加快。</p>
               <h4>把同一动作带到桌面</h4>
@@ -294,7 +283,7 @@
               <p>从「指针活动区」选择手所在的预览左侧或右侧。白色虚线框映射到整块屏幕。手框中心到达虚线边缘时，指针就能到达屏幕边缘。</p>
               <h4>遇到动作中断时</h4>
               <dl class="reader-cases">
-                <dt>能移动，点不下去</dt><dd>先在目标上稍停，再原地换成竖拇指。如果换手形时移动太远，控制器会取消单击。</dd>
+                <dt>能移动，点不下去</dt><dd>保持竖食指，让光标留在同一个按钮里，直到计时环走满。</dd>
                 <dt>出现两个指令手势</dt><dd>鼠标模式暂停输出。收起另一只手，用控制手的食指重新瞄准。</dd>
                 <dt>倒拇指已经识别，文字停住</dt><dd>看阅读区滚动条的位置。手停在起始高度附近会暂停，到达文首或文末后需要反向移手。</dd>
               </dl>

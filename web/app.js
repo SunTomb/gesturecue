@@ -1,3 +1,4 @@
+import {CameraPointer} from './camera-pointer.js';
 import { GestureInference, inferSource, iou } from './inference.js';
 import { createMouseState, pointerZone, screenPoint, stepHover, stepMouse } from './mouse.js';
 import {
@@ -9,9 +10,7 @@ import { MIN_RECORDING_SECONDS, ScreenDemoRecorder } from './recording.js';
 
 const $ = (selector) => document.querySelector(selector);
 const query = new URLSearchParams(location.search);
-const initialAim = ['classic', 'steady'].includes(query.get('aim')) ? query.get('aim') : 'hover';
-const defaultReach = mode => mode === 'hover' ? 'short' : 'standard';
-const initialReach = ['short','standard','wide'].includes(query.get('reach')) ? query.get('reach') : defaultReach(initialAim);
+const initialReach = ['short','standard','wide'].includes(query.get('reach')) ? query.get('reach') : 'short';
 const elements = {
   video: $('#camera-video'),
   overlay: $('#overlay'),
@@ -56,7 +55,7 @@ const runtime = {
   pointer: null,
   mode: 'present',
   mouse: createMouseState(),
-  clickMode: initialAim,
+  cameraPointer: new CameraPointer(),
   zone: pointerZone('center', initialReach),
   hoverClick: null,
   hover: null,
@@ -178,9 +177,8 @@ function drawDetections(detections, sourceWidth, sourceHeight, tracked) {
     context.stroke();
   }
 }
-function drawPointer(point, locked = false, progress = null) {
+function drawPointer(point, progress = null) {
   elements.cursor.classList.toggle('visible', Boolean(point));
-  elements.cursor.classList.toggle('aim-locked', Boolean(point) && locked);
   elements.cursor.classList.toggle('timing', Boolean(point) && progress !== null);
   if (progress !== null) elements.cursor.style.setProperty('--dwell-angle', (progress * 360) + 'deg');
   if (!point) return;
@@ -237,6 +235,7 @@ function disarmDesktop() {
 }
 
 function clearMouse() {
+  runtime.cameraPointer.reset();
   runtime.mouse = createMouseState();
   runtime.hoverClick = null;
   runtime.pointer = null;
@@ -256,7 +255,6 @@ function setMode(mode) {
   $('#pointer-zone-control').hidden = !mouse;
   $('#vertical-control').hidden = !mouse;
   $('#reach-hint').hidden = !mouse;
-  $('#click-mode-control').hidden = !mouse;
   elements.presentMode.setAttribute('aria-pressed', String(!mouse));
   elements.mouseMode.setAttribute('aria-pressed', String(mouse));
   elements.presentMode.classList.toggle('is-active', !mouse);
@@ -266,35 +264,30 @@ function setMode(mode) {
   syncDesktopButton();
 }
 
-const mousePhases = {idle: '等待手势', pointer: '指针移动', anchored: '已锁点，原地换竖拇指', needAim: '请先竖食指定位',
-  clickPending: '保持拇指，确认单击', clicked: '已单击，等待重新定位',
-  wheel: '滚轮模式 · 上下移手', conflict: '多手冲突，已暂停'};
+const mousePhases = {idle: '等待手势', pointer: '指针移动', wheel: '滚轮模式 · 上下移手', conflict: '多手冲突，已暂停'};
 
 function mouseFrame(selected, conflict, width, height, now) {
   const gesture = selected?.label ?? null;
   const center = selected ? handCenter(selected.box, width, height) : null;
-  const {state, events} = stepMouse(runtime.mouse, {gesture, center, ambiguous: conflict}, now, runtime.zone, runtime.clickMode);
+  const {state, events} = stepMouse(runtime.mouse, {gesture, center, ambiguous: conflict}, now, runtime.zone);
   runtime.mouse = state;
   elements.control.textContent = mousePhases[state.phase];
-  const showPoint = ['pointer','anchored','clickPending','clicked','wheel'].includes(state.phase);
-  const locked = runtime.clickMode === 'steady' && ['anchored','clickPending'].includes(state.phase);
+  const showPoint = state.phase === 'pointer' || state.phase === 'wheel';
   const hit = hitAt(state.pointer);
   const control = hit?.closest('button:not(:disabled), a[href], summary, input:not(:disabled), select:not(:disabled)');
   const target = elements.mouseWorkspace.contains(control) ? control : null;
   let progress = null;
-  if (runtime.clickMode === 'hover') {
-    const key = gesture === 'one' && !conflict ? (runtime.nativeArmed ? 'desktop' : target) : null;
-    if (conflict || gesture === 'like' || gesture === 'dislike') runtime.hoverClick = null;
-    const next = stepHover(runtime.hoverClick, {key, point: state.pointer, native: runtime.nativeArmed,
-      missing: !gesture && !conflict}, now);
-    runtime.hoverClick = next.state;
-    if (key && next.state && !next.state.paused) {
-      progress = next.state.progress;
-      elements.control.textContent = next.state.fired ? '已单击，移向下一处' : '食指悬停中 · ' + Math.round(progress * 100) + '%';
-    }
-    if (next.click) events.push({type: 'click', ...state.pointer});
+  const key = gesture === 'one' && !conflict ? (runtime.nativeArmed ? 'desktop' : target) : null;
+  if (conflict || gesture === 'like' || gesture === 'dislike') runtime.hoverClick = null;
+  const next = stepHover(runtime.hoverClick, {key, point: state.pointer, native: runtime.nativeArmed,
+    missing: !gesture && !conflict}, now);
+  runtime.hoverClick = next.state;
+  if (key && next.state && !next.state.paused) {
+    progress = next.state.progress;
+    elements.control.textContent = next.state.fired ? '已单击，移向下一处' : '食指悬停中 · ' + Math.round(progress * 100) + '%';
   }
-  drawPointer(showPoint && !runtime.nativeArmed ? state.pointer : null, locked, progress);
+  if (next.click) events.push({type: 'click', ...state.pointer});
+  drawPointer(showPoint && !runtime.nativeArmed ? state.pointer : null, progress);
   setHover(showPoint && !runtime.nativeArmed ? target : null);
   for (const event of events) {
     if (event.type === 'click') elements.recent.textContent = '左键单击';
@@ -362,7 +355,7 @@ function processDetections(
     ? '多手冲突，已抑制'
     : selected
       ? `${selected.label} ${(selected.score * 100).toFixed(0)}%`
-      : '未检测到手势';
+      : detections.some(d => d.label === 'other') ? '检测到手，手势未确认' : '未检测到手势';
   if (runtime.mode === 'mouse') return mouseFrame(selected, conflict, sourceWidth, sourceHeight, now);
   const transition = stepControl(
     runtime.controlState,
@@ -400,8 +393,11 @@ async function processFrame(operation, frameTime) {
   resizeCanvases(width, height);
   const context = elements.frame.getContext('2d', { willReadFrequently: true });
   context.drawImage(elements.video, 0, 0, width, height);
-  const data = context.getImageData(0, 0, width, height);
-  const detections = await inferSource(runtime.detector, data, width, height);
+  const mode = runtime.mode;
+  const detections = mode === 'mouse'
+    ? await runtime.cameraPointer.detect(runtime.detector, elements.frame, frameTime)
+    : await inferSource(runtime.detector, context.getImageData(0, 0, width, height), width, height);
+  if (mode !== runtime.mode) return;
   if (operation !== runtime.operation) return;
   const result = processDetections(detections, width, height, frameTime);
   drawDetections(detections, width, height, result?.selected);
@@ -600,25 +596,8 @@ $('#vertical-reach').addEventListener('change', () => {
   applyZone();
 });
 function updateAimHelp() {
-  $('#click-mode').value = runtime.clickMode;
-  $('#aim-help').textContent = {hover: runtime.nativeArmed ? '停在一处 0.8 秒即单击' : '指向按钮 0.8 秒即单击',
-    steady: '停稳至双环，再换拇指', classic: '定位'}[runtime.clickMode];
-  $('#thumb-help').hidden = runtime.clickMode === 'hover';
-  $('#reach-hint').textContent = runtime.clickMode === 'hover'
-    ? '绿点是手框中心。绿点到虚线上沿或下沿时，光标到达页面顶端或底端。'
-    : '绿点是手框中心，虚线框标出指针活动区。';
+  $('#aim-help').textContent = runtime.nativeArmed ? '停在一处 0.8 秒即单击' : '指向同一按钮 0.8 秒即单击';
 }
-$('#click-mode').addEventListener('change', (event) => {
-  runtime.clickMode = event.target.value;
-  elements.control.textContent = '等待食指定位';
-  const url = new URL(location.href);
-  url.searchParams.set('mode', 'mouse');
-  url.searchParams.set('aim', runtime.clickMode);
-  if (!url.searchParams.has('reach')) $('#vertical-reach').value = defaultReach(runtime.clickMode);
-  applyZone();
-  history.replaceState(null, '', url);
-  updateAimHelp();
-});
 for (const button of document.querySelectorAll('[data-mouse-topic]')) {
   button.addEventListener('click', () => {
     for (const tab of document.querySelectorAll('[data-mouse-topic]')) {

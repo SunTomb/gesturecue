@@ -3,7 +3,7 @@
   "sendInputEnabled": false,
   "clickMode": "hover",
   "backend": "后端：WebGPU",
-  "moves": 25,
+  "moves": 24,
   "clicks": 1,
   "clickMatchesLastMove": true,
   "wheelSteps": [

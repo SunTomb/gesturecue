@@ -9,11 +9,9 @@ const root = path.resolve(__dirname, '..');
 const predictionFile = path.join(root, 'results', 'baseline-browser-webgpu.json');
 const images = path.join(root, 'data', 'hagrid', 'images', 'val');
 const url = process.argv[2] || 'http://127.0.0.1:8765/';
-const requested = new URL(url).searchParams.get('aim');
-const clickMode = ['classic','steady'].includes(requested) ? requested : 'hover';
-const suffix = clickMode === 'classic' ? '' : '-' + clickMode;
-const output = path.join(root, 'results', 'mouse-camera-replay' + suffix + '.json');
-const fixture = path.join(root, '.cache', 'mouse-camera' + suffix + '.y4m');
+const clickMode = 'hover';
+const output = path.join(root, 'results', 'mouse-camera-replay-hover.json');
+const fixture = path.join(root, '.cache', 'mouse-camera-hover.y4m');
 const chromeArgs = ['--disable-background-timer-throttling', '--disable-renderer-backgrounding',
   '--autoplay-policy=no-user-gesture-required'];
 
@@ -24,7 +22,9 @@ async function chooseTarget() {
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => Boolean(window.GestureDemo));
     await page.locator('#mode-mouse').click();
+    await page.locator('[data-mouse-topic="workflow"]').waitFor({state:'visible'});
     return await page.evaluate(() => {
       const buttons = [...document.querySelectorAll('[data-mouse-topic]')];
       const button = buttons.find(item => item.getAttribute('aria-pressed') !== 'true') || buttons[0];
@@ -40,7 +40,7 @@ async function chooseTarget() {
 function buildFixture(target) {
   const hand = toHand(target.viewport, target.zone);
   const run = spawnSync('python', [path.join(root, 'qa', 'build_mouse_camera_fixture.py'),
-    predictionFile, images, fixture, '--pointer', String(hand[0]), String(hand[1]), ...(clickMode === 'hover' ? ['--hover'] : [])],
+    predictionFile, images, fixture, '--pointer', String(hand[0]), String(hand[1]), '--hover'],
   { cwd: root, encoding: 'utf8' });
   if (run.status !== 0) throw new Error(`Fixture creation failed:\n${run.stdout}\n${run.stderr}`);
   return hand;
@@ -74,7 +74,9 @@ async function replay(target, hand) {
       });
     });
     await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => Boolean(window.GestureDemo));
     await page.locator('#mode-mouse').click();
+    await page.locator('[data-mouse-topic="workflow"]').waitFor({state:'visible'});
     const initial = await page.evaluate(index => {
       const reader = document.querySelector('#mouse-reader');
       const target = [...document.querySelectorAll('[data-mouse-topic]')][index];

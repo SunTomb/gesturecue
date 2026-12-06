@@ -5,8 +5,7 @@ const path = require('node:path');
 const fs = require('node:fs/promises');
 const { launch, validCommand } = require('./desktop_launcher.cjs');
 
-async function replayDesktop(page, clickMode) {
-  await page.selectOption('#click-mode', clickMode);
+async function replayDesktop(page) {
   // Observe acknowledgements of the real binding. The Python adapter is in diagnostic mode.
   await page.evaluate(() => {
     const send = window.gestureDesktopInput;
@@ -41,9 +40,9 @@ async function replayDesktop(page, clickMode) {
   assert.ok(report.wheelSteps.includes(1) && report.wheelSteps.includes(-1));
   assert.equal(report.webpageTopic, 'results', 'native mouse and web click must not fire together');
   assert.equal(report.afterStop.armed, false);
-  const name = 'mouse-desktop-diagnostic' + (clickMode === 'classic' ? '' : '-' + clickMode) + '.json';
+  const name = 'mouse-desktop-diagnostic-hover.json';
   const output = path.resolve(__dirname, '../results', name);
-  await fs.writeFile(output, JSON.stringify({passed: true, sendInputEnabled: false, clickMode, ...report}, null, 2));
+  await fs.writeFile(output, JSON.stringify({passed: true, sendInputEnabled: false, clickMode: 'hover', ...report}, null, 2));
 }
 
 (async () => {
@@ -51,8 +50,6 @@ async function replayDesktop(page, clickMode) {
   assert.equal(validCommand({ type: 'click', x: 1.1, y: 0 }), false);
   assert.equal(validCommand({ type: 'wheel', steps: 1.5 }), false);
   const cameraFixture = process.argv[2];
-  const clickMode = process.argv[3] || 'classic';
-  assert.ok(['classic', 'steady', 'hover'].includes(clickMode));
   if (cameraFixture) await fs.access(cameraFixture);
   const app = await launch({ diagnostic: true, headless: true, cameraFixture });
   try {
@@ -69,7 +66,7 @@ async function replayDesktop(page, clickMode) {
     for (const key of ['armed', 'move', 'click', 'wheel']) assert.equal(result[key].armed, true, key);
     assert.equal(result.move.diagnostic, true);
     assert.deepEqual(result.disarmed, { armed: false, reason: 'disarmed' });
-    if (cameraFixture) await replayDesktop(app.page, clickMode);
+    if (cameraFixture) await replayDesktop(app.page);
     console.log('desktop binding safe diagnostic: PASS', JSON.stringify(result));
   } finally { await app.stop(); }
 })().catch(error => { console.error(error.stack || error); process.exitCode = 1; });
