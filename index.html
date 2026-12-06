@@ -50,7 +50,7 @@
         </ul>
         <ul id="mouse-help" class="gesture-help mouse-gesture-help" aria-label="鼠标手势控制说明" hidden>
           <li><b>竖食指</b><span id="aim-help">定位</span></li>
-          <li><b>竖拇指</b><span>左键单击</span></li>
+          <li id="thumb-help"><b>竖拇指</b><span>左键单击</span></li>
           <li><b>倒拇指</b><span>保持并将手上／下移动滚动</span></li>
         </ul>
         <div id="pointer-zone-control" class="pointer-zone-control" hidden>
@@ -61,13 +61,23 @@
             <option value="right">预览右侧</option>
           </select>
         </div>
+        <div id="vertical-control" class="pointer-zone-control" hidden>
+          <label for="vertical-reach">上下行程</label>
+          <select id="vertical-reach">
+            <option value="short">短行程（容易到顶底）</option>
+            <option value="standard">原行程</option>
+            <option value="wide">长行程（精细定位）</option>
+          </select>
+        </div>
         <div id="click-mode-control" class="pointer-zone-control" hidden>
           <label for="click-mode">单击方式</label>
           <select id="click-mode">
+            <option value="hover">食指悬停点击</option>
             <option value="classic">换拇指时锁点（原版）</option>
             <option value="steady">食指停稳锁点（试用）</option>
           </select>
         </div>
+        <p id="reach-hint" class="reach-hint" hidden>预览中的绿点是手框中心。绿点到达虚线框上沿或下沿，光标就到顶或到底。</p>
         <div class="camera-stage">
           <video
             id="camera-video"
@@ -214,7 +224,7 @@
               <h2 id="mouse-workspace-title">实验手记</h2>
             </div>
             <p id="mouse-feedback" class="mouse-feedback" aria-live="polite">
-              用食指移动到主题，再用竖拇指单击。
+              用食指指向想阅读的主题。
             </p>
           </header>
           <div class="mouse-topic-bar" role="group" aria-label="阅读主题">
@@ -265,17 +275,17 @@
             <article id="mouse-topic-workflow" class="mouse-reading-panel" data-topic-panel="workflow" hidden>
               <h3>完成一次手势阅读</h3>
               <ol class="reader-steps">
-                <li>竖食指移向目标。看到按钮高亮后，在原位置把手形变为竖拇指。</li>
-                <li>保持约半秒，主题会打开。保持竖拇指只产生一次单击。</li>
+                <li>竖食指移向目标，看按钮是否高亮。默认的食指悬停方式可以在按钮内小幅移动。</li>
+                <li>在同一按钮上停留 0.8 秒，主题会打开一次。保持竖食指移向下一个按钮即可继续。</li>
                 <li>换成倒拇指，停半秒记住手的起始高度。把整只手下移，读到下一段。</li>
                 <li>回到起始高度暂停。继续上移可往回读，放下手即可结束滚动。</li>
               </ol>
-              <h4>为何换手形时仍能点中按钮？</h4>
-              <p>从食指换成拇指时，手框的大小和中心通常会变化。控制器在确认拇指时保留最后一次瞄准的位置。识别到稳定竖拇指满 400 毫秒后，只向该位置发送一次单击，再次点击需要重新定位。</p>
+              <h4>想自己决定何时确认点击？</h4>
+              <p>在「单击方式」中选拇指确认。原版在手形变为竖拇指时记录位置；停稳锁点版会先显示双环。两种方式都在竖拇指保持 400 毫秒后确认。</p>
               <h4>怎样精读一段文字？</h4>
               <p>倒拇指的位置决定方向和速度。起始高度附近留有一段停止区，方便停在一行文字上。偏离起始高度达到摄像头画面高度的约 5.5% 后开始滚动，达到约 14% 后滚动加快。</p>
               <h4>把同一动作带到桌面</h4>
-              <p>从项目目录运行 Windows 专用启动器，开启摄像头，再点「启用系统鼠标」。保持专用窗口可见，旁边放一个普通文档窗口。用食指瞄准、拇指单击文档，再用倒拇指滚动。物理 Esc 键可暂停系统控制。</p>
+              <p>运行 Windows 专用启动器，开启摄像头，再点「启用系统鼠标」。桌面悬停按光标停留的位置计时，竖食指在想单击的位置停 0.8 秒，再用倒拇指滚动。物理 Esc 键可暂停系统控制。</p>
             </article>
             <article id="mouse-topic-limits" class="mouse-reading-panel" data-topic-panel="limits" hidden>
               <h3>手移到脸前或画面边缘时</h3>
