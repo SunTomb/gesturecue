@@ -1,12 +1,22 @@
-# GestureCue
+# GestureCue · 实时手势演示控制系统
 
-GestureCue turns a webcam into presentation and mouse controls. A four-class YOLOv8n runs locally in Chrome through ONNX Runtime Web. Thumbs up/down advance or rewind slides. In mouse mode, point with an index finger, dwell on a button to click, or hold thumbs down and move the hand vertically to scroll.
+GestureCue 用普通摄像头控制幻灯片和鼠标。竖起食指可以移动光标，停在按钮上可以单击；演示者也可以直接用拇指翻页。手势检测在浏览器内完成，视频帧保留在本机。
 
-## Run on Windows
+**[打开在线演示](https://suntomb.github.io/gesturecue/)** · [直接试用鼠标模式](https://suntomb.github.io/gesturecue/?mode=mouse&reach=short) · [真人演示录制指南](docs/演示录制与真人试用指南.md)
 
-Open the [one-finger mouse demo](https://suntomb.github.io/gesturecue/?mode=mouse&aim=hover&reach=short). The pointer follows your hand throughout. Dwell anywhere on the same button for 0.8 seconds to click once. Move to another button to start a new dwell. In the camera preview the green dot marks the tracked box centre; reaching the dashed top or bottom line moves the pointer to the corresponding viewport edge. Vertical travel is adjustable. Mouse mode uses index-finger dwell for all clicks. For large hands initially classified as other, the live mouse demo checks a smaller view with the same YOLOv8n and maps the box back to camera coordinates.
+## 手势怎么用
 
-Install Python, Node.js/npm and Google Chrome. From the repository root:
+| 手势 | 演示模式 | 鼠标模式 |
+| --- | --- | --- |
+| 竖食指 | 移动讲解指针 | 移动光标。在同一按钮上停留 0.8 秒，触发一次左键单击 |
+| 竖拇指 | 前进一页。放下手再举起，可继续翻页 | — |
+| 倒拇指 | 返回上一页 | 在舒适的高度稳住手，下移向下滚动，上移向上滚动，回到起始高度时暂停 |
+
+鼠标模式下，摄像头预览中的绿点标出手部检测框的中心。绿点到达白色虚线框的边缘时，光标也能到达页面边缘。在肩旁操作时，可把「指针活动区」设为预览左侧或右侧。「上下移动幅度」调小后，较小的动作就能覆盖整个页面；调大后，更容易微调光标。食指与面部重叠、手掌出画时可能漏检。
+
+## 在 Windows 上运行
+
+准备好 Chrome、Python 和带 npm 的 Node.js。在仓库根目录运行以下命令。前两条用于首次下载浏览器推理库，后续直接启动 Python 服务即可。
 
 ```powershell
 npm.cmd ci --prefix web
@@ -14,60 +24,63 @@ npm.cmd run vendor --prefix web
 python start_local.py
 ```
 
-Open [the local presenter](http://127.0.0.1:8765/), enable the webcam, and keep the whole hand in frame. WebGPU is preferred, with a single-threaded WASM fallback. The model is included at `web/model/gesture.onnx`. For desktop-wide mouse control, run `npm.cmd ci --prefix qa`, double-click `start_desktop_mouse.cmd`, then explicitly enable the system mouse in its dedicated Chrome window. Physical Escape disarms it. [Desktop implementation](desktop/README.md) · [Recording guide](演示录制与真人试用指南.md)
+打开本机演示页，点击「启用摄像头」，允许 Chrome 使用摄像头。网页优先使用 WebGPU，设备不支持时会回退到单线程 WASM。仓库已包含部署用的 ONNX 模型。[本机演示](http://127.0.0.1:8765/) · [浏览器推理实现](web/README.md)
 
-## Reproduce detection and control experiments
+要用手势操作其他 Windows 应用，先运行 `npm.cmd ci --prefix qa`，再双击 `start_desktop_mouse.cmd`。在专用 Chrome 窗口开启摄像头并点击「启用系统鼠标」。桌面单击按光标在同一位置停留的时间触发，按物理 **Esc** 可暂停。[桌面控制说明](desktop/README.md)
 
-Both matched model sizes completed 60 epochs. Revalidation of the best checkpoints on the same 1,115 original validation images yielded mAP50–95 of **0.8358 for YOLOv8n** (2.69M parameters, epoch 60) and **0.8533 for YOLOv8s** (9.84M parameters, epoch 55). Both used 416 px, batch 16 and FP32 for this evaluation. The browser demo uses the separately trained, tested YOLOv8n deployment checkpoint. [Paired validation results](results/final-model/model-size-validation.json) · [YOLOv8s training curve](results/final-model/yolov8s-matched-training.csv)
+## 数据、模型与实验
 
-To reproduce the size comparison, train one baseline per architecture with the corresponding COCO initialization and the same training arguments. Run the paired evaluator with both best checkpoints and `--conditions clean --model YOLOv8n=... --model YOLOv8s=...`. Pass its JSON and the two training CSVs to `ml/summarize_model_size.py` to regenerate the compact comparison.
+使用 HaGRID 的 30k/384p 子集，将标注映射为竖拇指、倒拇指、竖食指、其他手势四类。按拍摄者划分出 4,882 张训练图、1,115 张验证图和 996 张测试图。部署模型为 YOLOv8n，输入 416 × 416，训练使用 AdamW、batch 16、种子 42。最终权重依据验证集选择，封存测试集用于最终评估。[数据划分与质量检查](results/dataset_quality_report.md) · [逐轮训练记录](results/baseline-results.csv) · [权重选择记录](results/baseline-checkpoint-selection.json)
 
-Download the original ZIP from the [HaGRID 30k/384p dataset](https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p). The experiment used Python 3.10, Ultralytics 8.3.0, PyTorch 2.5.1 + CUDA 12.1 and a single A100 for the matched training arms. Install PyTorch/torchvision for your CUDA version, plus `ultralytics==8.3.0`, `numpy==1.26.4`, `opencv-python==4.11.0.86`, `pandas`, `pyarrow`, `pillow`, `pyyaml`, `onnx` and `matplotlib` in an isolated Python environment.
+| 实验 | 结果 |
+| --- | --- |
+| 部署模型 | 独立验证 mAP50–95 为 **0.8336**。封存测试集 Precision **0.9747**、Recall **0.9629**、mAP50 **0.9857**、mAP50–95 **0.8283**。[测试记录](results/final-model/deployed_yolov8n_sealed_test.json) |
+| 亮度与运动模糊增强 | 同一训练配置下，增强使暗光叠加模糊时的验证 mAP50–95 提高 **2.22 个百分点**，原图下降 **0.63 个百分点**。[四种光照与模糊条件的对照](results/photometric/comparison.md) |
+| 模型规模 | 配对训练的 YOLOv8n 和 YOLOv8s 在原图验证集上分别达到 **0.8358** 和 **0.8533**。该组实验与部署模型的训练分别记录。[规模对照](results/final-model/model-size-validation.json) |
+| 输入分辨率 | 固定权重，在同一组 30 张图上使用 Chrome 单线程 WASM。输入从 416 降至 320 后，中位耗时从 **296.4 ms** 降至 **168.9 ms**；对应的完整验证集定位精度也有所下降。[分辨率对照](results/resolution/REPORT.md) |
+| 连续动作 | 含四次翻页意图的固定回放中，逐帧触发产生 117 次额外重复；稳定确认、松手解锁和短时丢手宽限结合后，四次均只触发一次。本人摄像头试用的页序为 **1 → 2 → 3 → 2**，当时页面显示约 **10 FPS**。[控制消融](results/control-ablation/REPORT.md) · [鼠标模式回放](results/mouse-camera-replay-hover.json) |
+
+## 复现实验
+
+1. 下载 HaGRID 原始 ZIP，保存到 `data/raw/hagrid-sample-30k-384p.zip`。数据准备使用 Python、pandas、PyArrow 和 Pillow。[数据集下载与许可](https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p)
+2. 在新的工作目录执行下面的数据准备命令，生成四类 YOLO 标签、按人划分的清单和数据配置。
+3. 训练使用匹配 CUDA 环境的 PyTorch、torchvision 和 Ultralytics。亮度与模糊对照使用 Python 3.10、PyTorch 2.5.1、CUDA 12.1、Ultralytics 8.3.0、NumPy 1.26.4 和 OpenCV 4.11.0.86。将 COCO 预训练权重保存为 `weights/yolov8n.pt`。[官方初始权重](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt)
 
 ```powershell
 $dataset = Join-Path (Get-Location) 'data/hagrid'
 python ml/prepare_hagrid.py --raw-zip data/raw/hagrid-sample-30k-384p.zip --output $dataset --yaml-path $dataset
 ```
 
-Place the [official YOLOv8n COCO initializer](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt) at `weights/yolov8n.pt`. Its SHA-256 is `31e20dde3def09e2cf938c7be6fe23d9150bbbe503982af13345706515f2ef95`. Use the same GPU, seed and dataset for both arms:
+在同一张 GPU 上依次运行以下命令，两组训练共享数据划分、初始权重和超参数。最后一条命令在相同验证图上评估两组权重。Linux 下也可以用 `bash ml/run_photometric_pair.sh 0` 启动配对实验，参数是 GPU 编号。
 
 ```powershell
 $env:GESTURE_CACHE_RAM = '1'
 $env:GESTURE_WORKERS = '0'
 python ml/train_baseline.py --data data/hagrid/data.yaml --weights weights/yolov8n.pt --project runs --name baseline --photometric baseline --device 0 --epochs 60 --batch 16
 python ml/train_baseline.py --data data/hagrid/data.yaml --weights weights/yolov8n.pt --project runs --name enhanced --photometric brightness-motion --device 0 --epochs 60 --batch 16
-python ml/eval_augmentation_pair.py --data data/hagrid/data.yaml --device 0 --model matched_baseline=runs/baseline/weights/best.pt --model brightness_motion=runs/enhanced/weights/best.pt --output-dir runs/paired-evaluation
+python ml/eval_augmentation_pair.py --data data/hagrid/data.yaml --model matched_baseline=runs/baseline/weights/best.pt --model brightness_motion=runs/enhanced/weights/best.pt --device 0 --output-dir runs/paired-evaluation
 ```
 
-The four-class training set contains 4,882 images; validation and test contain 1,115 and 996. Subjects and image hashes are disjoint. On paired validation, extra brightness and blur changed mAP50–95 by −0.63 percentage points on clean images, +0.13 on dark images, +1.84 on motion blur and +2.22 on dark + blur. The deployed checkpoint was established separately and achieved 0.83356 mAP50–95 on clean validation. [Paired results](results/photometric/comparison.md) · [Checkpoint selection](results/baseline-checkpoint-selection.json)
-
-The validation-selected deployed checkpoint was evaluated once on the held-out 996-image test split at 416 × 416: precision 0.97471, recall 0.96291, mAP50 0.98572, and mAP50–95 **0.82830**. This sealed-test result did not participate in model selection. The published record uses repository-relative paths and contains no frames, recordings, local directories, or credentials. [Sealed-test record](results/final-model/deployed_yolov8n_sealed_test.json) · [Evaluator](ml/evaluate_sealed_test.py)
-
-To repeat the test only after checkpoint selection is fixed, provide a locally prepared HaGRID test split and an appropriate CUDA device:
+部署模型的训练格式权重位于 `weights/deployed-best.pt`，浏览器模型位于 `web/model/gesture.onnx`。如需复核已冻结权重的测试成绩，运行以下命令，新结果写入 `runs/`。
 
 ```powershell
-python ml/evaluate_sealed_test.py --weights weights/deployed-best.pt --data data/hagrid/data.yaml --selection results/baseline-checkpoint-selection.json --output results/final-model/repeat-sealed-test.json --device 0
+python ml/evaluate_sealed_test.py --weights weights/deployed-best.pt --data data/hagrid/data.yaml --selection results/baseline-checkpoint-selection.json --output runs/repeat-sealed-test.json --device 0
 ```
 
-### Frozen-checkpoint input-size verification
+## 验证与离线打包
 
-The same SHA-256-verified deployed checkpoint was exported at fixed 320 and 416 square inputs, then evaluated on the full 1,115-image validation split. The ONNX exports were also run directly through single-thread ONNX Runtime Web WASM in an isolated headless Chrome on the same fixed 30-image validation subset. These are offline validation measurements; they do not modify the deployed `web/model/gesture.onnx` or request a camera.
+运行 `npm.cmd test --prefix web` 可检查输入预处理、检测框解码、翻页防重复、食指悬停和滚轮逻辑。启动本机网页、安装 `qa` 依赖后，运行 `node qa/hover_click_ui.cjs` 可在 Chrome 中验证悬停单击和指针边界。浏览器回归测试使用模拟输入，真人演示使用实际摄像头。
 
-| Input | Full-val mAP50 | Full-val mAP50–95 | Fixed-30 browser mAP50–95 | WASM median | WASM p95 |
-|---|---:|---:|---:|---:|---:|
-| 320 | 0.9674 | 0.7762 | 0.7906 | 168.9 ms | 179.4 ms |
-| 416 | 0.9870 | 0.8134 | 0.8349 | 296.4 ms | 317.5 ms |
+在浏览器推理库准备好后，运行 `python delivery/package_offline.py` 会生成 `output/GestureCue-离线演示.zip`。解压后运行包内的 `python start_local.py` 即可离线演示。
 
-416 gained 0.0371 full-validation mAP50–95, while its median browser processing time was 75.5% higher. The record, validation summaries, and portable reproduction scripts are in [the resolution report](results/resolution/REPORT.md) and [resolution QA folder](qa/resolution/README.md). No alternative ONNX exports, dataset images, camera recordings, or personal videos are published.
+## 目录
 
-For the control ablation, regenerate the data as above, install QA dependencies and run:
+| 路径 | 内容 |
+| --- | --- |
+| `web/`、`desktop/` | 网页、ONNX 推理、手势控制与 Windows 输入桥接 |
+| `ml/`、`weights/` | 数据准备、训练、模型导出、评估和部署权重 |
+| `qa/`、`results/` | 验证脚本、训练曲线、消融实验和指标记录 |
+| `docs/`、`delivery/` | 使用指南和离线打包工具 |
+| `licenses/` | 第三方软件许可及声明 |
 
-```powershell
-npm.cmd ci --prefix qa
-npm.cmd test --prefix web
-node qa/control_ablation.mjs
-```
-
-The same detected sequence produced 117 repeated commands under per-frame triggering. Release locking with a brief dropout allowance produced one correct event for each of four annotated intentions and no repeats. This is a controlled image replay. A separate personal webcam trial produced pages 1 → 2 → 3 → 2 at about 10 displayed FPS, with tracking loss near the face or when the hand was partly out of frame. [Event-level experiment](results/control-ablation/REPORT.md) · [Web mouse replay](results/mouse-camera-replay.json)
-
-The training-format weights for the deployed detector are in `weights/deployed-best.pt`. Evaluation scripts, lightweight experiment records and the frozen web model are included here. Camera frames and personal recordings stay with the operator. [Data and third-party software](THIRD_PARTY.md)
+HaGRID 提供数据，Ultralytics 提供检测网络和训练框架，ONNX Runtime Web 执行浏览器推理。本项目实现了四类手势映射、按人划分、配对评估、同手跟踪、翻页防重复、食指悬停和桌面鼠标桥接。[第三方来源与具体用途](THIRD_PARTY.md)

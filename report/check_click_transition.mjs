@@ -1,10 +1,9 @@
 // The report compares two retired controllers. Read the measured revision from Git.
-import { existsSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const root = new URL('../', import.meta.url);
-const repo = existsSync(new URL('.git', root)) ? root : new URL('output/gesturecue-source/', root);
-const historical = execFileSync('git', ['show','46b122f:web/mouse.js'], {cwd:fileURLToPath(repo)});
+const historical = execFileSync('git', ['show','46b122f:web/mouse.js'], {cwd:fileURLToPath(root)});
 const {createMouseState, POINTER_ZONES, stepMouse} = await import('data:text/javascript;base64,' + historical.toString('base64'));
 
 const screenWidth = 1440;

@@ -1,14 +1,8 @@
-# Frozen-checkpoint resolution verification
+# 输入分辨率对照实验
 
-These scripts compare the existing `weights/deployed-best.pt` at 320 and 416
-pixels. They use only a locally prepared HaGRID validation split. They do not
-request a webcam, touch `web/model/gesture.onnx`, access an existing browser,
-or control a foreground window. Generated ONNX models and detailed local
-prediction logs are ignored by Git.
+固定部署权重 `weights/deployed-best.pt`，分别导出 320 × 320 和 416 × 416 的 ONNX，并在同一份 HaGRID 验证集上评估。浏览器测速使用独立启动的无界面 Chrome 和单线程 WASM。
 
-Prepare the source repository and a local dataset, then run the full-val export
-and validation for each size. `data.yaml` is portable and assumes the standard
-`data/hagrid` layout created by `ml/prepare_hagrid.py`.
+按[项目首页](../../README.md)准备数据集和 Python 环境，在项目根目录执行以下命令。每次导出和评估的文件都写入 `results/resolution/`。
 
 ```powershell
 npm.cmd ci --prefix qa
@@ -21,8 +15,4 @@ python qa/resolution/evaluate_browser_predictions.py --predictions results/resol
 python qa/resolution/evaluate_browser_predictions.py --predictions results/resolution/fixed-30-browser-wasm-416.json --output results/resolution/fixed-30-browser-wasm-416-metrics.json
 ```
 
-`export_validate.py` reports full-validation AP for all 1,115 images. The
-browser commands use only the fixed 30-image validation manifest and report
-single-thread WASM latency plus a separately computed 101-point AP. Compare
-new results to [`results/resolution/REPORT.md`](../../results/resolution/REPORT.md);
-the repository records published summaries only, not exports, images, or video.
+Python 评估覆盖全部 1,115 张验证图。浏览器读取固定的 30 张验证图，记录推理耗时，再由评估脚本计算 101 点插值 AP。完整验证集与小样本测速的结果分别列在[分辨率实验报告](../../results/resolution/REPORT.md)中。
