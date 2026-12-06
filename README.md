@@ -4,6 +4,8 @@ GestureCue turns a webcam into presentation and mouse controls. A four-class YOL
 
 ## Run on Windows
 
+To try steadier clicks, open the [dwell-lock demo](https://suntomb.github.io/gesturecue/?mode=mouse&aim=steady). Hold your index finger still until the cursor shows a double ring (at least 250 ms), then switch to a thumbs-up for 400 ms. Keep pointing and move away to aim elsewhere. Both versions are available in the mouse panel's click-mode selector.
+
 Install Python, Node.js/npm and Google Chrome. From the repository root:
 
 ```powershell

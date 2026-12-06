@@ -1,0 +1,159 @@
+{
+  "passed": true,
+  "source": "Chrome fake webcam + deployed browser ONNX inference",
+  "clickMode": "steady",
+  "target": {
+    "index": 1,
+    "topic": "workflow",
+    "viewport": {
+      "x": 0.4112413194444444,
+      "y": 0.3015451388888889
+    },
+    "handCameraNormalized": [
+      0.44319444444444445,
+      0.3650506944444445
+    ]
+  },
+  "checks": {
+    "actualTopicClicks": 1,
+    "noRepeatedClick": true,
+    "matchingPanelVisible": true,
+    "targetPressed": true,
+    "scrollDownObserved": true,
+    "scrollUpObservedAfterDown": true,
+    "noUnintendedSlideChange": true
+  },
+  "scroll": {
+    "initial": 96,
+    "maximum": 229,
+    "minimumAfterDown": 0,
+    "samples": [
+      {
+        "top": 96,
+        "at": 643.6999999992549
+      },
+      {
+        "top": 0,
+        "at": 7711.79999999702
+      },
+      {
+        "top": 88,
+        "at": 10282.699999999255
+      },
+      {
+        "top": 176,
+        "at": 10616.39999999851
+      },
+      {
+        "top": 229,
+        "at": 10939
+      },
+      {
+        "top": 141,
+        "at": 13602.099999997765
+      },
+      {
+        "top": 53,
+        "at": 13951.699999999255
+      },
+      {
+        "top": 0,
+        "at": 14276.89999999851
+      }
+    ],
+    "postClick": [
+      {
+        "top": 0,
+        "at": 7711.79999999702
+      },
+      {
+        "top": 88,
+        "at": 10282.699999999255
+      },
+      {
+        "top": 176,
+        "at": 10616.39999999851
+      },
+      {
+        "top": 229,
+        "at": 10939
+      },
+      {
+        "top": 141,
+        "at": 13602.099999997765
+      },
+      {
+        "top": 53,
+        "at": 13951.699999999255
+      },
+      {
+        "top": 0,
+        "at": 14276.89999999851
+      }
+    ]
+  },
+  "backend": "后端：WebGPU",
+  "wheels": [
+    88,
+    88,
+    88,
+    88,
+    88,
+    -88,
+    -88,
+    -88,
+    -88,
+    -88
+  ],
+  "slideHistory": [
+    "01 / 04"
+  ],
+  "status": "摄像头与本地推理已运行",
+  "clicks": [
+    {
+      "topic": "workflow",
+      "at": 7688.39999999851,
+      "trusted": false
+    }
+  ],
+  "scrolls": [
+    {
+      "top": 96,
+      "at": 643.6999999992549
+    },
+    {
+      "top": 0,
+      "at": 7711.79999999702
+    },
+    {
+      "top": 88,
+      "at": 10282.699999999255
+    },
+    {
+      "top": 176,
+      "at": 10616.39999999851
+    },
+    {
+      "top": 229,
+      "at": 10939
+    },
+    {
+      "top": 141,
+      "at": 13602.099999997765
+    },
+    {
+      "top": 53,
+      "at": 13951.699999999255
+    },
+    {
+      "top": 0,
+      "at": 14276.89999999851
+    }
+  ],
+  "finalScroll": 0,
+  "pressed": "true",
+  "panelVisible": true,
+  "feedback": "已打开操作流程",
+  "slide": "01 / 04",
+  "tracks": 1
+}

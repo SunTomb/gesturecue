@@ -85,3 +85,61 @@ test('moving the thumb away during confirmation cancels the pending click', () =
   assert.deepEqual(observe(650, 'like', 0.86), []);
   assert.deepEqual(observe(850, 'like'), []);
 });
+
+function trial() {
+  let state = createMouseState();
+  return (time, gesture, x = 0.5, ambiguous = false) => {
+    const result = stepMouse(state, {gesture, center: gesture ? {x, y: 0.5} : null, ambiguous},
+      time, POINTER_ZONES.center, 'steady');
+    state = result.state;
+    return result;
+  };
+}
+
+test('steady aim takes time and evidence, keeps the rendered and clicked point through curling, and fires once', () => {
+  const frame = trial();
+  for (const t of [0, 100, 200]) assert.equal(frame(t, 'one').state.phase, 'pointer');
+  const lock = frame(300, 'one').state;
+  assert.equal(lock.phase, 'anchored');
+  for (const [t, x] of [[400, .516], [500, .528]]) {
+    assert.deepEqual(frame(t, 'one', x).events, [{type: 'move', ...lock.pointer}]);
+  }
+  assert.equal(frame(600, 'like', .535).state.phase, 'clickPending');
+  assert.deepEqual(frame(900, 'like').events, []);
+  assert.deepEqual(frame(1000, 'like').events, [{type: 'click', ...lock.pointer}]);
+  assert.deepEqual(frame(1200, 'like').events, []);
+  const slow = trial();
+  slow(0, 'one');
+  assert.equal(slow(300, 'one').state.phase, 'pointer');
+  assert.equal(slow(450, 'one').state.phase, 'anchored');
+});
+
+test('deliberate large or precise movement releases the target, then a new dwell acquires it', () => {
+  for (const [x, delay] of [[.585, 150], [.52, 350]]) {
+    const frame = trial();
+    for (const t of [0, 100, 200, 300]) frame(t, 'one');
+    assert.equal(frame(400, 'one', x).state.phase, 'anchored');
+    const moved = frame(400 + delay, 'one', x);
+    assert.equal(moved.state.phase, 'pointer');
+    assert.ok(moved.events[0].x > .5);
+    frame(500 + delay, 'one', x);
+    assert.equal(frame(700 + delay, 'one', x).state.phase, 'anchored');
+    frame(800 + delay, 'like', x);
+    assert.ok(frame(1200 + delay, 'like', x).events[0].x > .5);
+  }
+});
+
+test('a brief loss at the change of shape can bridge the lock, while loss, conflict, other gestures or an unready aim cancel', () => {
+  for (const scenario of ['brief', 'lost', 'conflict', 'wheel', 'unready', 'distant']) {
+    const frame = trial();
+    frame(0, 'one');
+    frame(100, 'one');
+    if (scenario !== 'unready') { frame(200, 'one'); frame(300, 'one'); }
+    if (['brief', 'lost'].includes(scenario)) frame(400, null);
+    if (scenario === 'conflict') frame(400, 'one', .5, true);
+    if (scenario === 'wheel') frame(400, 'dislike');
+    const at = scenario === 'lost' ? 520 : 450;
+    frame(at, 'like', scenario === 'distant' ? .85 : .5);
+    assert.equal(frame(at + 400, 'like').events.length, scenario === 'brief' ? 1 : 0, scenario);
+  }
+});

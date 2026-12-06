@@ -159,6 +159,9 @@ a:focus-visible,
   cursor: pointer;
   font: 12px var(--font-body);
 }
+.pointer-zone-control + .pointer-zone-control {
+  margin-top: 0;
+}
 .pointer-zone-control option {
   color: var(--color-ink);
   background: var(--color-paper);
@@ -589,6 +592,12 @@ a:focus-visible,
 }
 .gesture-cursor.visible {
   display: block;
+}
+.gesture-cursor.aim-locked {
+  border-color: #16725a;
+  outline: 2px solid white;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #16725a;
 }
 @media (max-width: 768px) {
   .topbar {

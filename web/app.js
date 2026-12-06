@@ -52,6 +52,7 @@ const runtime = {
   pointer: null,
   mode: 'present',
   mouse: createMouseState(),
+  clickMode: new URLSearchParams(location.search).get('aim') === 'steady' ? 'steady' : 'classic',
   zone: POINTER_ZONES.center,
   hover: null,
   nativeArmed: false,
@@ -162,8 +163,9 @@ function drawDetections(detections, sourceWidth, sourceHeight) {
     context.fillText(label, mirroredX + 5, Math.max(16, y - 7));
   });
 }
-function drawPointer(point) {
+function drawPointer(point, locked = false) {
   elements.cursor.classList.toggle('visible', Boolean(point));
+  elements.cursor.classList.toggle('aim-locked', Boolean(point) && locked);
   if (!point) return;
   elements.cursor.style.left = `${point.x * (innerWidth - 1)}px`;
   elements.cursor.style.top = `${point.y * (innerHeight - 1)}px`;
@@ -232,6 +234,7 @@ function setMode(mode) {
   for (const id of ['#slide-viewport', '#deck-nav', '#slide-index', '#present-help']) $(id).hidden = mouse;
   for (const id of ['#mouse-workspace', '#mouse-help']) $(id).hidden = !mouse;
   $('#pointer-zone-control').hidden = !mouse;
+  $('#click-mode-control').hidden = !mouse;
   elements.presentMode.setAttribute('aria-pressed', String(!mouse));
   elements.mouseMode.setAttribute('aria-pressed', String(mouse));
   elements.presentMode.classList.toggle('is-active', !mouse);
@@ -241,18 +244,19 @@ function setMode(mode) {
   syncDesktopButton();
 }
 
-const mousePhases = {idle: '等待手势', pointer: '指针移动', needAim: '请先竖食指定位',
+const mousePhases = {idle: '等待手势', pointer: '指针移动', anchored: '已锁点，原地换竖拇指', needAim: '请先竖食指定位',
   clickPending: '保持拇指，确认单击', clicked: '已单击，等待重新定位',
   wheel: '滚轮模式 · 上下移手', conflict: '多手冲突，已暂停'};
 
 function mouseFrame(selected, conflict, width, height, now) {
   const gesture = selected?.label ?? null;
   const center = selected ? handCenter(selected.box, width, height) : null;
-  const {state, events} = stepMouse(runtime.mouse, {gesture, center, ambiguous: conflict}, now, runtime.zone);
+  const {state, events} = stepMouse(runtime.mouse, {gesture, center, ambiguous: conflict}, now, runtime.zone, runtime.clickMode);
   runtime.mouse = state;
   elements.control.textContent = mousePhases[state.phase];
-  const showPoint = ['pointer','clickPending','clicked','wheel'].includes(state.phase);
-  drawPointer(showPoint && !runtime.nativeArmed ? state.pointer : null);
+  const showPoint = ['pointer','anchored','clickPending','clicked','wheel'].includes(state.phase);
+  const locked = runtime.clickMode === 'steady' && ['anchored','clickPending'].includes(state.phase);
+  drawPointer(showPoint && !runtime.nativeArmed ? state.pointer : null, locked);
   const hit = hitAt(state.pointer);
   const control = hit?.closest('button:not(:disabled), a[href], summary, input:not(:disabled), select:not(:disabled)');
   const target = elements.mouseWorkspace.contains(control) ? control : null;
@@ -553,6 +557,22 @@ $('#pointer-zone').addEventListener('change', (event) => {
   clearMouse();
   if (runtime.nativeArmed) onDesktopPaused();
 });
+function updateAimHelp() {
+  $('#click-mode').value = runtime.clickMode;
+  $('#aim-help').textContent = runtime.clickMode === 'steady' ? '停稳至双环，再换拇指' : '定位';
+}
+$('#click-mode').addEventListener('change', (event) => {
+  runtime.clickMode = event.target.value;
+  clearMouse();
+  elements.control.textContent = '等待食指定位';
+  if (runtime.nativeArmed) onDesktopPaused();
+  const url = new URL(location.href);
+  url.searchParams.set('mode', 'mouse');
+  if (runtime.clickMode === 'steady') url.searchParams.set('aim', 'steady');
+  else url.searchParams.delete('aim');
+  history.replaceState(null, '', url);
+  updateAimHelp();
+});
 for (const button of document.querySelectorAll('[data-mouse-topic]')) {
   button.addEventListener('click', () => {
     for (const tab of document.querySelectorAll('[data-mouse-topic]')) {
@@ -625,6 +645,7 @@ window.addEventListener('beforeunload', () =>
 );
 loadBaseline();
 setupRecorder();
+updateAimHelp();
 setMode(new URLSearchParams(location.search).get('mode') === 'mouse' ? 'mouse' : 'present');
 window.GestureDemo = Object.freeze({
   GestureInference,

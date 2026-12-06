@@ -9,8 +9,9 @@ const root = path.resolve(__dirname, '..');
 const fixture = path.join(root, '.cache', 'mouse-camera.y4m');
 const predictionFile = path.join(root, 'results', 'baseline-browser-webgpu.json');
 const images = path.join(root, 'data', 'hagrid', 'images', 'val');
-const output = path.join(root, 'results', 'mouse-camera-replay.json');
 const url = process.argv[2] || 'http://127.0.0.1:8765/';
+const clickMode = new URL(url).searchParams.get('aim') === 'steady' ? 'steady' : 'classic';
+const output = path.join(root, 'results', clickMode === 'steady' ? 'mouse-camera-replay-steady.json' : 'mouse-camera-replay.json');
 const chromeArgs = ['--disable-background-timer-throttling', '--disable-renderer-backgrounding',
   '--autoplay-policy=no-user-gesture-required'];
 
@@ -115,6 +116,7 @@ async function replay(target, hand) {
     return {
       passed: clickedOnce && observed.panelVisible && observed.pressed === 'true' && down && up && slideStayed,
       source: 'Chrome fake webcam + deployed browser ONNX inference',
+      clickMode,
       target: { ...target, handCameraNormalized: hand },
       checks: { actualTopicClicks: observed.clicks.length, noRepeatedClick: clickedOnce,
         matchingPanelVisible: observed.panelVisible, targetPressed: observed.pressed === 'true',
