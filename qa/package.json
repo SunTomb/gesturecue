@@ -1,0 +1,7 @@
+{
+  "name": "gesture-presenter-browser-checks",
+  "private": true,
+  "devDependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

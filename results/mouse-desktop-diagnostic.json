@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "sendInputEnabled": false,
+  "backend": "后端：WebGPU",
+  "moves": 13,
+  "clicks": 1,
+  "wheelSteps": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    -1
+  ],
+  "webpageTopic": "results",
+  "afterStop": {
+    "armed": false,
+    "reason": "not-armed"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "checkpoint": "best_map5095.pt",
+  "checkpoint_sha256": "a59fa2a7ef47e26bb78aea5ba28f64d989f6f490091936250fd33f8b6356424c",
+  "selection_criterion": "training validation metrics/mAP50-95(B) only",
+  "selected_training_epoch": 59,
+  "csv_epoch": 59,
+  "training_mAP50_95": 0.83738,
+  "checkpoint_revalidation": {
+    "mAP50_95": 0.8335623102796056,
+    "mAP50": 0.9861421385928444,
+    "precision": 0.980395808036554,
+    "recall": 0.9668708182507904,
+    "note": "This is a separate validation pass over the serialized checkpoint; use the training CSV for the selection metric."
+  }
+}

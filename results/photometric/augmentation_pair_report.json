@@ -1,0 +1,706 @@
+{
+  "created_utc": "2026-11-28T21:41:17.649272+00:00",
+  "purpose": "paired validation robustness ablation; labelled validation originals only, never sealed test",
+  "source_data": "data/hagrid/data.yaml",
+  "source_validation_images": "data/hagrid/images/val",
+  "source_validation_labels": "data/hagrid/labels/val",
+  "source_inventory": {
+    "image_count": 1115,
+    "label_count": 1115,
+    "instance_count_by_class_id": {
+      "0": 280,
+      "1": 279,
+      "2": 266,
+      "3": 554
+    },
+    "validation_manifest_sha256": "eccd12d734a3c8d1987e8225dc71263a9bbf82b2f0d80624b65dbefdf0e0faf8",
+    "validation_stem_manifest_sha256": "06b5b929bef696f5e2d3a02ab6661e9bcb77e4a09ab615e30a1892e587fec196",
+    "image_tree_sha256": "aeb4e9f80f2253844fdcadd525fa641b441b703a81f14197cab3532955a1a931",
+    "label_tree_sha256": "c961b7e5d516b77e8b110cbc97ec8a477edd11f8424869a42eaeaa3dddcfc2ef"
+  },
+  "software": {
+    "python": "3.10.20 | packaged by conda-forge | (main, Mar  5 2026, 16:42:22) [GCC 14.3.0]",
+    "torch": "2.5.1+cu121",
+    "cuda_available": true,
+    "ultralytics": "8.3.0",
+    "opencv": "4.11.0"
+  },
+  "conditions": {
+    "clean": {
+      "parameters": {
+        "operation": "identity"
+      },
+      "inventory": {
+        "image_count": 1115,
+        "label_count": 1115,
+        "instance_count_by_class_id": {
+          "0": 280,
+          "1": 279,
+          "2": 266,
+          "3": 554
+        },
+        "validation_manifest_sha256": "eccd12d734a3c8d1987e8225dc71263a9bbf82b2f0d80624b65dbefdf0e0faf8",
+        "validation_stem_manifest_sha256": "06b5b929bef696f5e2d3a02ab6661e9bcb77e4a09ab615e30a1892e587fec196",
+        "label_tree_sha256": "c961b7e5d516b77e8b110cbc97ec8a477edd11f8424869a42eaeaa3dddcfc2ef",
+        "derived_image_tree_sha256": "aeb4e9f80f2253844fdcadd525fa641b441b703a81f14197cab3532955a1a931",
+        "isolated_labels_directory": "results/augmentation_pair_formal/val_derivatives/clean/labels",
+        "derived_image_format": "source_bytes_hardlink_or_copy"
+      },
+      "models": {
+        "matched_baseline": {
+          "weights": "runs/yolov8n_matched_baseline_416_seed42/weights/best.pt",
+          "weights_sha256": "e202185b93a8c47a8dc24576ca1ef1c8052c51e3dc0bd4af56f644e4cf13e1c4",
+          "data": "results/augmentation_pair_formal/val_derivatives/clean/data.yaml",
+          "requested_validation_overrides": {
+            "imgsz": 416,
+            "rect": false,
+            "split": "val",
+            "device": "5",
+            "cache": false,
+            "batch": 16,
+            "workers": 0,
+            "half": false,
+            "max_images": null
+          },
+          "actual_validator_configuration": {
+            "imgsz": 416,
+            "rect": false,
+            "split": "val",
+            "device": "5",
+            "cache": false,
+            "batch": 16,
+            "workers": 0,
+            "half": false,
+            "validator_device": "cuda:0",
+            "dataset_rect": false,
+            "dataset_imgsz": 416,
+            "dataset_length": 1115
+          },
+          "overall": {
+            "metrics/precision(B)": 0.9747233848163945,
+            "metrics/recall(B)": 0.9620347775647428,
+            "metrics/mAP50(B)": 0.9853909267360836,
+            "metrics/mAP50-95(B)": 0.8358455574653739,
+            "fitness": 0.850800094392445
+          },
+          "per_class": [
+            {
+              "classId": 0,
+              "className": "like",
+              "precision": 0.9867223471068892,
+              "recall": 0.9642857142857143,
+              "AP50": 0.9906799103030695,
+              "AP50-95": 0.8438774953183668
+            },
+            {
+              "classId": 1,
+              "className": "dislike",
+              "precision": 0.9927292542086902,
+              "recall": 0.9787641477411944,
+              "AP50": 0.9946105910936885,
+              "AP50-95": 0.8584382657276706
+            },
+            {
+              "classId": 2,
+              "className": "one",
+              "precision": 0.9809217375683555,
+              "recall": 0.966461089387297,
+              "AP50": 0.9906306805195122,
+              "AP50-95": 0.8629541261132994
+            },
+            {
+              "classId": 3,
+              "className": "other",
+              "precision": 0.9385202003816434,
+              "recall": 0.9386281588447654,
+              "AP50": 0.9656425250280644,
+              "AP50-95": 0.7781123427021595
+            }
+          ],
+          "artifacts": "results/augmentation_pair_formal/artifacts/matched_baseline/clean"
+        },
+        "brightness_motion": {
+          "weights": "runs/yolov8n_brightness_motion_416_seed42/weights/best.pt",
+          "weights_sha256": "aae023c6a9566f2fe158e19e12d53ea19c6ff2dbcaa6ca8fa68e423e579f5c02",
+          "data": "results/augmentation_pair_formal/val_derivatives/clean/data.yaml",
+          "requested_validation_overrides": {
+            "imgsz": 416,
+            "rect": false,
+            "split": "val",
+            "device": "5",
+            "cache": false,
+            "batch": 16,
+            "workers": 0,
+            "half": false,
+            "max_images": null
+          },
+          "actual_validator_configuration": {
+            "imgsz": 416,
+            "rect": false,
+            "split": "val",
+            "device": "5",
+            "cache": false,
+            "batch": 16,
+            "workers": 0,
+            "half": false,
+            "validator_device": "cuda:0",
+            "dataset_rect": false,
+            "dataset_imgsz": 416,
+            "dataset_length": 1115
+          },
+          "overall": {
+            "metrics/precision(B)": 0.9634490563200367,
+            "metrics/recall(B)": 0.974679880812404,
+            "metrics/mAP50(B)": 0.9891573344740241,
+            "metrics/mAP50-95(B)": 0.8295275877354402,
+            "fitness": 0.8454905624092987
+          },
+          "per_class": [
+            {
+              "classId": 0,
+              "className": "like",
+              "precision": 0.9892318028368934,
+              "recall": 0.9842822519465791,
+              "AP50": 0.9943924987746118,
+              "AP50-95": 0.8410303665105797
+            },
+            {
+              "classId": 1,
+              "className": "dislike",
+              "precision": 0.9822052763773373,
+              "recall": 0.9891836167519055,
+              "AP50": 0.9942368044103934,
+              "AP50-95": 0.8454676835937533
+            },
+            {
+              "classId": 2,
+              "className": "one",
+              "precision": 0.9702604376863442,
+              "recall": 0.981210333251492,
+              "AP50": 0.9936239414936363,
+              "AP50-95": 0.8595539151685132
+            },
+            {
+              "classId": 3,
+              "className": "other",
+              "precision": 0.9120987083795721,
+              "recall": 0.944043321299639,
+              "AP50": 0.9743760932174551,
+              "AP50-95": 0.7720583856689152
+            }
+          ],
+          "artifacts": "results/augmentation_pair_formal/artifacts/brightness_motion/clean"
+        }
+      }
+    },
+    "dark_gain060": {
+      "parameters": {
+        "operation": "global_gain",
+        "gain": 0.6
+      },
+      "inventory": {
+        "image_count": 1115,
+        "label_count": 1115,
+        "instance_count_by_class_id": {
+          "0": 280,
+          "1": 279,
+          "2": 266,
+          "3": 554
+        },
+        "validation_manifest_sha256": "d0a5ee8734379ad12a5897ac689a32a8889111705acbd4625d90a8b0917e134b",
+        "validation_stem_manifest_sha256": "06b5b929bef696f5e2d3a02ab6661e9bcb77e4a09ab615e30a1892e587fec196",
+        "label_tree_sha256": "c961b7e5d516b77e8b110cbc97ec8a477edd11f8424869a42eaeaa3dddcfc2ef",
+        "derived_image_tree_sha256": "b001637cb1c385e51e3d7bfe2fda3c700e3db55474f222f3fbf52cc6ecb6a16d",
+        "isolated_labels_directory": "results/augmentation_pair_formal/val_derivatives/dark_gain060/labels",
+        "derived_image_format": "lossless_png"
+      },
+      "models": {
+        "matched_baseline": {
+          "weights": "runs/yolov8n_matched_baseline_416_seed42/weights/best.pt",
+          "weights_sha256": "e202185b93a8c47a8dc24576ca1ef1c8052c51e3dc0bd4af56f644e4cf13e1c4",
+          "data": "results/augmentation_pair_formal/val_derivatives/dark_gain060/data.yaml",
+          "requested_validation_overrides": {
+            "imgsz": 416,
+            "rect": false,
+            "split": "val",
+            "device": "5",
+            "cache": false,
+            "batch": 16,
+            "workers": 0,
+            "half": false,
+            "max_images": null
+          },
+          "actual_validator_configuration": {
+            "imgsz": 416,
+            "rect": false,
+            "split": "val",
+            "device": "5",
+            "cache": false,
+            "batch": 16,
+            "workers": 0,
+            "half": false,
+            "validator_device": "cuda:0",
+            "dataset_rect": false,
+            "dataset_imgsz": 416,
+            "dataset_length": 1115
+          },
+          "overall": {
+            "metrics/precision(B)": 0.9711056708416423,
+            "metrics/recall(B)": 0.9604008192003672,
+            "metrics/mAP50(B)": 0.9853046764410501,
+            "metrics/mAP50-95(B)": 0.8290735150288124,
+            "fitness": 0.8446966311700362
+          },
+          "per_class": [
+            {
+              "classId": 0,
+              "className": "like",
+              "precision": 0.9787720746566143,
+              "recall": 0.9678571428571429,
+              "AP50": 0.9905553375151656,
+              "AP50-95": 0.8406217419610448
+            },
+            {
+              "classId": 1,
+              "className": "dislike",
+              "precision": 0.9908183902807863,
+              "recall": 0.974910394265233,
+              "AP50": 0.9944640424334402,
+              "AP50-95": 0.8486459105595212
+            },
+            {
+              "classId": 2,
+              "className": "one",
+              "precision": 0.973751158142741,
+              "recall": 0.9762377838956755,
+              "AP50": 0.9903094491677298,
+              "AP50-95": 0.85668576934589
+            },
+            {
+              "classId": 3,
+              "className": "other",
+              "precision": 0.9410810602864277,
+              "recall": 0.9225979557834174,
+              "AP50": 0.9658898766478649,
+              "AP50-95": 0.7703406382487936
+            }
+          ],
+          "artifacts": "results/augmentation_pair_formal/artifacts/matched_baseline/dark_gain060"
+        },
+        "brightness_motion": {
+          "weights": "runs/yolov8n_brightness_motion_416_seed42/weights/best.pt",
+          "weights_sha256": "aae023c6a9566f2fe158e19e12d53ea19c6ff2dbcaa6ca8fa68e423e579f5c02",
+          "data": "results/augmentation_pair_formal/val_derivatives/dark_gain060/data.yaml",
+          "requested_validation_overrides": {
+            "imgsz": 416,
+            "rect": false,
+            "split": "val",
+            "device": "5",
+            "cache": false,
+            "batch": 16,
+            "workers": 0,
+            "half": false,
+            "max_images": null
+          },
+          "actual_validator_configuration": {
+            "imgsz": 416,
+            "rect": false,
+            "split": "val",
+            "device": "5",
+            "cache": false,
+            "batch": 16,
+            "workers": 0,
+            "half": false,
+            "validator_device": "cuda:0",
+            "dataset_rect": false,
+            "dataset_imgsz": 416,
+            "dataset_length": 1115
+          },
+          "overall": {
+            "metrics/precision(B)": 0.9730456114378467,
+            "metrics/recall(B)": 0.9615882347118134,
+            "metrics/mAP50(B)": 0.9876862639271702,
+            "metrics/mAP50-95(B)": 0.8303370271015875,
+            "fitness": 0.8460719507841458
+          },
+          "per_class": [
+            {
+              "classId": 0,
+              "className": "like",
+              "precision": 0.9917826700892541,
+              "recall": 0.9607142857142857,
+              "AP50": 0.9938310115685933,
+              "AP50-95": 0.8411292812154724
+            },
+            {
+              "classId": 1,
+              "className": "dislike",
+              "precision": 0.9872517975873022,
+              "recall": 0.985663082437276,
+              "AP50": 0.9939658570083116,
+              "AP50-95": 0.8470849964859737
+            },
+            {
+              "classId": 2,
+              "className": "one",
+              "precision": 0.9688342950896349,
+              "recall": 0.981203007518797,
+              "AP50": 0.9917960770370786,
+              "AP50-95": 0.8616887082229774
+            },
+            {
+              "classId": 3,
+              "className": "other",
+              "precision": 0.9443136829851959,
+              "recall": 0.9187725631768953,
+              "AP50": 0.9711521100946968,
+              "AP50-95": 0.7714451224819265
+            }
+          ],
+          "artifacts": "results/augmentation_pair_formal/artifacts/brightness_motion/dark_gain060"
+        }
+      }
+    },
+    "dark_gain060_motion_blur_k5": {
+      "parameters": {
+        "operation": "global_gain_then_directional_motion_blur",
+        "gain": 0.6,
+        "kernel_size": 5,
+        "angle_degrees": 0,
+        "border": "reflect101"
+      },
+      "inventory": {
+        "image_count": 1115,
+        "label_count": 1115,
+        "instance_count_by_class_id": {
+          "0": 280,
+          "1": 279,
+          "2": 266,
+          "3": 554
+        },
+        "validation_manifest_sha256": "d0a5ee8734379ad12a5897ac689a32a8889111705acbd4625d90a8b0917e134b",
+        "validation_stem_manifest_sha256": "06b5b929bef696f5e2d3a02ab6661e9bcb77e4a09ab615e30a1892e587fec196",
+        "label_tree_sha256": "c961b7e5d516b77e8b110cbc97ec8a477edd11f8424869a42eaeaa3dddcfc2ef",
+        "derived_image_tree_sha256": "e42357d8ece74ff9014e59257ec472e298afc75b5a4c10462c03ae1d7951725d",
+        "isolated_labels_directory": "results/augmentation_pair_formal/val_derivatives/dark_gain060_motion_blur_k5/labels",
+        "derived_image_format": "lossless_png"
+      },
+      "models": {
+        "matched_baseline": {
+          "weights": "runs/yolov8n_matched_baseline_416_seed42/weights/best.pt",
+          "weights_sha256": "e202185b93a8c47a8dc24576ca1ef1c8052c51e3dc0bd4af56f644e4cf13e1c4",
+          "data": "results/augmentation_pair_formal/val_derivatives/dark_gain060_motion_blur_k5/data.yaml",
+          "requested_validation_overrides": {
+            "imgsz": 416,
+            "rect": false,
+            "split": "val",
+            "device": "5",
+            "cache": false,
+            "batch": 16,
+            "workers": 0,
+            "half": false,
+            "max_images": null
+          },
+          "actual_validator_configuration": {
+            "imgsz": 416,
+            "rect": false,
+            "split": "val",
+            "device": "5",
+            "cache": false,
+            "batch": 16,
+            "workers": 0,
+            "half": false,
+            "validator_device": "cuda:0",
+            "dataset_rect": false,
+            "dataset_imgsz": 416,
+            "dataset_length": 1115
+          },
+          "overall": {
+            "metrics/precision(B)": 0.9576604744686239,
+            "metrics/recall(B)": 0.9393485628528504,
+            "metrics/mAP50(B)": 0.9725937859716394,
+            "metrics/mAP50-95(B)": 0.7961656484090822,
+            "fitness": 0.813808462165338
+          },
+          "per_class": [
+            {
+              "classId": 0,
+              "className": "like",
+              "precision": 0.9608097224809239,
+              "recall": 0.9631522612984066,
+              "AP50": 0.9835790458451021,
+              "AP50-95": 0.8157041831292838
+            },
+            {
+              "classId": 1,
+              "className": "dislike",
+              "precision": 0.9811565980667818,
+              "recall": 0.974910394265233,
+              "AP50": 0.9931932541544863,
+              "AP50-95": 0.8294206955611104
+            },
+            {
+              "classId": 2,
+              "className": "one",
+              "precision": 0.9613124797652693,
+              "recall": 0.943609022556391,
+              "AP50": 0.9747349274730628,
+              "AP50-95": 0.8207401668302028
+            },
+            {
+              "classId": 3,
+              "className": "other",
+              "precision": 0.9273630975615209,
+              "recall": 0.875722573291371,
+              "AP50": 0.9388679164139063,
+              "AP50-95": 0.7187975481157316
+            }
+          ],
+          "artifacts": "results/augmentation_pair_formal/artifacts/matched_baseline/dark_gain060_motion_blur_k5"
+        },
+        "brightness_motion": {
+          "weights": "runs/yolov8n_brightness_motion_416_seed42/weights/best.pt",
+          "weights_sha256": "aae023c6a9566f2fe158e19e12d53ea19c6ff2dbcaa6ca8fa68e423e579f5c02",
+          "data": "results/augmentation_pair_formal/val_derivatives/dark_gain060_motion_blur_k5/data.yaml",
+          "requested_validation_overrides": {
+            "imgsz": 416,
+            "rect": false,
+            "split": "val",
+            "device": "5",
+            "cache": false,
+            "batch": 16,
+            "workers": 0,
+            "half": false,
+            "max_images": null
+          },
+          "actual_validator_configuration": {
+            "imgsz": 416,
+            "rect": false,
+            "split": "val",
+            "device": "5",
+            "cache": false,
+            "batch": 16,
+            "workers": 0,
+            "half": false,
+            "validator_device": "cuda:0",
+            "dataset_rect": false,
+            "dataset_imgsz": 416,
+            "dataset_length": 1115
+          },
+          "overall": {
+            "metrics/precision(B)": 0.9667819400821018,
+            "metrics/recall(B)": 0.9509929736350842,
+            "metrics/mAP50(B)": 0.9826885322453683,
+            "metrics/mAP50-95(B)": 0.8184083468358931,
+            "fitness": 0.8348363653768407
+          },
+          "per_class": [
+            {
+              "classId": 0,
+              "className": "like",
+              "precision": 0.985188557487892,
+              "recall": 0.9502203137402351,
+              "AP50": 0.9916405971048017,
+              "AP50-95": 0.8325867645157319
+            },
+            {
+              "classId": 1,
+              "className": "dislike",
+              "precision": 0.9855127492363797,
+              "recall": 0.9752873697309121,
+              "AP50": 0.9934903409598355,
+              "AP50-95": 0.837633426950924
+            },
+            {
+              "classId": 2,
+              "className": "one",
+              "precision": 0.9545987198913127,
+              "recall": 0.9849624060150376,
+              "AP50": 0.9881430278836192,
+              "AP50-95": 0.8468456962456148
+            },
+            {
+              "classId": 3,
+              "className": "other",
+              "precision": 0.941827733712823,
+              "recall": 0.8935018050541517,
+              "AP50": 0.9574801630332169,
+              "AP50-95": 0.7565674996313023
+            }
+          ],
+          "artifacts": "results/augmentation_pair_formal/artifacts/brightness_motion/dark_gain060_motion_blur_k5"
+        }
+      }
+    },
+    "motion_blur_k5": {
+      "parameters": {
+        "operation": "directional_motion_blur",
+        "kernel_size": 5,
+        "angle_degrees": 0,
+        "border": "reflect101"
+      },
+      "inventory": {
+        "image_count": 1115,
+        "label_count": 1115,
+        "instance_count_by_class_id": {
+          "0": 280,
+          "1": 279,
+          "2": 266,
+          "3": 554
+        },
+        "validation_manifest_sha256": "d0a5ee8734379ad12a5897ac689a32a8889111705acbd4625d90a8b0917e134b",
+        "validation_stem_manifest_sha256": "06b5b929bef696f5e2d3a02ab6661e9bcb77e4a09ab615e30a1892e587fec196",
+        "label_tree_sha256": "c961b7e5d516b77e8b110cbc97ec8a477edd11f8424869a42eaeaa3dddcfc2ef",
+        "derived_image_tree_sha256": "5c2e0af79a4b094401e74ea90e599cacfcbd038159114ccb144eb3e42efdf8f4",
+        "isolated_labels_directory": "results/augmentation_pair_formal/val_derivatives/motion_blur_k5/labels",
+        "derived_image_format": "lossless_png"
+      },
+      "models": {
+        "matched_baseline": {
+          "weights": "runs/yolov8n_matched_baseline_416_seed42/weights/best.pt",
+          "weights_sha256": "e202185b93a8c47a8dc24576ca1ef1c8052c51e3dc0bd4af56f644e4cf13e1c4",
+          "data": "results/augmentation_pair_formal/val_derivatives/motion_blur_k5/data.yaml",
+          "requested_validation_overrides": {
+            "imgsz": 416,
+            "rect": false,
+            "split": "val",
+            "device": "5",
+            "cache": false,
+            "batch": 16,
+            "workers": 0,
+            "half": false,
+            "max_images": null
+          },
+          "actual_validator_configuration": {
+            "imgsz": 416,
+            "rect": false,
+            "split": "val",
+            "device": "5",
+            "cache": false,
+            "batch": 16,
+            "workers": 0,
+            "half": false,
+            "validator_device": "cuda:0",
+            "dataset_rect": false,
+            "dataset_imgsz": 416,
+            "dataset_length": 1115
+          },
+          "overall": {
+            "metrics/precision(B)": 0.9623032966833692,
+            "metrics/recall(B)": 0.9380711652832813,
+            "metrics/mAP50(B)": 0.9765734272641013,
+            "metrics/mAP50-95(B)": 0.8037838047170311,
+            "fitness": 0.8210627669717382
+          },
+          "per_class": [
+            {
+              "classId": 0,
+              "className": "like",
+              "precision": 0.9605120021046005,
+              "recall": 0.9571428571428572,
+              "AP50": 0.9868908261628501,
+              "AP50-95": 0.819017735265952
+            },
+            {
+              "classId": 1,
+              "className": "dislike",
+              "precision": 0.9750065496943147,
+              "recall": 0.9787584894770489,
+              "AP50": 0.9940126994962483,
+              "AP50-95": 0.8363236340136757
+            },
+            {
+              "classId": 2,
+              "className": "one",
+              "precision": 0.9693119537378242,
+              "recall": 0.9499573217334359,
+              "AP50": 0.9817248641655509,
+              "AP50-95": 0.8274214957416375
+            },
+            {
+              "classId": 3,
+              "className": "other",
+              "precision": 0.9443826811967377,
+              "recall": 0.8664259927797834,
+              "AP50": 0.943665319231756,
+              "AP50-95": 0.7323723538468592
+            }
+          ],
+          "artifacts": "results/augmentation_pair_formal/artifacts/matched_baseline/motion_blur_k5"
+        },
+        "brightness_motion": {
+          "weights": "runs/yolov8n_brightness_motion_416_seed42/weights/best.pt",
+          "weights_sha256": "aae023c6a9566f2fe158e19e12d53ea19c6ff2dbcaa6ca8fa68e423e579f5c02",
+          "data": "results/augmentation_pair_formal/val_derivatives/motion_blur_k5/data.yaml",
+          "requested_validation_overrides": {
+            "imgsz": 416,
+            "rect": false,
+            "split": "val",
+            "device": "5",
+            "cache": false,
+            "batch": 16,
+            "workers": 0,
+            "half": false,
+            "max_images": null
+          },
+          "actual_validator_configuration": {
+            "imgsz": 416,
+            "rect": false,
+            "split": "val",
+            "device": "5",
+            "cache": false,
+            "batch": 16,
+            "workers": 0,
+            "half": false,
+            "validator_device": "cuda:0",
+            "dataset_rect": false,
+            "dataset_imgsz": 416,
+            "dataset_length": 1115
+          },
+          "overall": {
+            "metrics/precision(B)": 0.9768090066726574,
+            "metrics/recall(B)": 0.9467341106203961,
+            "metrics/mAP50(B)": 0.9851343976761675,
+            "metrics/mAP50-95(B)": 0.8221645054214447,
+            "fitness": 0.838461494646917
+          },
+          "per_class": [
+            {
+              "classId": 0,
+              "className": "like",
+              "precision": 0.9851311704314817,
+              "recall": 0.9464972396772514,
+              "AP50": 0.9928002589715526,
+              "AP50-95": 0.8361860724680819
+            },
+            {
+              "classId": 1,
+              "className": "dislike",
+              "precision": 0.9926181846321239,
+              "recall": 0.9639293360797602,
+              "AP50": 0.9939651769736553,
+              "AP50-95": 0.8409379543275511
+            },
+            {
+              "classId": 2,
+              "className": "one",
+              "precision": 0.969042713882001,
+              "recall": 0.981203007518797,
+              "AP50": 0.9899926405161639,
+              "AP50-95": 0.8462117695173379
+            },
+            {
+              "classId": 3,
+              "className": "other",
+              "precision": 0.9604439577450224,
+              "recall": 0.8953068592057761,
+              "AP50": 0.9637795142432986,
+              "AP50-95": 0.7653222253728078
+            }
+          ],
+          "artifacts": "results/augmentation_pair_formal/artifacts/brightness_motion/motion_blur_k5"
+        }
+      }
+    }
+  }
+}

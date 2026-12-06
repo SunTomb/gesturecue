@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "backend": "后端：WebGPU",
+  "changes": [
+    "01 / 04",
+    "02 / 04",
+    "03 / 04",
+    "02 / 04"
+  ],
+  "pointerSeen": true,
+  "releasedTracks": 1,
+  "beforeStop": "摄像头与本地推理已运行"
+}

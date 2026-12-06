@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="浏览器本地实时手势演示控制系统" />
+    <title>GestureCue · 手势演示控制台</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#main-content" aria-label="跳到演示内容"
+        ><span class="brand-mark">手</span><span>手势演示控制台</span></a
+      >
+      <div class="run-state" aria-live="polite">
+        <span class="signal-dot" id="signal-dot"></span
+        ><span id="status-text">等待启用摄像头</span>
+      </div>
+      <div class="backend" id="backend-status">后端：未初始化</div>
+    </header>
+    <main id="main-content" class="layout">
+      <aside class="control-panel" aria-label="相机与识别状态">
+        <div class="panel-heading">
+          <h1>摄像头检测</h1>
+          <div class="mode-switch" role="group" aria-label="控制模式">
+            <button
+              id="mode-present"
+              class="mode-button is-active"
+              type="button"
+              aria-pressed="true"
+            >
+              演示
+            </button>
+            <button
+              id="mode-mouse"
+              class="mode-button"
+              type="button"
+              aria-pressed="false"
+            >
+              鼠标
+            </button>
+          </div>
+        </div>
+        <ul id="present-help" class="gesture-help" aria-label="演示手势控制说明">
+          <li><b>竖拇指</b><span>下一页</span></li>
+          <li><b>倒拇指</b><span>上一页</span></li>
+          <li><b>竖食指</b><span>指针</span></li>
+        </ul>
+        <ul id="mouse-help" class="gesture-help mouse-gesture-help" aria-label="鼠标手势控制说明" hidden>
+          <li><b>竖食指</b><span>定位</span></li>
+          <li><b>竖拇指</b><span>左键单击</span></li>
+          <li><b>倒拇指</b><span>保持并将手上／下移动滚动</span></li>
+        </ul>
+        <div id="pointer-zone-control" class="pointer-zone-control" hidden>
+          <label for="pointer-zone">指针活动区</label>
+          <select id="pointer-zone" aria-label="选择鼠标指针活动区">
+            <option value="center" selected>中央（默认）</option>
+            <option value="left">预览左侧</option>
+            <option value="right">预览右侧</option>
+          </select>
+        </div>
+        <div class="camera-stage">
+          <video
+            id="camera-video"
+            playsinline
+            muted
+            aria-label="镜像摄像头预览"
+          ></video>
+          <canvas id="overlay" aria-label="手势检测叠加层"></canvas>
+          <div class="camera-empty" id="camera-empty">
+            <p>启用后将在此预览摄像头画面</p>
+          </div>
+        </div>
+        <div class="camera-actions">
+          <button id="start-camera" class="button primary" type="button">
+            启用摄像头
+          </button>
+          <button id="stop-camera" class="button quiet" type="button" disabled>
+            停止
+          </button>
+          <button id="retry-camera" class="button quiet" type="button" hidden>
+            重新尝试
+          </button>
+          <button id="desktop-toggle" class="button quiet desktop-toggle" type="button" hidden>
+            启用系统鼠标
+          </button>
+        </div>
+        <section class="recording-panel" aria-labelledby="recording-title">
+          <h2 id="recording-title">真人演示录制</h2>
+          <p id="recording-status" class="recording-status" aria-live="polite">
+            先启用摄像头；录制仅在你点击开始并确认 Chrome 共享后进行。
+          </p>
+          <div class="recording-actions">
+            <button id="choose-recording-folder" class="button quiet" type="button">
+              选择项目保存目录
+            </button>
+            <button id="start-recording" class="button primary" type="button" disabled>
+              开始录制（共享当前标签页）
+            </button>
+            <button id="stop-recording" class="button quiet" type="button" disabled>
+              停止并保存
+            </button>
+          </div>
+          <p class="recording-note">时长限制：10–120 秒；只录当前标签页，不录音。</p>
+        </section>
+        <dl class="telemetry">
+          <div>
+            <dt>检测</dt>
+            <dd id="detection-text">—</dd>
+          </div>
+          <div>
+            <dt>控制状态</dt>
+            <dd id="control-state">中性</dd>
+          </div>
+          <div>
+            <dt>最近指令</dt>
+            <dd id="recent-command">—</dd>
+          </div>
+          <div>
+            <dt>实测推理</dt>
+            <dd id="fps-text">—</dd>
+          </div>
+        </dl>
+      </aside>
+      <section class="deck-shell" aria-label="手势控制投影片">
+        <div class="deck-toolbar">
+          <span class="eyebrow">深度学习实践 / 实时演示</span
+          ><span id="slide-index" aria-live="polite">01 / 04</span>
+        </div>
+        <div class="slide-viewport" id="slide-viewport" tabindex="0">
+          <article class="slide is-active" data-slide="0">
+            <div>
+              <p class="eyebrow">研究问题</p>
+              <h2>少一次误翻，<br /><em>要多等多久？</em></h2>
+              <p class="lead">
+                普通笔记本摄像头上的目标检测，如何被可靠地翻译成一次、且仅一次的演示指令。
+              </p>
+            </div>
+            <div class="rule-list">
+              <span>检测</span><span>跟踪</span><span>稳定</span
+              ><span>释放</span>
+            </div>
+          </article>
+          <article class="slide" data-slide="1">
+            <div>
+              <p class="eyebrow">推理链路</p>
+              <h2>检测到页面控制。</h2>
+              <div class="pipeline">
+                <span>摄像头</span><i>→</i><span>416 × 416</span><i>→</i
+                ><span>ONNX</span><i>→</i><span>NMS</span><i>→</i
+                ><span>状态机</span>
+              </div>
+              <p class="lead">
+                YOLOv8n 在一帧内定位双手，区分竖拇指、倒拇指、食指和其他手形。控制器根据连续帧判断何时翻页。
+              </p>
+            </div>
+          </article>
+          <article class="slide" data-slide="2">
+            <div>
+              <p class="eyebrow">训练曲线</p>
+              <h2>验证集结果</h2>
+              <p class="lead" id="curve-note">
+                此处展示 YOLOv8n 各轮训练在独立验证集上的检测精度。
+              </p>
+            </div>
+            <div class="empty-chart" id="training-chart" aria-label="训练曲线">
+              <span>等待训练记录</span>
+            </div>
+          </article>
+          <article class="slide" data-slide="3">
+            <div>
+              <p class="eyebrow">控制边界</p>
+              <h2>冲突时不翻页。</h2>
+              <p class="lead">
+                双手给出相反指令时，控制器暂停翻页。一次翻页后进入锁定状态，等手放下再接受下一次指令。
+              </p>
+            </div>
+            <div class="failure-tags">
+              <span>冲突抑制</span><span>同手跟踪</span><span>松手解锁</span>
+            </div>
+          </article>
+        </div>
+        <nav id="deck-nav" class="deck-nav" aria-label="投影片翻页">
+          <button
+            id="previous-page"
+            class="nav-button"
+            type="button"
+            aria-label="上一页"
+          >
+            ←</button
+          ><span id="page-feedback" aria-live="polite">等待手势或手动操作</span
+          ><button
+            id="next-page"
+            class="nav-button"
+            type="button"
+            aria-label="下一页"
+          >
+            →
+          </button>
+        </nav>
+        <section id="mouse-workspace" class="mouse-workspace" aria-labelledby="mouse-workspace-title" hidden>
+          <header class="mouse-workspace-header">
+            <div>
+              <p class="eyebrow">鼠标练习区</p>
+              <h2 id="mouse-workspace-title">实验手记</h2>
+            </div>
+            <p id="mouse-feedback" class="mouse-feedback" aria-live="polite">
+              用食指移动到主题，再用竖拇指单击。
+            </p>
+          </header>
+          <div class="mouse-topic-bar" role="group" aria-label="阅读主题">
+            <button
+              class="mouse-topic is-active"
+              type="button"
+              data-mouse-topic="results"
+              aria-controls="mouse-topic-results"
+              aria-pressed="true"
+            >
+              实验结果
+            </button>
+            <button
+              class="mouse-topic"
+              type="button"
+              data-mouse-topic="workflow"
+              aria-controls="mouse-topic-workflow"
+              aria-pressed="false"
+            >
+              操作流程
+            </button>
+            <button
+              class="mouse-topic"
+              type="button"
+              data-mouse-topic="limits"
+              aria-controls="mouse-topic-limits"
+              aria-pressed="false"
+            >
+              现场边界
+            </button>
+          </div>
+          <div id="mouse-reader" class="mouse-reader" tabindex="0" aria-label="可滚动的实验阅读区">
+            <article id="mouse-topic-results" class="mouse-reading-panel is-active" data-topic-panel="results">
+              <p class="reader-kicker">独立验证集 · 1,115 张图像</p>
+              <h3>四类手势的检测结果</h3>
+              <p>按验证集 mAP50–95 选出的最佳权重来自第 59 轮。重新加载该权重后，Precision 为 <strong>0.9804</strong>，Recall 为 <strong>0.9669</strong>，mAP50 为 <strong>0.9861</strong>，mAP50–95 为 <strong>0.8336</strong>。</p>
+              <dl class="result-metrics" aria-label="各类别 AP50–95">
+                <div><dt>竖拇指</dt><dd>0.8404</dd></div>
+                <div><dt>倒拇指</dt><dd>0.8563</dd></div>
+                <div><dt>竖食指</dt><dd>0.8603</dd></div>
+                <div><dt>其他手势</dt><dd>0.7772</dd></div>
+              </dl>
+              <h4>浏览器和 PyTorch 是否指向同一只手？</h4>
+              <p>在固定的 30 张验证图中，WebGPU 和单线程 WASM 分别匹配了 PyTorch 的全部 40 个检测框。匹配要求类别相同且框的 IoU 至少为 0.5，两次对照的中位 IoU 均为 <strong>0.9985</strong>。</p>
+              <h4>从检测框到操作</h4>
+              <p>在这台电脑的第一次真人试用中，页码依次为 <strong>1 → 2 → 3 → 2</strong>，网页显示约 <strong>10 FPS</strong>。操作者能移动光标，但手与面部重叠、或约半只手离开画面时出现丢失。鼠标模式提供肩侧活动区，方便保持手部完整入镜。</p>
+            </article>
+            <article id="mouse-topic-workflow" class="mouse-reading-panel" data-topic-panel="workflow" hidden>
+              <h3>完成一次手势阅读</h3>
+              <ol class="reader-steps">
+                <li>竖食指移向目标。看到按钮高亮后，在原位置把手形变为竖拇指。</li>
+                <li>保持约半秒，主题会打开。保持竖拇指只产生一次单击。</li>
+                <li>换成倒拇指，停半秒记住手的起始高度。把整只手下移，读到下一段。</li>
+                <li>回到起始高度暂停。继续上移可往回读，放下手即可结束滚动。</li>
+              </ol>
+              <h4>为何换手形时仍能点中按钮？</h4>
+              <p>从食指换成拇指时，手框的大小和中心通常会变化。控制器在确认拇指时保留最后一次瞄准的位置。识别到稳定竖拇指满 400 毫秒后，只向该位置发送一次单击，再次点击需要重新定位。</p>
+              <h4>怎样精读一段文字？</h4>
+              <p>倒拇指的位置决定方向和速度。起始高度附近留有一段停止区，方便停在一行文字上。偏离起始高度达到摄像头画面高度的约 5.5% 后开始滚动，达到约 14% 后滚动加快。</p>
+              <h4>把同一动作带到桌面</h4>
+              <p>从项目目录运行 Windows 专用启动器，开启摄像头，再点「启用系统鼠标」。保持专用窗口可见，旁边放一个普通文档窗口。用食指瞄准、拇指单击文档，再用倒拇指滚动。物理 Esc 键可暂停系统控制。</p>
+            </article>
+            <article id="mouse-topic-limits" class="mouse-reading-panel" data-topic-panel="limits" hidden>
+              <h3>手移到脸前或画面边缘时</h3>
+              <p>真人试用时，这两种位置都出现过丢失。观察小窗的手势框。如果框消失，把整只手移回镜头内，在肩旁重新竖食指。</p>
+              <h4>在肩旁到达屏幕四角</h4>
+              <p>从「指针活动区」选择手所在的预览左侧或右侧。白色虚线框映射到整块屏幕。手框中心到达虚线边缘时，指针就能到达屏幕边缘。</p>
+              <h4>遇到动作中断时</h4>
+              <dl class="reader-cases">
+                <dt>能移动，点不下去</dt><dd>先在目标上稍停，再原地换成竖拇指。如果换手形时移动太远，控制器会取消单击。</dd>
+                <dt>出现两个指令手势</dt><dd>鼠标模式暂停输出。收起另一只手，用控制手的食指重新瞄准。</dd>
+                <dt>倒拇指已经识别，文字停住</dt><dd>看阅读区滚动条的位置。手停在起始高度附近会暂停，到达文首或文末后需要反向移手。</dd>
+              </dl>
+            </article>
+          </div>
+          <p class="reader-hint">倒拇指停稳后，上移手向上读，下移手向下读。</p>
+        </section>
+      </section>
+    </main>
+    <footer class="project-source"><a href="https://github.com/SunTomb/gesturecue" target="_blank" rel="noopener noreferrer">GestureCue · 项目源码</a></footer>
+    <div id="gesture-cursor" class="gesture-cursor" aria-hidden="true"></div>
+    <canvas id="frame-canvas" hidden></canvas>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

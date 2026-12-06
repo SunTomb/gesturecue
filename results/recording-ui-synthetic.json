@@ -1,0 +1,10 @@
+{
+  "fixture": "synthetic-browser-no-capture",
+  "controlsPresent": true,
+  "folderInitiallyEnabled": true,
+  "startInitiallyDisabled": true,
+  "stopInitiallyDisabled": true,
+  "displayCalls": 0,
+  "status": "先启用摄像头；录制仅在你点击开始并确认 Chrome 共享后进行。",
+  "passed": true
+}

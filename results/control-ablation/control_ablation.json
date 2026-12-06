@@ -1,0 +1,3517 @@
+{
+  "purpose": "Controlled fixed-image replay; not a participant, webcam, or sealed-test result.",
+  "reproducibility": {
+    "fps": 12,
+    "step_ms": 83.33333333333333,
+    "confidence": 0.55,
+    "model": "web/model/gesture.onnx",
+    "control_js_sha256": "e444a0ccf5c3d5ba66ca15e8936a0dd7198db0039f3c8bc7c4cfcd1095c2f3cb",
+    "browser_backend": "WebGPU",
+    "initialized_backend": "WebGPU",
+    "sources": {
+      "blank": null,
+      "like": "ba00541c-1f53-4246-aa30-e919aafc4f33.jpg",
+      "dislike": "18de393a-0c08-4fbc-8969-7d5aa3371da9.jpg",
+      "one": "43e1be01-b475-4049-98a6-63dcace91a5c.jpg"
+    },
+    "source_note": "Each distinct source was inferred by deployed browser ONNX Runtime, then its detections were replayed at each fixture timestamp."
+  },
+  "metric_definitions": {
+    "exact_once_success": "An annotated intent window has exactly one matching command and no opposite command.",
+    "repeat": "Additional matching command in that intent window after the first.",
+    "wrong_direction": "Opposite command in an intent window.",
+    "missed": "No matching command in an intent window.",
+    "false_event": "Command outside all intent windows; false/minute divides by all non-intent fixture time.",
+    "latency": "First matching command timestamp minus annotated intent onset; P50/P95 are over non-missed intents."
+  },
+  "annotation_note": "The 333 ms blank gap and 250 ms non-intent like exposure are deliberately controlled fixture perturbations. They are not human motion, genuine camera dropout, nor a claim of participant false-trigger rate.",
+  "intents": [
+    {
+      "id": "next-1",
+      "expected_command": "next",
+      "onset_ms": 2000,
+      "end_ms": 5000.000333333333
+    },
+    {
+      "id": "previous-1",
+      "expected_command": "previous",
+      "onset_ms": 6500,
+      "end_ms": 9166.666333333334
+    },
+    {
+      "id": "next-2-long-hold",
+      "expected_command": "next",
+      "onset_ms": 10666.667,
+      "end_ms": 14666.666333333334
+    },
+    {
+      "id": "next-3-short-hold",
+      "expected_command": "next",
+      "onset_ms": 17916.667,
+      "end_ms": 18666.66633333333
+    }
+  ],
+  "source_detections": {
+    "blank": [],
+    "like": [
+      {
+        "classId": 0,
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      }
+    ],
+    "dislike": [
+      {
+        "classId": 1,
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      }
+    ],
+    "one": [
+      {
+        "classId": 2,
+        "label": "one",
+        "score": 0.8753751516342163,
+        "box": {
+          "x": 293.86653900146484,
+          "y": 135.96949944129358,
+          "width": 22.51540550818811,
+          "height": 39.19902508075421
+        }
+      }
+    ]
+  },
+  "c_ablation": [
+    {
+      "name": "C1_each_frame",
+      "config": {
+        "controller": "fixture comparator: emits every command-labelled frame"
+      },
+      "events": [
+        {
+          "at": 2000,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 2083.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 2166.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 2250,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 2333.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 2416.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 2500,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 2583.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 2666.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 2750,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 2833.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 2916.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 3333.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 3416.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 3500,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 3583.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 3666.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 3750,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 3833.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 3916.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 4000,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 4083.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 4166.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 4250,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 4333.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 4416.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 4500,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 4583.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 4666.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 4750,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 4833.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 4916.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 6500,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 6583.333,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 6666.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 6750,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 6833.333,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 6916.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 7000,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 7083.333,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 7166.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 7250,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 7333.333,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 7416.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 7500,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 7583.333,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 7666.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 7750,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 7833.333,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 7916.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 8000,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 8083.333,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 8166.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 8250,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 8333.333,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 8416.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 8500,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 8583.333,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 8666.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 8750,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 8833.333,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 8916.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 9000,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 9083.333,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 10666.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 10750,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 10833.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 10916.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 11000,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 11083.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 11166.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 11250,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 11333.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 11416.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 11500,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 11583.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 11666.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 11750,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 11833.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 11916.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 12000,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 12083.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 12166.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 12250,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 12333.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 12416.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 12500,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 12583.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 12666.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 12750,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 12833.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 12916.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 13000,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 13083.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 13166.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 13250,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 13333.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 13416.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 13500,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 13583.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 13666.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 13750,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 13833.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 13916.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 14000,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 14083.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 14166.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 14250,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 14333.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 14416.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 14500,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 14583.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 16166.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 16250,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 16333.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 17916.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18000,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18083.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18166.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18250,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18333.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18416.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18500,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18583.333,
+          "command": "next",
+          "gesture": "like"
+        }
+      ],
+      "metric": {
+        "intents": 4,
+        "exact_once_successes": 0,
+        "exact_once_rate": 0,
+        "repeats": 117,
+        "wrong_direction": 0,
+        "missed": 0,
+        "false_events": 3,
+        "non_intent_minutes": 0.170833,
+        "false_per_minute": 17.561,
+        "latency_ms_p50": 0,
+        "latency_ms_p95": 0,
+        "latency_n": 4
+      },
+      "per_intent": [
+        {
+          "id": "next-1",
+          "expected_command": "next",
+          "onset_ms": 2000,
+          "end_ms": 5000.000333333333,
+          "close_ms": 5300.000333333333,
+          "events": [
+            {
+              "at": 2000,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 2083.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 2166.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 2250,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 2333.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 2416.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 2500,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 2583.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 2666.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 2750,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 2833.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 2916.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 3333.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 3416.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 3500,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 3583.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 3666.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 3750,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 3833.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 3916.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 4000,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 4083.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 4166.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 4250,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 4333.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 4416.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 4500,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 4583.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 4666.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 4750,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 4833.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 4916.667,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 2000,
+          "successful": false,
+          "repeat_count": 31,
+          "wrong_count": 0,
+          "latency_ms": 0
+        },
+        {
+          "id": "previous-1",
+          "expected_command": "previous",
+          "onset_ms": 6500,
+          "end_ms": 9166.666333333334,
+          "close_ms": 9466.666333333334,
+          "events": [
+            {
+              "at": 6500,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 6583.333,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 6666.667,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 6750,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 6833.333,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 6916.667,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 7000,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 7083.333,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 7166.667,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 7250,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 7333.333,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 7416.667,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 7500,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 7583.333,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 7666.667,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 7750,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 7833.333,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 7916.667,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 8000,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 8083.333,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 8166.667,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 8250,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 8333.333,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 8416.667,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 8500,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 8583.333,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 8666.667,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 8750,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 8833.333,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 8916.667,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 9000,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 9083.333,
+              "command": "previous",
+              "gesture": "dislike"
+            }
+          ],
+          "first_correct_at_ms": 6500,
+          "successful": false,
+          "repeat_count": 31,
+          "wrong_count": 0,
+          "latency_ms": 0
+        },
+        {
+          "id": "next-2-long-hold",
+          "expected_command": "next",
+          "onset_ms": 10666.667,
+          "end_ms": 14666.666333333334,
+          "close_ms": 14966.666333333334,
+          "events": [
+            {
+              "at": 10666.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 10750,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 10833.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 10916.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 11000,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 11083.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 11166.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 11250,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 11333.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 11416.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 11500,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 11583.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 11666.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 11750,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 11833.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 11916.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 12000,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 12083.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 12166.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 12250,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 12333.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 12416.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 12500,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 12583.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 12666.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 12750,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 12833.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 12916.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 13000,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 13083.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 13166.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 13250,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 13333.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 13416.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 13500,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 13583.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 13666.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 13750,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 13833.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 13916.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 14000,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 14083.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 14166.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 14250,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 14333.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 14416.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 14500,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 14583.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 10666.667,
+          "successful": false,
+          "repeat_count": 47,
+          "wrong_count": 0,
+          "latency_ms": 0
+        },
+        {
+          "id": "next-3-short-hold",
+          "expected_command": "next",
+          "onset_ms": 17916.667,
+          "end_ms": 18666.66633333333,
+          "close_ms": 18966.66633333333,
+          "events": [
+            {
+              "at": 17916.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 18000,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 18083.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 18166.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 18250,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 18333.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 18416.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 18500,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 18583.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 17916.667,
+          "successful": false,
+          "repeat_count": 8,
+          "wrong_count": 0,
+          "latency_ms": 0
+        }
+      ],
+      "false_events": [
+        {
+          "at": 16166.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 16250,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 16333.333,
+          "command": "next",
+          "gesture": "like"
+        }
+      ]
+    },
+    {
+      "name": "C2_stable_400_interval_400",
+      "config": {
+        "controller": "fixture comparator: 400 ms stable then 400 ms repeat interval",
+        "stableMs": 400,
+        "intervalMs": 400
+      },
+      "events": [
+        {
+          "at": 2416.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 2833.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 3750,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 4166.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 4583.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 6916.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 7333.333,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 7750,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 8166.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 8583.333,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 9000,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 11083.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 11500,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 11916.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 12333.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 12750,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 13166.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 13583.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 14000,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 14416.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18333.333,
+          "command": "next",
+          "gesture": "like"
+        }
+      ],
+      "metric": {
+        "intents": 4,
+        "exact_once_successes": 1,
+        "exact_once_rate": 0.25,
+        "repeats": 17,
+        "wrong_direction": 0,
+        "missed": 0,
+        "false_events": 0,
+        "non_intent_minutes": 0.170833,
+        "false_per_minute": 0,
+        "latency_ms_p50": 416.666,
+        "latency_ms_p95": 416.667,
+        "latency_n": 4
+      },
+      "per_intent": [
+        {
+          "id": "next-1",
+          "expected_command": "next",
+          "onset_ms": 2000,
+          "end_ms": 5000.000333333333,
+          "close_ms": 5300.000333333333,
+          "events": [
+            {
+              "at": 2416.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 2833.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 3750,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 4166.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 4583.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 2416.667,
+          "successful": false,
+          "repeat_count": 4,
+          "wrong_count": 0,
+          "latency_ms": 416.667
+        },
+        {
+          "id": "previous-1",
+          "expected_command": "previous",
+          "onset_ms": 6500,
+          "end_ms": 9166.666333333334,
+          "close_ms": 9466.666333333334,
+          "events": [
+            {
+              "at": 6916.667,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 7333.333,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 7750,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 8166.667,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 8583.333,
+              "command": "previous",
+              "gesture": "dislike"
+            },
+            {
+              "at": 9000,
+              "command": "previous",
+              "gesture": "dislike"
+            }
+          ],
+          "first_correct_at_ms": 6916.667,
+          "successful": false,
+          "repeat_count": 5,
+          "wrong_count": 0,
+          "latency_ms": 416.667
+        },
+        {
+          "id": "next-2-long-hold",
+          "expected_command": "next",
+          "onset_ms": 10666.667,
+          "end_ms": 14666.666333333334,
+          "close_ms": 14966.666333333334,
+          "events": [
+            {
+              "at": 11083.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 11500,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 11916.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 12333.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 12750,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 13166.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 13583.333,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 14000,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 14416.667,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 11083.333,
+          "successful": false,
+          "repeat_count": 8,
+          "wrong_count": 0,
+          "latency_ms": 416.666
+        },
+        {
+          "id": "next-3-short-hold",
+          "expected_command": "next",
+          "onset_ms": 17916.667,
+          "end_ms": 18666.66633333333,
+          "close_ms": 18966.66633333333,
+          "events": [
+            {
+              "at": 18333.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 18333.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.666
+        }
+      ],
+      "false_events": []
+    },
+    {
+      "name": "C3_release_latch_no_grace",
+      "config": {
+        "controller": "web/control.js stepControl",
+        "stableMs": 400,
+        "releaseMs": 250,
+        "missingGraceMs": 0
+      },
+      "events": [
+        {
+          "at": 2416.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 3750,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 6916.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 11083.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18333.333,
+          "command": "next",
+          "gesture": "like"
+        }
+      ],
+      "metric": {
+        "intents": 4,
+        "exact_once_successes": 3,
+        "exact_once_rate": 0.75,
+        "repeats": 1,
+        "wrong_direction": 0,
+        "missed": 0,
+        "false_events": 0,
+        "non_intent_minutes": 0.170833,
+        "false_per_minute": 0,
+        "latency_ms_p50": 416.666,
+        "latency_ms_p95": 416.667,
+        "latency_n": 4
+      },
+      "per_intent": [
+        {
+          "id": "next-1",
+          "expected_command": "next",
+          "onset_ms": 2000,
+          "end_ms": 5000.000333333333,
+          "close_ms": 5300.000333333333,
+          "events": [
+            {
+              "at": 2416.667,
+              "command": "next",
+              "gesture": "like"
+            },
+            {
+              "at": 3750,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 2416.667,
+          "successful": false,
+          "repeat_count": 1,
+          "wrong_count": 0,
+          "latency_ms": 416.667
+        },
+        {
+          "id": "previous-1",
+          "expected_command": "previous",
+          "onset_ms": 6500,
+          "end_ms": 9166.666333333334,
+          "close_ms": 9466.666333333334,
+          "events": [
+            {
+              "at": 6916.667,
+              "command": "previous",
+              "gesture": "dislike"
+            }
+          ],
+          "first_correct_at_ms": 6916.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.667
+        },
+        {
+          "id": "next-2-long-hold",
+          "expected_command": "next",
+          "onset_ms": 10666.667,
+          "end_ms": 14666.666333333334,
+          "close_ms": 14966.666333333334,
+          "events": [
+            {
+              "at": 11083.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 11083.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.666
+        },
+        {
+          "id": "next-3-short-hold",
+          "expected_command": "next",
+          "onset_ms": 17916.667,
+          "end_ms": 18666.66633333333,
+          "close_ms": 18966.66633333333,
+          "events": [
+            {
+              "at": 18333.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 18333.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.666
+        }
+      ],
+      "false_events": []
+    },
+    {
+      "name": "C4_release_latch_deployed",
+      "config": {
+        "controller": "web/control.js stepControl; deployed defaults",
+        "stableMs": 400,
+        "releaseMs": 250,
+        "missingGraceMs": 180
+      },
+      "events": [
+        {
+          "at": 2416.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 6916.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 11083.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18333.333,
+          "command": "next",
+          "gesture": "like"
+        }
+      ],
+      "metric": {
+        "intents": 4,
+        "exact_once_successes": 4,
+        "exact_once_rate": 1,
+        "repeats": 0,
+        "wrong_direction": 0,
+        "missed": 0,
+        "false_events": 0,
+        "non_intent_minutes": 0.170833,
+        "false_per_minute": 0,
+        "latency_ms_p50": 416.666,
+        "latency_ms_p95": 416.667,
+        "latency_n": 4
+      },
+      "per_intent": [
+        {
+          "id": "next-1",
+          "expected_command": "next",
+          "onset_ms": 2000,
+          "end_ms": 5000.000333333333,
+          "close_ms": 5300.000333333333,
+          "events": [
+            {
+              "at": 2416.667,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 2416.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.667
+        },
+        {
+          "id": "previous-1",
+          "expected_command": "previous",
+          "onset_ms": 6500,
+          "end_ms": 9166.666333333334,
+          "close_ms": 9466.666333333334,
+          "events": [
+            {
+              "at": 6916.667,
+              "command": "previous",
+              "gesture": "dislike"
+            }
+          ],
+          "first_correct_at_ms": 6916.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.667
+        },
+        {
+          "id": "next-2-long-hold",
+          "expected_command": "next",
+          "onset_ms": 10666.667,
+          "end_ms": 14666.666333333334,
+          "close_ms": 14966.666333333334,
+          "events": [
+            {
+              "at": 11083.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 11083.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.666
+        },
+        {
+          "id": "next-3-short-hold",
+          "expected_command": "next",
+          "onset_ms": 17916.667,
+          "end_ms": 18666.66633333333,
+          "close_ms": 18966.66633333333,
+          "events": [
+            {
+              "at": 18333.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 18333.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.666
+        }
+      ],
+      "false_events": []
+    }
+  ],
+  "d_latency_tradeoff": [
+    {
+      "name": "D_stable_100_release_200",
+      "config": {
+        "stableMs": 100,
+        "releaseMs": 200,
+        "missingGraceMs": 180,
+        "controller": "web/control.js stepControl"
+      },
+      "events": [
+        {
+          "at": 2166.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 6666.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 10833.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 16333.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18083.333,
+          "command": "next",
+          "gesture": "like"
+        }
+      ],
+      "metric": {
+        "intents": 4,
+        "exact_once_successes": 4,
+        "exact_once_rate": 1,
+        "repeats": 0,
+        "wrong_direction": 0,
+        "missed": 0,
+        "false_events": 1,
+        "non_intent_minutes": 0.170833,
+        "false_per_minute": 5.854,
+        "latency_ms_p50": 166.666,
+        "latency_ms_p95": 166.667,
+        "latency_n": 4
+      },
+      "per_intent": [
+        {
+          "id": "next-1",
+          "expected_command": "next",
+          "onset_ms": 2000,
+          "end_ms": 5000.000333333333,
+          "close_ms": 5300.000333333333,
+          "events": [
+            {
+              "at": 2166.667,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 2166.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 166.667
+        },
+        {
+          "id": "previous-1",
+          "expected_command": "previous",
+          "onset_ms": 6500,
+          "end_ms": 9166.666333333334,
+          "close_ms": 9466.666333333334,
+          "events": [
+            {
+              "at": 6666.667,
+              "command": "previous",
+              "gesture": "dislike"
+            }
+          ],
+          "first_correct_at_ms": 6666.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 166.667
+        },
+        {
+          "id": "next-2-long-hold",
+          "expected_command": "next",
+          "onset_ms": 10666.667,
+          "end_ms": 14666.666333333334,
+          "close_ms": 14966.666333333334,
+          "events": [
+            {
+              "at": 10833.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 10833.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 166.666
+        },
+        {
+          "id": "next-3-short-hold",
+          "expected_command": "next",
+          "onset_ms": 17916.667,
+          "end_ms": 18666.66633333333,
+          "close_ms": 18966.66633333333,
+          "events": [
+            {
+              "at": 18083.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 18083.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 166.666
+        }
+      ],
+      "false_events": [
+        {
+          "at": 16333.333,
+          "command": "next",
+          "gesture": "like"
+        }
+      ]
+    },
+    {
+      "name": "D_stable_100_release_250",
+      "config": {
+        "stableMs": 100,
+        "releaseMs": 250,
+        "missingGraceMs": 180,
+        "controller": "web/control.js stepControl"
+      },
+      "events": [
+        {
+          "at": 2166.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 6666.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 10833.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 16333.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18083.333,
+          "command": "next",
+          "gesture": "like"
+        }
+      ],
+      "metric": {
+        "intents": 4,
+        "exact_once_successes": 4,
+        "exact_once_rate": 1,
+        "repeats": 0,
+        "wrong_direction": 0,
+        "missed": 0,
+        "false_events": 1,
+        "non_intent_minutes": 0.170833,
+        "false_per_minute": 5.854,
+        "latency_ms_p50": 166.666,
+        "latency_ms_p95": 166.667,
+        "latency_n": 4
+      },
+      "per_intent": [
+        {
+          "id": "next-1",
+          "expected_command": "next",
+          "onset_ms": 2000,
+          "end_ms": 5000.000333333333,
+          "close_ms": 5300.000333333333,
+          "events": [
+            {
+              "at": 2166.667,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 2166.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 166.667
+        },
+        {
+          "id": "previous-1",
+          "expected_command": "previous",
+          "onset_ms": 6500,
+          "end_ms": 9166.666333333334,
+          "close_ms": 9466.666333333334,
+          "events": [
+            {
+              "at": 6666.667,
+              "command": "previous",
+              "gesture": "dislike"
+            }
+          ],
+          "first_correct_at_ms": 6666.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 166.667
+        },
+        {
+          "id": "next-2-long-hold",
+          "expected_command": "next",
+          "onset_ms": 10666.667,
+          "end_ms": 14666.666333333334,
+          "close_ms": 14966.666333333334,
+          "events": [
+            {
+              "at": 10833.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 10833.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 166.666
+        },
+        {
+          "id": "next-3-short-hold",
+          "expected_command": "next",
+          "onset_ms": 17916.667,
+          "end_ms": 18666.66633333333,
+          "close_ms": 18966.66633333333,
+          "events": [
+            {
+              "at": 18083.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 18083.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 166.666
+        }
+      ],
+      "false_events": [
+        {
+          "at": 16333.333,
+          "command": "next",
+          "gesture": "like"
+        }
+      ]
+    },
+    {
+      "name": "D_stable_100_release_300",
+      "config": {
+        "stableMs": 100,
+        "releaseMs": 300,
+        "missingGraceMs": 180,
+        "controller": "web/control.js stepControl"
+      },
+      "events": [
+        {
+          "at": 2166.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 6666.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 10833.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 16333.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18083.333,
+          "command": "next",
+          "gesture": "like"
+        }
+      ],
+      "metric": {
+        "intents": 4,
+        "exact_once_successes": 4,
+        "exact_once_rate": 1,
+        "repeats": 0,
+        "wrong_direction": 0,
+        "missed": 0,
+        "false_events": 1,
+        "non_intent_minutes": 0.170833,
+        "false_per_minute": 5.854,
+        "latency_ms_p50": 166.666,
+        "latency_ms_p95": 166.667,
+        "latency_n": 4
+      },
+      "per_intent": [
+        {
+          "id": "next-1",
+          "expected_command": "next",
+          "onset_ms": 2000,
+          "end_ms": 5000.000333333333,
+          "close_ms": 5300.000333333333,
+          "events": [
+            {
+              "at": 2166.667,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 2166.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 166.667
+        },
+        {
+          "id": "previous-1",
+          "expected_command": "previous",
+          "onset_ms": 6500,
+          "end_ms": 9166.666333333334,
+          "close_ms": 9466.666333333334,
+          "events": [
+            {
+              "at": 6666.667,
+              "command": "previous",
+              "gesture": "dislike"
+            }
+          ],
+          "first_correct_at_ms": 6666.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 166.667
+        },
+        {
+          "id": "next-2-long-hold",
+          "expected_command": "next",
+          "onset_ms": 10666.667,
+          "end_ms": 14666.666333333334,
+          "close_ms": 14966.666333333334,
+          "events": [
+            {
+              "at": 10833.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 10833.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 166.666
+        },
+        {
+          "id": "next-3-short-hold",
+          "expected_command": "next",
+          "onset_ms": 17916.667,
+          "end_ms": 18666.66633333333,
+          "close_ms": 18966.66633333333,
+          "events": [
+            {
+              "at": 18083.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 18083.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 166.666
+        }
+      ],
+      "false_events": [
+        {
+          "at": 16333.333,
+          "command": "next",
+          "gesture": "like"
+        }
+      ]
+    },
+    {
+      "name": "D_stable_200_release_200",
+      "config": {
+        "stableMs": 200,
+        "releaseMs": 200,
+        "missingGraceMs": 180,
+        "controller": "web/control.js stepControl"
+      },
+      "events": [
+        {
+          "at": 2250,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 6750,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 10916.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18166.667,
+          "command": "next",
+          "gesture": "like"
+        }
+      ],
+      "metric": {
+        "intents": 4,
+        "exact_once_successes": 4,
+        "exact_once_rate": 1,
+        "repeats": 0,
+        "wrong_direction": 0,
+        "missed": 0,
+        "false_events": 0,
+        "non_intent_minutes": 0.170833,
+        "false_per_minute": 0,
+        "latency_ms_p50": 250,
+        "latency_ms_p95": 250,
+        "latency_n": 4
+      },
+      "per_intent": [
+        {
+          "id": "next-1",
+          "expected_command": "next",
+          "onset_ms": 2000,
+          "end_ms": 5000.000333333333,
+          "close_ms": 5300.000333333333,
+          "events": [
+            {
+              "at": 2250,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 2250,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 250
+        },
+        {
+          "id": "previous-1",
+          "expected_command": "previous",
+          "onset_ms": 6500,
+          "end_ms": 9166.666333333334,
+          "close_ms": 9466.666333333334,
+          "events": [
+            {
+              "at": 6750,
+              "command": "previous",
+              "gesture": "dislike"
+            }
+          ],
+          "first_correct_at_ms": 6750,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 250
+        },
+        {
+          "id": "next-2-long-hold",
+          "expected_command": "next",
+          "onset_ms": 10666.667,
+          "end_ms": 14666.666333333334,
+          "close_ms": 14966.666333333334,
+          "events": [
+            {
+              "at": 10916.667,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 10916.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 250
+        },
+        {
+          "id": "next-3-short-hold",
+          "expected_command": "next",
+          "onset_ms": 17916.667,
+          "end_ms": 18666.66633333333,
+          "close_ms": 18966.66633333333,
+          "events": [
+            {
+              "at": 18166.667,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 18166.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 250
+        }
+      ],
+      "false_events": []
+    },
+    {
+      "name": "D_stable_200_release_250",
+      "config": {
+        "stableMs": 200,
+        "releaseMs": 250,
+        "missingGraceMs": 180,
+        "controller": "web/control.js stepControl"
+      },
+      "events": [
+        {
+          "at": 2250,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 6750,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 10916.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18166.667,
+          "command": "next",
+          "gesture": "like"
+        }
+      ],
+      "metric": {
+        "intents": 4,
+        "exact_once_successes": 4,
+        "exact_once_rate": 1,
+        "repeats": 0,
+        "wrong_direction": 0,
+        "missed": 0,
+        "false_events": 0,
+        "non_intent_minutes": 0.170833,
+        "false_per_minute": 0,
+        "latency_ms_p50": 250,
+        "latency_ms_p95": 250,
+        "latency_n": 4
+      },
+      "per_intent": [
+        {
+          "id": "next-1",
+          "expected_command": "next",
+          "onset_ms": 2000,
+          "end_ms": 5000.000333333333,
+          "close_ms": 5300.000333333333,
+          "events": [
+            {
+              "at": 2250,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 2250,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 250
+        },
+        {
+          "id": "previous-1",
+          "expected_command": "previous",
+          "onset_ms": 6500,
+          "end_ms": 9166.666333333334,
+          "close_ms": 9466.666333333334,
+          "events": [
+            {
+              "at": 6750,
+              "command": "previous",
+              "gesture": "dislike"
+            }
+          ],
+          "first_correct_at_ms": 6750,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 250
+        },
+        {
+          "id": "next-2-long-hold",
+          "expected_command": "next",
+          "onset_ms": 10666.667,
+          "end_ms": 14666.666333333334,
+          "close_ms": 14966.666333333334,
+          "events": [
+            {
+              "at": 10916.667,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 10916.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 250
+        },
+        {
+          "id": "next-3-short-hold",
+          "expected_command": "next",
+          "onset_ms": 17916.667,
+          "end_ms": 18666.66633333333,
+          "close_ms": 18966.66633333333,
+          "events": [
+            {
+              "at": 18166.667,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 18166.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 250
+        }
+      ],
+      "false_events": []
+    },
+    {
+      "name": "D_stable_200_release_300",
+      "config": {
+        "stableMs": 200,
+        "releaseMs": 300,
+        "missingGraceMs": 180,
+        "controller": "web/control.js stepControl"
+      },
+      "events": [
+        {
+          "at": 2250,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 6750,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 10916.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18166.667,
+          "command": "next",
+          "gesture": "like"
+        }
+      ],
+      "metric": {
+        "intents": 4,
+        "exact_once_successes": 4,
+        "exact_once_rate": 1,
+        "repeats": 0,
+        "wrong_direction": 0,
+        "missed": 0,
+        "false_events": 0,
+        "non_intent_minutes": 0.170833,
+        "false_per_minute": 0,
+        "latency_ms_p50": 250,
+        "latency_ms_p95": 250,
+        "latency_n": 4
+      },
+      "per_intent": [
+        {
+          "id": "next-1",
+          "expected_command": "next",
+          "onset_ms": 2000,
+          "end_ms": 5000.000333333333,
+          "close_ms": 5300.000333333333,
+          "events": [
+            {
+              "at": 2250,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 2250,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 250
+        },
+        {
+          "id": "previous-1",
+          "expected_command": "previous",
+          "onset_ms": 6500,
+          "end_ms": 9166.666333333334,
+          "close_ms": 9466.666333333334,
+          "events": [
+            {
+              "at": 6750,
+              "command": "previous",
+              "gesture": "dislike"
+            }
+          ],
+          "first_correct_at_ms": 6750,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 250
+        },
+        {
+          "id": "next-2-long-hold",
+          "expected_command": "next",
+          "onset_ms": 10666.667,
+          "end_ms": 14666.666333333334,
+          "close_ms": 14966.666333333334,
+          "events": [
+            {
+              "at": 10916.667,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 10916.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 250
+        },
+        {
+          "id": "next-3-short-hold",
+          "expected_command": "next",
+          "onset_ms": 17916.667,
+          "end_ms": 18666.66633333333,
+          "close_ms": 18966.66633333333,
+          "events": [
+            {
+              "at": 18166.667,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 18166.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 250
+        }
+      ],
+      "false_events": []
+    },
+    {
+      "name": "D_stable_300_release_200",
+      "config": {
+        "stableMs": 300,
+        "releaseMs": 200,
+        "missingGraceMs": 180,
+        "controller": "web/control.js stepControl"
+      },
+      "events": [
+        {
+          "at": 2333.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 6833.333,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 11000,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18250,
+          "command": "next",
+          "gesture": "like"
+        }
+      ],
+      "metric": {
+        "intents": 4,
+        "exact_once_successes": 4,
+        "exact_once_rate": 1,
+        "repeats": 0,
+        "wrong_direction": 0,
+        "missed": 0,
+        "false_events": 0,
+        "non_intent_minutes": 0.170833,
+        "false_per_minute": 0,
+        "latency_ms_p50": 333.333,
+        "latency_ms_p95": 333.333,
+        "latency_n": 4
+      },
+      "per_intent": [
+        {
+          "id": "next-1",
+          "expected_command": "next",
+          "onset_ms": 2000,
+          "end_ms": 5000.000333333333,
+          "close_ms": 5300.000333333333,
+          "events": [
+            {
+              "at": 2333.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 2333.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 333.333
+        },
+        {
+          "id": "previous-1",
+          "expected_command": "previous",
+          "onset_ms": 6500,
+          "end_ms": 9166.666333333334,
+          "close_ms": 9466.666333333334,
+          "events": [
+            {
+              "at": 6833.333,
+              "command": "previous",
+              "gesture": "dislike"
+            }
+          ],
+          "first_correct_at_ms": 6833.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 333.333
+        },
+        {
+          "id": "next-2-long-hold",
+          "expected_command": "next",
+          "onset_ms": 10666.667,
+          "end_ms": 14666.666333333334,
+          "close_ms": 14966.666333333334,
+          "events": [
+            {
+              "at": 11000,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 11000,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 333.333
+        },
+        {
+          "id": "next-3-short-hold",
+          "expected_command": "next",
+          "onset_ms": 17916.667,
+          "end_ms": 18666.66633333333,
+          "close_ms": 18966.66633333333,
+          "events": [
+            {
+              "at": 18250,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 18250,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 333.333
+        }
+      ],
+      "false_events": []
+    },
+    {
+      "name": "D_stable_300_release_250",
+      "config": {
+        "stableMs": 300,
+        "releaseMs": 250,
+        "missingGraceMs": 180,
+        "controller": "web/control.js stepControl"
+      },
+      "events": [
+        {
+          "at": 2333.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 6833.333,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 11000,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18250,
+          "command": "next",
+          "gesture": "like"
+        }
+      ],
+      "metric": {
+        "intents": 4,
+        "exact_once_successes": 4,
+        "exact_once_rate": 1,
+        "repeats": 0,
+        "wrong_direction": 0,
+        "missed": 0,
+        "false_events": 0,
+        "non_intent_minutes": 0.170833,
+        "false_per_minute": 0,
+        "latency_ms_p50": 333.333,
+        "latency_ms_p95": 333.333,
+        "latency_n": 4
+      },
+      "per_intent": [
+        {
+          "id": "next-1",
+          "expected_command": "next",
+          "onset_ms": 2000,
+          "end_ms": 5000.000333333333,
+          "close_ms": 5300.000333333333,
+          "events": [
+            {
+              "at": 2333.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 2333.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 333.333
+        },
+        {
+          "id": "previous-1",
+          "expected_command": "previous",
+          "onset_ms": 6500,
+          "end_ms": 9166.666333333334,
+          "close_ms": 9466.666333333334,
+          "events": [
+            {
+              "at": 6833.333,
+              "command": "previous",
+              "gesture": "dislike"
+            }
+          ],
+          "first_correct_at_ms": 6833.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 333.333
+        },
+        {
+          "id": "next-2-long-hold",
+          "expected_command": "next",
+          "onset_ms": 10666.667,
+          "end_ms": 14666.666333333334,
+          "close_ms": 14966.666333333334,
+          "events": [
+            {
+              "at": 11000,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 11000,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 333.333
+        },
+        {
+          "id": "next-3-short-hold",
+          "expected_command": "next",
+          "onset_ms": 17916.667,
+          "end_ms": 18666.66633333333,
+          "close_ms": 18966.66633333333,
+          "events": [
+            {
+              "at": 18250,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 18250,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 333.333
+        }
+      ],
+      "false_events": []
+    },
+    {
+      "name": "D_stable_300_release_300",
+      "config": {
+        "stableMs": 300,
+        "releaseMs": 300,
+        "missingGraceMs": 180,
+        "controller": "web/control.js stepControl"
+      },
+      "events": [
+        {
+          "at": 2333.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 6833.333,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 11000,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18250,
+          "command": "next",
+          "gesture": "like"
+        }
+      ],
+      "metric": {
+        "intents": 4,
+        "exact_once_successes": 4,
+        "exact_once_rate": 1,
+        "repeats": 0,
+        "wrong_direction": 0,
+        "missed": 0,
+        "false_events": 0,
+        "non_intent_minutes": 0.170833,
+        "false_per_minute": 0,
+        "latency_ms_p50": 333.333,
+        "latency_ms_p95": 333.333,
+        "latency_n": 4
+      },
+      "per_intent": [
+        {
+          "id": "next-1",
+          "expected_command": "next",
+          "onset_ms": 2000,
+          "end_ms": 5000.000333333333,
+          "close_ms": 5300.000333333333,
+          "events": [
+            {
+              "at": 2333.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 2333.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 333.333
+        },
+        {
+          "id": "previous-1",
+          "expected_command": "previous",
+          "onset_ms": 6500,
+          "end_ms": 9166.666333333334,
+          "close_ms": 9466.666333333334,
+          "events": [
+            {
+              "at": 6833.333,
+              "command": "previous",
+              "gesture": "dislike"
+            }
+          ],
+          "first_correct_at_ms": 6833.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 333.333
+        },
+        {
+          "id": "next-2-long-hold",
+          "expected_command": "next",
+          "onset_ms": 10666.667,
+          "end_ms": 14666.666333333334,
+          "close_ms": 14966.666333333334,
+          "events": [
+            {
+              "at": 11000,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 11000,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 333.333
+        },
+        {
+          "id": "next-3-short-hold",
+          "expected_command": "next",
+          "onset_ms": 17916.667,
+          "end_ms": 18666.66633333333,
+          "close_ms": 18966.66633333333,
+          "events": [
+            {
+              "at": 18250,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 18250,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 333.333
+        }
+      ],
+      "false_events": []
+    },
+    {
+      "name": "D_stable_400_release_200",
+      "config": {
+        "stableMs": 400,
+        "releaseMs": 200,
+        "missingGraceMs": 180,
+        "controller": "web/control.js stepControl"
+      },
+      "events": [
+        {
+          "at": 2416.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 6916.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 11083.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18333.333,
+          "command": "next",
+          "gesture": "like"
+        }
+      ],
+      "metric": {
+        "intents": 4,
+        "exact_once_successes": 4,
+        "exact_once_rate": 1,
+        "repeats": 0,
+        "wrong_direction": 0,
+        "missed": 0,
+        "false_events": 0,
+        "non_intent_minutes": 0.170833,
+        "false_per_minute": 0,
+        "latency_ms_p50": 416.666,
+        "latency_ms_p95": 416.667,
+        "latency_n": 4
+      },
+      "per_intent": [
+        {
+          "id": "next-1",
+          "expected_command": "next",
+          "onset_ms": 2000,
+          "end_ms": 5000.000333333333,
+          "close_ms": 5300.000333333333,
+          "events": [
+            {
+              "at": 2416.667,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 2416.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.667
+        },
+        {
+          "id": "previous-1",
+          "expected_command": "previous",
+          "onset_ms": 6500,
+          "end_ms": 9166.666333333334,
+          "close_ms": 9466.666333333334,
+          "events": [
+            {
+              "at": 6916.667,
+              "command": "previous",
+              "gesture": "dislike"
+            }
+          ],
+          "first_correct_at_ms": 6916.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.667
+        },
+        {
+          "id": "next-2-long-hold",
+          "expected_command": "next",
+          "onset_ms": 10666.667,
+          "end_ms": 14666.666333333334,
+          "close_ms": 14966.666333333334,
+          "events": [
+            {
+              "at": 11083.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 11083.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.666
+        },
+        {
+          "id": "next-3-short-hold",
+          "expected_command": "next",
+          "onset_ms": 17916.667,
+          "end_ms": 18666.66633333333,
+          "close_ms": 18966.66633333333,
+          "events": [
+            {
+              "at": 18333.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 18333.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.666
+        }
+      ],
+      "false_events": []
+    },
+    {
+      "name": "D_stable_400_release_250",
+      "config": {
+        "stableMs": 400,
+        "releaseMs": 250,
+        "missingGraceMs": 180,
+        "controller": "web/control.js stepControl"
+      },
+      "events": [
+        {
+          "at": 2416.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 6916.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 11083.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18333.333,
+          "command": "next",
+          "gesture": "like"
+        }
+      ],
+      "metric": {
+        "intents": 4,
+        "exact_once_successes": 4,
+        "exact_once_rate": 1,
+        "repeats": 0,
+        "wrong_direction": 0,
+        "missed": 0,
+        "false_events": 0,
+        "non_intent_minutes": 0.170833,
+        "false_per_minute": 0,
+        "latency_ms_p50": 416.666,
+        "latency_ms_p95": 416.667,
+        "latency_n": 4
+      },
+      "per_intent": [
+        {
+          "id": "next-1",
+          "expected_command": "next",
+          "onset_ms": 2000,
+          "end_ms": 5000.000333333333,
+          "close_ms": 5300.000333333333,
+          "events": [
+            {
+              "at": 2416.667,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 2416.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.667
+        },
+        {
+          "id": "previous-1",
+          "expected_command": "previous",
+          "onset_ms": 6500,
+          "end_ms": 9166.666333333334,
+          "close_ms": 9466.666333333334,
+          "events": [
+            {
+              "at": 6916.667,
+              "command": "previous",
+              "gesture": "dislike"
+            }
+          ],
+          "first_correct_at_ms": 6916.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.667
+        },
+        {
+          "id": "next-2-long-hold",
+          "expected_command": "next",
+          "onset_ms": 10666.667,
+          "end_ms": 14666.666333333334,
+          "close_ms": 14966.666333333334,
+          "events": [
+            {
+              "at": 11083.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 11083.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.666
+        },
+        {
+          "id": "next-3-short-hold",
+          "expected_command": "next",
+          "onset_ms": 17916.667,
+          "end_ms": 18666.66633333333,
+          "close_ms": 18966.66633333333,
+          "events": [
+            {
+              "at": 18333.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 18333.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.666
+        }
+      ],
+      "false_events": []
+    },
+    {
+      "name": "D_stable_400_release_300",
+      "config": {
+        "stableMs": 400,
+        "releaseMs": 300,
+        "missingGraceMs": 180,
+        "controller": "web/control.js stepControl"
+      },
+      "events": [
+        {
+          "at": 2416.667,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 6916.667,
+          "command": "previous",
+          "gesture": "dislike"
+        },
+        {
+          "at": 11083.333,
+          "command": "next",
+          "gesture": "like"
+        },
+        {
+          "at": 18333.333,
+          "command": "next",
+          "gesture": "like"
+        }
+      ],
+      "metric": {
+        "intents": 4,
+        "exact_once_successes": 4,
+        "exact_once_rate": 1,
+        "repeats": 0,
+        "wrong_direction": 0,
+        "missed": 0,
+        "false_events": 0,
+        "non_intent_minutes": 0.170833,
+        "false_per_minute": 0,
+        "latency_ms_p50": 416.666,
+        "latency_ms_p95": 416.667,
+        "latency_n": 4
+      },
+      "per_intent": [
+        {
+          "id": "next-1",
+          "expected_command": "next",
+          "onset_ms": 2000,
+          "end_ms": 5000.000333333333,
+          "close_ms": 5300.000333333333,
+          "events": [
+            {
+              "at": 2416.667,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 2416.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.667
+        },
+        {
+          "id": "previous-1",
+          "expected_command": "previous",
+          "onset_ms": 6500,
+          "end_ms": 9166.666333333334,
+          "close_ms": 9466.666333333334,
+          "events": [
+            {
+              "at": 6916.667,
+              "command": "previous",
+              "gesture": "dislike"
+            }
+          ],
+          "first_correct_at_ms": 6916.667,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.667
+        },
+        {
+          "id": "next-2-long-hold",
+          "expected_command": "next",
+          "onset_ms": 10666.667,
+          "end_ms": 14666.666333333334,
+          "close_ms": 14966.666333333334,
+          "events": [
+            {
+              "at": 11083.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 11083.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.666
+        },
+        {
+          "id": "next-3-short-hold",
+          "expected_command": "next",
+          "onset_ms": 17916.667,
+          "end_ms": 18666.66633333333,
+          "close_ms": 18966.66633333333,
+          "events": [
+            {
+              "at": 18333.333,
+              "command": "next",
+              "gesture": "like"
+            }
+          ],
+          "first_correct_at_ms": 18333.333,
+          "successful": true,
+          "repeat_count": 0,
+          "wrong_count": 0,
+          "latency_ms": 416.666
+        }
+      ],
+      "false_events": []
+    }
+  ],
+  "deployed_selection": {
+    "name": "C4_release_latch_deployed",
+    "config": {
+      "controller": "web/control.js stepControl; deployed defaults",
+      "stableMs": 400,
+      "releaseMs": 250,
+      "missingGraceMs": 180
+    },
+    "metrics": {
+      "intents": 4,
+      "exact_once_successes": 4,
+      "exact_once_rate": 1,
+      "repeats": 0,
+      "wrong_direction": 0,
+      "missed": 0,
+      "false_events": 0,
+      "non_intent_minutes": 0.170833,
+      "false_per_minute": 0,
+      "latency_ms_p50": 416.666,
+      "latency_ms_p95": 416.667,
+      "latency_n": 4
+    }
+  }
+}

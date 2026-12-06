@@ -1,0 +1,6211 @@
+{
+  "purpose": "Controlled fixed-image replay; not a participant, webcam, or sealed-test result.",
+  "sources": {
+    "blank": null,
+    "like": "ba00541c-1f53-4246-aa30-e919aafc4f33.jpg",
+    "dislike": "18de393a-0c08-4fbc-8969-7d5aa3371da9.jpg",
+    "one": "43e1be01-b475-4049-98a6-63dcace91a5c.jpg"
+  },
+  "frames": [
+    {
+      "index": 0,
+      "at_ms": 0,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 1,
+      "at_ms": 83.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 2,
+      "at_ms": 166.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 3,
+      "at_ms": 250,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 4,
+      "at_ms": 333.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 5,
+      "at_ms": 416.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 6,
+      "at_ms": 500,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 7,
+      "at_ms": 583.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 8,
+      "at_ms": 666.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 9,
+      "at_ms": 750,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 10,
+      "at_ms": 833.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 11,
+      "at_ms": 916.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 12,
+      "at_ms": 1000,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 13,
+      "at_ms": 1083.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 14,
+      "at_ms": 1166.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 15,
+      "at_ms": 1250,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 16,
+      "at_ms": 1333.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 17,
+      "at_ms": 1416.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 18,
+      "at_ms": 1500,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 19,
+      "at_ms": 1583.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 20,
+      "at_ms": 1666.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 21,
+      "at_ms": 1750,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 22,
+      "at_ms": 1833.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 23,
+      "at_ms": 1916.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "initial neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 24,
+      "at_ms": 2000,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 25,
+      "at_ms": 2083.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 26,
+      "at_ms": 2166.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 27,
+      "at_ms": 2250,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 28,
+      "at_ms": 2333.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 29,
+      "at_ms": 2416.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 30,
+      "at_ms": 2500,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 31,
+      "at_ms": 2583.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 32,
+      "at_ms": 2666.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 33,
+      "at_ms": 2750,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 34,
+      "at_ms": 2833.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 35,
+      "at_ms": 2916.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 36,
+      "at_ms": 3000,
+      "source": "blank",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": "controlled 333 ms dropout during held like",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 37,
+      "at_ms": 3083.333,
+      "source": "blank",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": "controlled 333 ms dropout during held like",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 38,
+      "at_ms": 3166.667,
+      "source": "blank",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": "controlled 333 ms dropout during held like",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 39,
+      "at_ms": 3250,
+      "source": "blank",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": "controlled 333 ms dropout during held like",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 40,
+      "at_ms": 3333.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 41,
+      "at_ms": 3416.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 42,
+      "at_ms": 3500,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 43,
+      "at_ms": 3583.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 44,
+      "at_ms": 3666.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 45,
+      "at_ms": 3750,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 46,
+      "at_ms": 3833.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 47,
+      "at_ms": 3916.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 48,
+      "at_ms": 4000,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 49,
+      "at_ms": 4083.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 50,
+      "at_ms": 4166.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 51,
+      "at_ms": 4250,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 52,
+      "at_ms": 4333.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 53,
+      "at_ms": 4416.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 54,
+      "at_ms": 4500,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 55,
+      "at_ms": 4583.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 56,
+      "at_ms": 4666.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 57,
+      "at_ms": 4750,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 58,
+      "at_ms": 4833.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 59,
+      "at_ms": 4916.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-1",
+      "expected_command": "next",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 60,
+      "at_ms": 5000,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 61,
+      "at_ms": 5083.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 62,
+      "at_ms": 5166.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 63,
+      "at_ms": 5250,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 64,
+      "at_ms": 5333.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 65,
+      "at_ms": 5416.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 66,
+      "at_ms": 5500,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 67,
+      "at_ms": 5583.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 68,
+      "at_ms": 5666.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 69,
+      "at_ms": 5750,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 70,
+      "at_ms": 5833.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 71,
+      "at_ms": 5916.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 72,
+      "at_ms": 6000,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 73,
+      "at_ms": 6083.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 74,
+      "at_ms": 6166.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 75,
+      "at_ms": 6250,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 76,
+      "at_ms": 6333.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 77,
+      "at_ms": 6416.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 78,
+      "at_ms": 6500,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 79,
+      "at_ms": 6583.333,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 80,
+      "at_ms": 6666.667,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 81,
+      "at_ms": 6750,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 82,
+      "at_ms": 6833.333,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 83,
+      "at_ms": 6916.667,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 84,
+      "at_ms": 7000,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 85,
+      "at_ms": 7083.333,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 86,
+      "at_ms": 7166.667,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 87,
+      "at_ms": 7250,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 88,
+      "at_ms": 7333.333,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 89,
+      "at_ms": 7416.667,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 90,
+      "at_ms": 7500,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 91,
+      "at_ms": 7583.333,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 92,
+      "at_ms": 7666.667,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 93,
+      "at_ms": 7750,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 94,
+      "at_ms": 7833.333,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 95,
+      "at_ms": 7916.667,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 96,
+      "at_ms": 8000,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 97,
+      "at_ms": 8083.333,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 98,
+      "at_ms": 8166.667,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 99,
+      "at_ms": 8250,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 100,
+      "at_ms": 8333.333,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 101,
+      "at_ms": 8416.667,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 102,
+      "at_ms": 8500,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 103,
+      "at_ms": 8583.333,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 104,
+      "at_ms": 8666.667,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 105,
+      "at_ms": 8750,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 106,
+      "at_ms": 8833.333,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 107,
+      "at_ms": 8916.667,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 108,
+      "at_ms": 9000,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 109,
+      "at_ms": 9083.333,
+      "source": "dislike",
+      "annotation": "intent",
+      "intent_id": "previous-1",
+      "expected_command": "previous",
+      "segment_note": null,
+      "detections": [
+        {
+          "classId": 1,
+          "label": "dislike",
+          "score": 0.9042268991470337,
+          "box": {
+            "x": 178.47572620098407,
+            "y": 221.986691401555,
+            "width": 62.80994708721454,
+            "height": 85.1055732140174
+          }
+        }
+      ],
+      "selected": {
+        "label": "dislike",
+        "score": 0.9042268991470337,
+        "box": {
+          "x": 178.47572620098407,
+          "y": 221.986691401555,
+          "width": 62.80994708721454,
+          "height": 85.1055732140174
+        }
+      },
+      "observation": {
+        "gesture": "dislike",
+        "conflict": false
+      }
+    },
+    {
+      "index": 110,
+      "at_ms": 9166.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 111,
+      "at_ms": 9250,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 112,
+      "at_ms": 9333.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 113,
+      "at_ms": 9416.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 114,
+      "at_ms": 9500,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 115,
+      "at_ms": 9583.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 116,
+      "at_ms": 9666.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 117,
+      "at_ms": 9750,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 118,
+      "at_ms": 9833.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 119,
+      "at_ms": 9916.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 120,
+      "at_ms": 10000,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 121,
+      "at_ms": 10083.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 122,
+      "at_ms": 10166.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 123,
+      "at_ms": 10250,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 124,
+      "at_ms": 10333.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 125,
+      "at_ms": 10416.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 126,
+      "at_ms": 10500,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 127,
+      "at_ms": 10583.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 128,
+      "at_ms": 10666.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 129,
+      "at_ms": 10750,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 130,
+      "at_ms": 10833.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 131,
+      "at_ms": 10916.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 132,
+      "at_ms": 11000,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 133,
+      "at_ms": 11083.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 134,
+      "at_ms": 11166.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 135,
+      "at_ms": 11250,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 136,
+      "at_ms": 11333.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 137,
+      "at_ms": 11416.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 138,
+      "at_ms": 11500,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 139,
+      "at_ms": 11583.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 140,
+      "at_ms": 11666.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 141,
+      "at_ms": 11750,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 142,
+      "at_ms": 11833.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 143,
+      "at_ms": 11916.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 144,
+      "at_ms": 12000,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 145,
+      "at_ms": 12083.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 146,
+      "at_ms": 12166.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 147,
+      "at_ms": 12250,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 148,
+      "at_ms": 12333.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 149,
+      "at_ms": 12416.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 150,
+      "at_ms": 12500,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 151,
+      "at_ms": 12583.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 152,
+      "at_ms": 12666.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 153,
+      "at_ms": 12750,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 154,
+      "at_ms": 12833.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 155,
+      "at_ms": 12916.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 156,
+      "at_ms": 13000,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 157,
+      "at_ms": 13083.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 158,
+      "at_ms": 13166.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 159,
+      "at_ms": 13250,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 160,
+      "at_ms": 13333.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 161,
+      "at_ms": 13416.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 162,
+      "at_ms": 13500,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 163,
+      "at_ms": 13583.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 164,
+      "at_ms": 13666.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 165,
+      "at_ms": 13750,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 166,
+      "at_ms": 13833.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 167,
+      "at_ms": 13916.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 168,
+      "at_ms": 14000,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 169,
+      "at_ms": 14083.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 170,
+      "at_ms": 14166.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 171,
+      "at_ms": 14250,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 172,
+      "at_ms": 14333.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 173,
+      "at_ms": 14416.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 174,
+      "at_ms": 14500,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 175,
+      "at_ms": 14583.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-2-long-hold",
+      "expected_command": "next",
+      "segment_note": "4 s hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 176,
+      "at_ms": 14666.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 177,
+      "at_ms": 14750,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 178,
+      "at_ms": 14833.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 179,
+      "at_ms": 14916.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 180,
+      "at_ms": 15000,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 181,
+      "at_ms": 15083.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 182,
+      "at_ms": 15166.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 183,
+      "at_ms": 15250,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 184,
+      "at_ms": 15333.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 185,
+      "at_ms": 15416.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 186,
+      "at_ms": 15500,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 187,
+      "at_ms": 15583.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 188,
+      "at_ms": 15666.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 189,
+      "at_ms": 15750,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 190,
+      "at_ms": 15833.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 191,
+      "at_ms": 15916.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 192,
+      "at_ms": 16000,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 193,
+      "at_ms": 16083.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "release",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 194,
+      "at_ms": 16166.667,
+      "source": "like",
+      "annotation": "non_intent",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "deliberate 250 ms non-intent exposure",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 195,
+      "at_ms": 16250,
+      "source": "like",
+      "annotation": "non_intent",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "deliberate 250 ms non-intent exposure",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 196,
+      "at_ms": 16333.333,
+      "source": "like",
+      "annotation": "non_intent",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "deliberate 250 ms non-intent exposure",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 197,
+      "at_ms": 16416.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 198,
+      "at_ms": 16500,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 199,
+      "at_ms": 16583.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 200,
+      "at_ms": 16666.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 201,
+      "at_ms": 16750,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 202,
+      "at_ms": 16833.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 203,
+      "at_ms": 16916.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 204,
+      "at_ms": 17000,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 205,
+      "at_ms": 17083.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 206,
+      "at_ms": 17166.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 207,
+      "at_ms": 17250,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 208,
+      "at_ms": 17333.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 209,
+      "at_ms": 17416.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 210,
+      "at_ms": 17500,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 211,
+      "at_ms": 17583.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 212,
+      "at_ms": 17666.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 213,
+      "at_ms": 17750,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 214,
+      "at_ms": 17833.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "neutral after non-intent exposure",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 215,
+      "at_ms": 17916.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-3-short-hold",
+      "expected_command": "next",
+      "segment_note": "750 ms intended hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 216,
+      "at_ms": 18000,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-3-short-hold",
+      "expected_command": "next",
+      "segment_note": "750 ms intended hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 217,
+      "at_ms": 18083.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-3-short-hold",
+      "expected_command": "next",
+      "segment_note": "750 ms intended hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 218,
+      "at_ms": 18166.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-3-short-hold",
+      "expected_command": "next",
+      "segment_note": "750 ms intended hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 219,
+      "at_ms": 18250,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-3-short-hold",
+      "expected_command": "next",
+      "segment_note": "750 ms intended hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 220,
+      "at_ms": 18333.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-3-short-hold",
+      "expected_command": "next",
+      "segment_note": "750 ms intended hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 221,
+      "at_ms": 18416.667,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-3-short-hold",
+      "expected_command": "next",
+      "segment_note": "750 ms intended hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 222,
+      "at_ms": 18500,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-3-short-hold",
+      "expected_command": "next",
+      "segment_note": "750 ms intended hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 223,
+      "at_ms": 18583.333,
+      "source": "like",
+      "annotation": "intent",
+      "intent_id": "next-3-short-hold",
+      "expected_command": "next",
+      "segment_note": "750 ms intended hold",
+      "detections": [
+        {
+          "classId": 0,
+          "label": "like",
+          "score": 0.9104553461074829,
+          "box": {
+            "x": 199.59332392765924,
+            "y": 141.93328857421875,
+            "width": 56.722905085637024,
+            "height": 83.27020498422476
+          }
+        }
+      ],
+      "selected": {
+        "label": "like",
+        "score": 0.9104553461074829,
+        "box": {
+          "x": 199.59332392765924,
+          "y": 141.93328857421875,
+          "width": 56.722905085637024,
+          "height": 83.27020498422476
+        }
+      },
+      "observation": {
+        "gesture": "like",
+        "conflict": false
+      }
+    },
+    {
+      "index": 224,
+      "at_ms": 18666.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 225,
+      "at_ms": 18750,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 226,
+      "at_ms": 18833.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 227,
+      "at_ms": 18916.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 228,
+      "at_ms": 19000,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 229,
+      "at_ms": 19083.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 230,
+      "at_ms": 19166.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 231,
+      "at_ms": 19250,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 232,
+      "at_ms": 19333.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 233,
+      "at_ms": 19416.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 234,
+      "at_ms": 19500,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 235,
+      "at_ms": 19583.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 236,
+      "at_ms": 19666.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 237,
+      "at_ms": 19750,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 238,
+      "at_ms": 19833.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 239,
+      "at_ms": 19916.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 240,
+      "at_ms": 20000,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 241,
+      "at_ms": 20083.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 242,
+      "at_ms": 20166.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 243,
+      "at_ms": 20250,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 244,
+      "at_ms": 20333.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 245,
+      "at_ms": 20416.667,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 246,
+      "at_ms": 20500,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    },
+    {
+      "index": 247,
+      "at_ms": 20583.333,
+      "source": "blank",
+      "annotation": "neutral",
+      "intent_id": null,
+      "expected_command": null,
+      "segment_note": "final release/neutral",
+      "detections": [],
+      "selected": null,
+      "observation": {
+        "conflict": false
+      }
+    }
+  ]
+}

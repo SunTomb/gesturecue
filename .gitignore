@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+node_modules/
+web/vendor/
+data/
+.cache/
+cache/
+runs/
+output/
+demo-recordings/*
+!demo-recordings/README.md
+*.y4m
+*.webm
+*.mp4

@@ -1,0 +1,13 @@
+{
+  "name": "gesture-presenter-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "vendor": "node scripts/copy-ort-vendor.mjs",
+    "serve": "http-server . -c-1 -a 127.0.0.1 -p 8765",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": { "onnxruntime-web": "1.23.2" },
+  "devDependencies": { "http-server": "14.1.1" }
+}
