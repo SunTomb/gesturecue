@@ -108,16 +108,17 @@ export class ScreenDemoRecorder {
     this.name = recordingFileName();
     // getDisplayMedia must be invoked while the button's transient user
     // activation is still live.  Do it before awaiting any filesystem work.
-    let displayPromise;
     try {
-      displayPromise = this.mediaDevices.getDisplayMedia({ video: true, audio: false });
+      this.stream = await this.mediaDevices.getDisplayMedia({
+        video: { displaySurface: 'browser' },
+        audio: false,
+        preferCurrentTab: true,
+        selfBrowserSurface: 'include',
+      });
       if (this.directory) {
         const handle = await this.directory.getFileHandle(this.name, { create: true });
         this.writer = await handle.createWritable();
       }
-      // Chrome displays its own picker here; there is intentionally no automatic
-      // selection of a source and no call before the user presses Start.
-      this.stream = await displayPromise;
       const mimeType = supportedMimeType(this.MediaRecorderCtor);
       this.recorder = mimeType
         ? new this.MediaRecorderCtor(this.stream, { mimeType })
