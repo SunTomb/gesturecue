@@ -58,13 +58,13 @@ def scalar(value):
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--weights", type=Path, default=PROJECT / "weights" / "deployed-best.pt")
-    parser.add_argument("--data", type=Path, default=Path(__file__).with_name("data.yaml"))
+    parser.add_argument("--data", type=Path, default=PROJECT / "data" / "hagrid" / "data.yaml")
     parser.add_argument("--output-dir", type=Path, default=PROJECT / "results" / "resolution")
     parser.add_argument("--size", type=int, required=True, choices=(320, 416))
     parser.add_argument("--batch", type=int, default=8)
     args = parser.parse_args()
     if not args.weights.is_file() or not args.data.is_file():
-        raise FileNotFoundError("weights and portable data.yaml are required")
+        raise FileNotFoundError("Prepare the HaGRID dataset and provide the trained weights before running validation")
     output_dir = args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
     model = YOLO(str(args.weights.resolve()))

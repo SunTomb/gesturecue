@@ -2,7 +2,7 @@
 
 固定部署权重 `weights/deployed-best.pt`，分别导出 320 × 320 和 416 × 416 的 ONNX，并在同一份 HaGRID 验证集上评估。浏览器测速使用独立启动的无界面 Chrome 和单线程 WASM。
 
-按[项目首页](../../README.md)准备数据集和 Python 环境，在项目根目录执行以下命令。每次导出和评估的文件都写入 `results/resolution/`。
+按[项目首页](../../README.md)准备数据集和 Python 环境，在项目根目录执行以下命令。脚本直接读取数据准备步骤生成的 `data/hagrid/data.yaml`。每次导出和评估的文件都写入 `results/resolution/`。
 
 ```powershell
 npm.cmd ci --prefix qa
