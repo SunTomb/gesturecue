@@ -1,0 +1,9 @@
+\subt{增大模型能提高多少精度}
+两个模型各自从对应的 COCO 权重开始微调，数据划分和训练设置相同。按原图验证精度选出各自的最佳轮次（表~\ref{tab:size}）。
+\begin{reporttable}{两种模型在同一组验证图上的检测精度}{tab:size}
+\begin{tabular}{lrrrr}\toprule
+模型 & 参数量（百万）& 选中轮次 & mAP50 & mAP50--95\\\midrule
+YOLOv8n & 2.69 & 60 & 0.9854 & 0.8358\\
+YOLOv8s & 9.84 & 55 & 0.9886 & 0.8533\\
+\bottomrule\end{tabular}\end{reporttable}
+相较于 n，YOLOv8s 用 3.66 倍的参数换来了 1.74 个百分点的 mAP50--95 增益。部署选用较小的 n。其第 59 轮训练记录为 0.83738，在 A100 上重载权重评估为 0.8336。表中 n 的 0.8358 来自对照实验单独训练的第 60 轮。表~\ref{tab:resolution} 中的 0.8134 则来自部署权重在本机 CPU 上的分辨率实验。

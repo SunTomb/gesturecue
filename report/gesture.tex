@@ -1,0 +1,205 @@
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+\usepackage[margin=21mm,top=22mm,bottom=21mm,headheight=15pt]{geometry}
+\usepackage{graphicx,amsmath,booktabs,tabularx,array,xcolor,fancyhdr,hyperref,tikz}
+\usepackage{float,caption}
+\captionsetup[table]{position=top,labelfont=bf,font=small,labelsep=quad,skip=4pt}
+\setlength{\intextsep}{7pt plus 1pt minus 1pt}
+\newenvironment{reporttable}[2]{\begin{table}[H]\centering\small\caption{#1}\label{#2}}{\end{table}}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{teal}{HTML}{176372}\definecolor{ink}{HTML}{202F36}\definecolor{grey}{HTML}{52636B}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={基于目标检测的手势操控},pdfauthor={叶盛豪}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 深度学习实践 · 进阶题 1}\rhead{\small PB24000227　叶盛豪}
+\cfoot{\small\thepage}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\heading}[2]{\noindent{\color{teal}\sffamily\small #1}\par{\huge\bfseries\color{ink} #2}\par\vspace{3mm}}
+\newcommand{\subt}[1]{\par\vspace{2mm}{\large\bfseries\color{teal} #1}\par}
+\newcommand{\figlabel}[1]{{\small\color{grey}#1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\input{links.tex}
+
+
+\begin{document}\color{ink}
+\heading{课程项目报告}{基于目标检测的手势操控}
+{\Large 实时演示翻页与鼠标控制系统}\par
+{\color{grey}叶盛豪　PB24000227　\quad 中国科学技术大学 · 深度学习实践}
+
+\subt{手势怎样变成演示指令}
+演讲时，举着拇指的短短一秒里，摄像头往往会连续拍到好几帧相同的手形，幻灯片却只该翻一页。GestureCue 用 YOLOv8n 找到画面中的手，再根据手势持续的时间和手的位置决定何时翻页、单击或滚动。两种模式共用一个检测器，手势的用途见表~\ref{tab:gestures}。
+
+\begin{reporttable}{演示模式与鼠标模式的手势对应关系}{tab:gestures}
+\begin{tabularx}{\linewidth}{@{}p{24mm}YY@{}}\toprule
+手势 & 演示模式 & 鼠标模式\\\midrule
+竖食指 & 移动讲解指针 & 移动光标，在同一按钮内悬停 0.8 秒单击\\
+竖拇指 & 前进一页，放下手后可再次触发 & —\\
+倒拇指 & 返回上一页 & 保持手形，上下移手控制滚轮\\
+\shortstack[l]{其他手势或\\手离开画面} & 保持页码，等待下一次指令 & 停止滚动或点击\\\bottomrule
+\end{tabularx}\end{reporttable}
+
+\subt{主要结果}
+部署模型在 1,115 张验证图上的 mAP50--95 为 0.8336，在 996 张独立测试图上的 mAP50 为 0.9857，mAP50--95 为 0.8283。亮度与运动模糊增强使暗光叠加模糊时的 mAP50--95 提高了 2.22 个百分点，在原图上却下降了 0.63 个百分点。普通室内演示最终沿用了基础增强训练的模型。
+
+演示在 Windows 和 Chrome 上完成。视频里，竖起食指可以打开“实验结果”，倒拇指上下移动可以滚动正文。切到幻灯片后，页码依次为 $1\rightarrow2\rightarrow3\rightarrow2$。摄像头画面始终在本机处理。
+
+\subt{演示与源码}
+\demoline\par\gitline
+
+\begin{center}\includegraphics[height=43mm,trim=0 285 0 75,clip]{figures/mouse-replay.jpg}\end{center}
+\figlabel{界面示例　用 HaGRID 验证图像回放竖食指动作。左侧显示手部检测框，右侧光标指向“操作流程”。}
+
+\clearpage
+\heading{数据与预处理}{按拍摄者划分手势数据}
+数据取自 CJ Mills 整理的 HaGRID 30k/384p 子集，共 31,833 张图像。保留含有竖拇指、倒拇指或竖食指的全部 5,293 张，再以固定种子抽取 1,700 张只含干扰手势的图像，共 6,993 张。每只手分别标框，其余手形和 \code{no_gesture} 统一归入“其他”。这样，一张照片中即使同时出现操作手和另一只手，两者也各有对应的标签。
+
+\begin{reporttable}{按拍摄者划分的图像数、人数及各类手部标注框数}{tab:data}
+\begin{tabular}{lrrrrrrr}\toprule
+划分 & 图像 & 拍摄者 & 竖拇指 & 倒拇指 & 竖食指 & 其他 & 框总数\\\midrule
+训练 & 4,882 & 2,114 & 1,187 & 1,267 & 1,252 & 2,391 & 6,097\\
+验证 & 1,115 & 497 & 280 & 279 & 266 & 554 & 1,379\\
+测试 & 996 & 474 & 265 & 237 & 260 & 463 & 1,225\\\bottomrule
+\end{tabular}\end{reporttable}
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\includegraphics[width=.22\linewidth]{figures/val_like.jpg}&
+\includegraphics[width=.22\linewidth]{figures/val_dislike.jpg}&
+\includegraphics[width=.22\linewidth]{figures/val_one.jpg}&
+\includegraphics[width=.22\linewidth]{figures/val_other.jpg}\\
+竖拇指 & 倒拇指 & 竖食指 & 其他手势
+\end{tabular}
+\end{center}
+\figlabel{图 1　验证集标注示例。绿色框对应列标题的类别，橙色框标出同图其他已标注的手。图像来自 HaGRID / CJ Mills 子集（CC BY-SA 4.0），叠框为本项目生成。}
+
+\subt{从原始标注到训练输入}
+同一个人的手形和拍摄背景往往相似。为避免在测试时遇到训练中已经见过的拍摄者，先按匿名编号 \code{user_id} 分组，再把整组图像分配到训练、验证或测试集（表~\ref{tab:data}）。三组之间没有重复的拍摄者或图像。检查标注框的范围后，将归一化的左上角坐标和宽高 $(x,y,w,h)$ 转换为 YOLO 所需的中心坐标和宽高 $(x+w/2,y+h/2,w,h)$。
+
+预处理保留图像宽高比，缩放后在边缘填充到 $416\times416$，再转换为 RGB、按 NCHW 排列，并将像素值归一化到 $[0,1]$。浏览器用同一缩放比例和填充量把检测框映回摄像头画面。训练中允许水平翻转。竖直翻转会把向上的拇指变成向下，因此关闭了这项增强。
+
+评估时用预测框与标注框的交并比（IoU）判断位置是否吻合。mAP50 以 0.50 为阈值，统计四类手势的平均精度。mAP50--95 在 0.50 到 0.95 之间每隔 0.05 取一个阈值，再对十个结果取平均，因此对框的位置要求更高。
+
+\clearpage
+\heading{模型与训练}{手势检测模型的结构与训练}
+\begin{center}
+\begin{tikzpicture}[font=\small,box/.style={draw=teal,rounded corners=2pt,align=center,minimum height=12mm,fill=teal!5,inner sep=4pt},arr/.style={-{Stealth[length=2mm]},draw=teal,thick}]
+\node[box] (in) {RGB 输入\\$416\times416$};
+\node[box,right=4mm of in] (back) {YOLOv8n 骨干\\Conv / C2f / SPPF};
+\node[box,right=4mm of back] (neck) {双向多尺度融合\\上采样、拼接、C2f};
+\node[box,right=4mm of neck] (head) {解耦检测头\\框回归 + 四类得分};
+\draw[arr](in)--(back);\draw[arr](back)--(neck);\draw[arr](neck)--(head);
+\node[box,below=6mm of neck] (nms) {坐标还原、逐类 NMS\\跟踪同一只手};
+\node[box,left=5mm of nms] (state) {时间状态机\\翻页、移动、单击、滚动};
+\draw[arr](head.south) |- (nms.east);\draw[arr](nms)--(state);
+\end{tikzpicture}\end{center}
+\figlabel{图 2　从三尺度检测到页面控制。检测头在 $52\times52$、$26\times26$ 和 $13\times13$ 三个尺度上共输出 3,549 个候选，每个候选包含 4 个框坐标和 4 个类别得分。四类 YOLOv8n 共 2,690,988 个参数。}
+
+部署模型从 COCO 预训练的 YOLOv8n 权重开始微调，使用框回归损失、分类损失和分布焦点损失（DFL）。在 A100 80 GB 上使用 PyTorch 2.6.0 和 Ultralytics 8.3.0 训练 60 轮。批大小 16，AdamW 初始学习率 0.001，权重衰减 0.0005。前 3 轮预热，随后按余弦曲线降低学习率。训练使用混合精度，随机种子为 42，连续 12 轮未见改善时提前停止。
+
+\noindent\makebox[\linewidth]{\includegraphics[width=.94\linewidth]{figures/training.pdf}}\par
+\figlabel{图 3　左为训练损失，右为验证集检测精度。第 20 轮 mAP50 已达 0.9815，此后对定位要求更严的 mAP50--95 仍从 0.7918 升至第 59 轮的 0.83738。}
+
+
+\input{size-result.tex}
+
+\clearpage
+\heading{受控实验}{亮度与运动模糊增强}
+快速移手会使摄像头里的手指边缘变模糊。为检验模型能否适应这种图像，两组 YOLOv8n 都从同一份 COCO 权重出发，在 A100 上训练 60 轮（PyTorch 2.5.1、Ultralytics 8.3.0）。数据划分与超参数相同，两组都使用水平翻转、平移和缩放。实验组另以 50\% 的概率将亮度乘以 $[0.65,1.35]$ 内的随机系数，以 25\% 的概率施加长度为 3 或 5 像素的运动模糊，方向取水平、垂直或两条对角线。两种变换独立抽取，标注保持原样。
+
+每组按原图验证集 mAP50--95 选出权重，再分别评估原图、亮度降至 60\%、水平 5 像素模糊、两者叠加四种条件。四组图像来自同样的 1,115 张验证图，共有 1,379 个手部标注框。
+
+\begin{center}\includegraphics[width=.98\linewidth]{figures/photometric.pdf}\end{center}
+\figlabel{图 4　基础增强与加入亮度、模糊增强后的验证结果。每行两点对应同一组验证图，右侧标出 mAP50--95 的差值，单位为百分点。}
+
+\begin{reporttable}{四种验证条件下的整体检测精度与竖食指召回率}{tab:augment}
+\begin{tabular}{lrrrr}\toprule
+验证条件 & 基线 mAP50--95 & 增强 mAP50--95 & 食指召回（基线）& 食指召回（增强）\\\midrule
+原图 & 0.8358 & 0.8295 & 0.9665 & 0.9812\\
+亮度 $\times0.60$ & 0.8291 & 0.8303 & 0.9762 & 0.9812\\
+水平模糊 & 0.8038 & 0.8222 & 0.9500 & 0.9812\\
+暗光叠加模糊 & 0.7962 & 0.8184 & 0.9436 & 0.9850\\\bottomrule
+\end{tabular}\end{reporttable}
+
+表~\ref{tab:augment} 中，增强模型在调暗图像上比基线高 0.13 个百分点，在水平模糊图像上高 1.84 个百分点。暗光叠加模糊时改善最大，mAP50--95 从 0.7962 升至 0.8184，竖食指召回率也提高了 4.14 个百分点。原图上的食指召回率同样提高，但四类手势的整体 mAP50--95 反而下降。只看食指能否检出，会高估这组增强在清晰图像上的收益。
+
+\clearpage
+\heading{模型评测与部署}{独立测试与浏览器推理}
+\input{final-test.tex}
+
+\subt{浏览器端的检测精度与耗时}
+将部署权重导出为 FP32 ONNX（opset 17，10.36 MiB）。浏览器按训练时的方式缩放、填充和归一化，再逐类执行非极大值抑制（NMS，IoU 阈值 0.45）。坐标还原后才做镜像显示。推理优先使用 WebGPU，初始化或首次推理失败时切换到单线程 WASM。
+
+\begin{reporttable}{两种浏览器后端与 PyTorch 的检测框匹配结果}{tab:parity}
+\begin{tabular}{lrrr}\toprule
+后端（30 张图）& 匹配框 / 参照框 & 配对框中位 IoU & 最大置信度差\\\midrule
+Chrome WebGPU 对 PyTorch & 40/40 & 0.99845 & 0.00186 以下\\
+Chrome WASM 对 PyTorch & 40/40 & 0.99845 & 0.00186 以下\\\bottomrule
+\end{tabular}\end{reporttable}
+
+以 0.25 为置信度阈值，两种后端都匹配到全部 40 个参照框，最低 IoU 为 0.878。处理固定图像时，WebGPU 和 WASM 每帧的中位耗时分别为 43.2 和 266.9 ms。
+
+分辨率对照使用同一份权重。在本机 CPU 上用 Ultralytics 8.4.228 评估全部 1,115 张验证图，再用 Chrome 单线程 WASM 处理固定的 30 张图，计时前逐图预热。
+\begin{reporttable}{同一部署权重在两种输入尺寸下的精度与耗时}{tab:resolution}
+\begin{tabular}{lrrr}\toprule
+输入尺寸 & mAP50 & mAP50--95 & 单帧中位耗时\\\midrule
+$416\times416$ & 0.9870 & 0.8134 & 296.4 ms\\
+$320\times320$ & 0.9674 & 0.7762 & 168.9 ms\\\bottomrule
+\end{tabular}\end{reporttable}
+降至 320 像素，每帧可省 127.5 ms，但 mAP50--95 下降 0.0371（表~\ref{tab:resolution}）。演示保留了 416 像素输入。
+
+\clearpage
+\heading{连续控制}{从逐帧检测到一次翻页}
+连续几帧识别到同一手势时，直接把每一帧都当作指令，会一次翻过好几页。这里要求拇指方向稳定 400 ms 才翻页，随后锁定页码。若中途漏检，先等待 180 ms。如果接下来的 250 ms 仍未见指令手势，才允许下一次翻页。两只手同时给出相反方向时暂停翻页。所有时间均按浏览器时间戳计算。
+
+\input{control-result.tex}
+
+\subt{摄像头实操与近距离识别}
+随附视频先用竖食指在“实验结果”等按钮间移动，停留 0.8 秒打开主题，再用倒拇指上下移动手掌，滚动正文。将“上下移动幅度”调为“大幅”后，用同样的手势再次点击和滚动。接着把活动区切到预览左侧，手在左侧也能点开“操作流程”。切回演示模式后，连续两次竖拇指、一次倒拇指，完成了前进两页再返回一页的操作。
+
+网页回放也能用同一段食指动作打开“操作流程”，随后向下、向上滚动。另用诊断模式检查 Windows 桌面接口，移动、单击和双向滚轮指令均被接收，停止摄像头后控制解除。
+
+实际试用时，手移到脸前或约半只手伸出画面，检测框容易消失。还有一种情况是整只手都在画面内，检测器却只框住手掌。在一张近距离竖食指截图上，原模型把手判成“其他”（0.727）。鼠标模式遇到这类大框、但未能确认手势时，会把画面缩小，用同一权重再识别一次。复核后，框覆盖了指尖，判为竖食指（0.891）。
+
+为检查缩图是否会引入新的误判，又取了手框面积最大的 60 张单手竖食指图和 60 张单手其他手势图。两种方法都认出了全部 60 张竖食指，也都没有把另一组中的手误认作竖食指。
+
+\clearpage
+\heading{交互误差分析}{换手势时，点击为何偏离目标}
+
+早期设计用食指瞄准、竖拇指确认。试用时，我已经把指针移到了按钮上，收起食指改竖拇指的动作却有时会把指针带到一旁。为了弄清偏移发生在点击前还是点击时，下面用同一段手框轨迹比较两种确认方式。
+
+\subt{从指针对准到拇指确认}
+光标的位置取自整只手的外接框中心。原方案在第一次识别到竖拇指时记下光标坐标，等拇指稳定 400 ms 后，在这个位置单击。收指时，即使手腕停在原处，食指弯曲也可能改变外接框的中心。如果这几帧仍被识别为竖食指，光标还会跟着框移动。
+
+\begin{center}\includegraphics[width=.98\linewidth]{figures/click-transition.pdf}\end{center}
+\figlabel{图 6　原方案与双环锁定方案在同一段 10 FPS 合成轨迹上的表现。纵轴为光标相对初始目标的水平偏移，页面宽度为 1,440 像素。}
+
+图 6 中，手框中心的横坐标起初为画面宽度的 0.500 倍，在 400 和 500 ms 时依次移到 0.516 和 0.528。到 600 ms 才识别出竖拇指。两种方案都在 1,000 ms 发出单击，但原方案已向右偏了 51.3 像素，提前锁定的方案仍落在原位。把起点移到“操作流程”的右边缘，原方案便点中了相邻的“现场边界”。
+
+\subt{从双环锁定到食指悬停}
+双环方案要求食指停稳 250 ms，用这段时间内框中心的中位数锁定位置。它在图 6 的回放中保住了点击落点，实际换目标时却容易提前锁住。我想移向下一个按钮，光标还停在上一个位置。
+
+最终版本直接用食指悬停确认。只要光标留在同一按钮内，轻微晃动仍计入 0.8 秒的停留时间。移向另一个按钮时重新计时。另一处改动来自上下边缘难以触达的问题。预览中的绿点标出手框中心，中央小幅模式将画面高度的 31\% 至 69\% 映射到整个页面。用模拟手势在高 900 像素的 Chrome 窗口回放，光标能到达第 0 行和第 899 行，并能依次点开两个按钮。
+
+\clearpage
+\heading{讨论与复现}{总结与展望}
+YOLOv8n 在独立测试集上的 mAP50--95 达到 0.8283，但能认出一只手，还不足以判断使用者想翻几页、想点哪个按钮。翻页要等手势结束才允许再次触发。点击恰好相反，过早锁定指针会妨碍换目标。实际试用后保留了食指悬停，光标可以一直跟手，只有停在同一按钮上时才发出单击。
+
+接下来最值得测的是手靠近脸部、部分出框时，使用者需要多久才能重新对准目标。可让多位使用者在相同任务下切换按钮并翻页，记录误触次数和恢复时间。亮度与模糊对照只使用一个种子，下一步可分别启用两项增强并重复训练。首次试用时，从摄像头取帧到网页绘制约为 10 FPS，低于 15 FPS 的设计目标。后续可在同一摄像头上比较模型量化前后的帧率和食指召回率。
+\subt{复现入口}
+\begin{reporttable}{从数据准备到本地演示的复现入口}{tab:reproduce}\begin{tabularx}{\linewidth}{@{}p{25mm}Y@{}}\toprule
+步骤 & 文件与用法\\\midrule
+数据划分 & \code{ml/prepare_hagrid.py} 读取 HaGRID 子集 ZIP，以种子 42 生成划分清单和 YOLO 标签。\\
+训练与评估 & \code{ml/train_baseline.py} 微调检测器。\code{ml/run_photometric_pair.sh} 在同一张 GPU 上完成增强对照。\\
+网页运行 & \code{ml/export_onnx.py} 导出 ONNX。首次从源码运行时，在 \code{web/} 下执行 \code{npm ci} 和 \code{npm run vendor}，再在根目录运行 \code{python start_local.py}。\\
+功能验证 & \code{web/tests/} 测试解码和控制逻辑。\code{qa/mouse_camera_replay.cjs} 回放摄像头动作。桌面入口为 \code{start_desktop_mouse.cmd}。\\\bottomrule
+\end{tabularx}\end{reporttable}
+
+\subt{项目实现与第三方工作}
+检测网络、检测头及损失函数沿用 Ultralytics YOLOv8，浏览器推理由 ONNX Runtime Web 执行。项目实现了手势重映射与按人划分、按验证集 mAP50--95 选取权重、亮度和模糊增强、浏览器端的预处理与框解码，以及翻页解锁、悬停单击和 Windows 鼠标控制。
+
+\subt{数据、框架与文档}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item HaGRID 原项目及手势框定义。\src{https://github.com/hukenovs/hagrid}{HaGRID 项目仓库}。实际使用 CJ Mills 整理的 30k/384p 子集，数据卡标注 CC BY-SA 4.0。\src{https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p}{子集数据卡与下载}。
+\item Ultralytics YOLOv8，训练版本 8.3.0，通用 COCO 预训练权重。\src{https://github.com/ultralytics/ultralytics/tree/v8.3.0}{对应版本源码}，\src{https://docs.ultralytics.com/models/yolov8/}{模型说明}。
+\item Microsoft ONNX Runtime Web 1.23.2，在 Chrome 中运行 WebGPU 和 WASM 后端。\src{https://onnxruntime.ai/docs/tutorials/web/}{官方部署文档}。浏览器自动化使用 \src{https://playwright.dev/}{Playwright}。
+\end{enumerate}
+\end{document}

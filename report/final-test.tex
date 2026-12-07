@@ -1,0 +1,3 @@
+按验证集选定第 59 轮权重后，在 A100 上评估 474 名新拍摄者的 996 张测试图。对于 1,225 个手部标注，精确率为 0.9747，召回率为 0.9629，mAP50 为 0.9857，mAP50--95 为 0.8283。竖拇指、倒拇指、竖食指和其他手势的 AP50--95 依次为 0.8346、0.8455、0.8630、0.7701，“其他”的得分最低。
+
+\noindent\begin{minipage}{.35\linewidth}\centering\includegraphics[width=\linewidth]{figures/test-confusion.pdf}\end{minipage}\hfill\begin{minipage}{.60\linewidth}\small 图 5　测试集混淆矩阵。每列是一类真实手势，颜色越深，该类中落入此格的比例越高。最右列是误检，最下行是漏检。其中有 64 次把背景误判为其他手势，也有 20 个标为“其他”的手框被漏掉。260 个竖食指中有 254 个判对。\end{minipage}\par
